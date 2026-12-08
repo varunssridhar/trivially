@@ -83,6 +83,7 @@ CREATE TABLE "questions" (
 	CONSTRAINT "questions_source_source_id_unique" UNIQUE("source","source_id"),
 	CONSTRAINT "questions_accepted_answers_count" CHECK (cardinality("questions"."accepted_answers") between 1 and 6),
 	CONSTRAINT "questions_difficulty_estimate_range" CHECK ("questions"."difficulty_estimate" between 1 and 4),
+	CONSTRAINT "questions_time_sensitive_needs_as_of" CHECK ("questions"."time_sensitive" = false or "questions"."as_of" is not null),
 	CONSTRAINT "questions_difficulty_observed_range" CHECK ("questions"."difficulty_observed" is null or "questions"."difficulty_observed" between 0 and 1)
 );
 --> statement-breakpoint

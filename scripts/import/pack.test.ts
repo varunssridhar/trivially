@@ -8,6 +8,7 @@ const question = {
   accepted_answers: ["Uranus"],
   category: "Science & Nature",
   difficulty: 2,
+  source_url: "https://science.nasa.gov/uranus/",
 };
 
 const parse = (overrides: Record<string, unknown> = {}, packOverrides: Record<string, unknown> = {}) =>
@@ -30,7 +31,6 @@ describe("parsePack", () => {
   it("fills in the optional fields", () => {
     const result = parse();
     expect(result.ok && result.pack.questions[0]).toMatchObject({
-      source_url: null,
       as_of: null,
       time_sensitive: false,
       why_fact: null,
@@ -49,6 +49,8 @@ describe("parsePack", () => {
     ["an unknown category", { category: "Science" }, "category"],
     ["a difficulty of 5", { difficulty: 5 }, "difficulty"],
     ["a fractional difficulty", { difficulty: 1.5 }, "difficulty"],
+    ["a missing source_url", { source_url: undefined }, "source_url"],
+    ["a null source_url", { source_url: null }, "source_url"],
     ["a source_url that is not a web link", { source_url: "javascript:alert(1)" }, "source_url"],
     ["an impossible date", { as_of: "2026-02-30" }, "as_of"],
     ["time_sensitive without as_of", { time_sensitive: true }, "required when time_sensitive"],

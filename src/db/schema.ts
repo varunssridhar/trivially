@@ -74,6 +74,7 @@ export const questions = pgTable(
     unique("questions_source_source_id_unique").on(t.source, t.sourceId),
     check("questions_accepted_answers_count", sql`cardinality(${t.acceptedAnswers}) between 1 and 6`),
     check("questions_difficulty_estimate_range", sql`${t.difficultyEstimate} between 1 and 4`),
+    check("questions_time_sensitive_needs_as_of", sql`${t.timeSensitive} = false or ${t.asOf} is not null`),
     check(
       "questions_difficulty_observed_range",
       sql`${t.difficultyObserved} is null or ${t.difficultyObserved} between 0 and 1`,

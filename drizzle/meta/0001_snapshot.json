@@ -1,6 +1,6 @@
 {
-  "id": "05025ce3-366c-4efc-be20-14ceaff1e42f",
-  "prevId": "c9c82098-fc6a-48e1-937c-55bb730a49fc",
+  "id": "7a892566-70f3-47c8-aba8-66a47ac58fbe",
+  "prevId": "1b13e139-5c7c-4e94-a313-b247ee1bee73",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
@@ -558,6 +558,10 @@
         "questions_difficulty_estimate_range": {
           "name": "questions_difficulty_estimate_range",
           "value": "\"questions\".\"difficulty_estimate\" between 1 and 4"
+        },
+        "questions_time_sensitive_needs_as_of": {
+          "name": "questions_time_sensitive_needs_as_of",
+          "value": "\"questions\".\"time_sensitive\" = false or \"questions\".\"as_of\" is not null"
         },
         "questions_difficulty_observed_range": {
           "name": "questions_difficulty_observed_range",

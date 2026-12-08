@@ -13,7 +13,7 @@ const QuestionSchema = z
     accepted_answers: z.array(text).min(1).max(6),
     category: z.enum(CATEGORIES),
     difficulty: z.int().min(1).max(4),
-    source_url: z.url({ protocol: /^https?$/ }).nullable().default(null),
+    source_url: z.url({ protocol: /^https?$/ }),
     as_of: z.iso.date().nullable().default(null),
     time_sensitive: z.boolean().default(false),
     why_fact: text.nullable().default(null),

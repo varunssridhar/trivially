@@ -40,7 +40,7 @@ pnpm import:pack data/packs/my-pack.json             # verify and insert
 | `accepted_answers` | yes | 1 to 6 answers a player might type. The canonical answer is added first if it is missing, and counts toward the 6. Don't invent variants when there is only one natural form |
 | `category` | yes | One of the 15 below, spelled exactly |
 | `difficulty` | yes | 1 Easy, 2 Medium, 3 Hard, 4 I'm Ken Jennings |
-| `source_url` | no | An `http(s)` link where the answer can be checked |
+| `source_url` | yes | An `http(s)` link where the answer can be checked |
 | `as_of` | if `time_sensitive` | `YYYY-MM-DD`, the date the answer was true |
 | `time_sensitive` | no | `true` if the answer can change. Defaults to `false` |
 | `why_fact` | no | One sentence shown after answering. Avoid specific numbers or dates unless you are certain |
