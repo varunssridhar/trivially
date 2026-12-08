@@ -24,7 +24,7 @@ import { breakdown as fmt, count, describeError, pool, scriptArgs } from "../lib
 import { VERIFY_MODEL, verify, type Verdict } from "../lib/verify";
 import { REWRITE_MODEL, rewriteQuestion, type RewriteResult } from "./llm";
 import { fetchCategory, toCandidate } from "./opentdb";
-import type { Candidate } from "./types";
+import { sourceDifficulty, type Candidate } from "./types";
 
 const SOURCE = "opentdb";
 const LICENSE = "CC BY-SA 4.0";
@@ -195,6 +195,7 @@ async function main() {
             license: LICENSE,
             attribution: ATTRIBUTION,
             originalText: a.candidate.originalText,
+            sourceDifficulty: sourceDifficulty(a.candidate.difficultyHint),
             whyFact: a.verdict.whyFact,
             status: a.verdict.status,
           })),

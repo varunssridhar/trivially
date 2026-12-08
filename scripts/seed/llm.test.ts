@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { RewriteSchema, toRewriteResult } from "./llm";
+import { sourceDifficulty } from "./types";
 
 const ok = {
   verdict: "ok" as const,
@@ -11,6 +12,13 @@ const ok = {
   why_fact: "",
   note: "",
 };
+
+describe("sourceDifficulty", () => {
+  it("keeps Open Trivia DB's three labels and nothing else", () => {
+    expect(["easy", "medium", "hard"].map(sourceDifficulty)).toEqual(["easy", "medium", "hard"]);
+    expect(sourceDifficulty("expert")).toBeNull();
+  });
+});
 
 describe("toRewriteResult", () => {
   it("accepts a single natural form (1 accepted answer)", () => {
