@@ -1,5 +1,5 @@
 {
-  "id": "d7782a99-aa10-4862-abb8-f95686516e55",
+  "id": "1b13e139-5c7c-4e94-a313-b247ee1bee73",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
@@ -78,7 +78,7 @@
       },
       "policies": {},
       "checkConstraints": {},
-      "isRLSEnabled": false
+      "isRLSEnabled": true
     },
     "public.daily_set_questions": {
       "name": "daily_set_questions",
@@ -158,7 +158,7 @@
           "value": "\"daily_set_questions\".\"position\" between 1 and 5"
         }
       },
-      "isRLSEnabled": false
+      "isRLSEnabled": true
     },
     "public.daily_sets": {
       "name": "daily_sets",
@@ -184,7 +184,7 @@
       "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {},
-      "isRLSEnabled": false
+      "isRLSEnabled": true
     },
     "public.grading_log": {
       "name": "grading_log",
@@ -281,7 +281,7 @@
       "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {},
-      "isRLSEnabled": false
+      "isRLSEnabled": true
     },
     "public.players": {
       "name": "players",
@@ -328,7 +328,7 @@
       },
       "policies": {},
       "checkConstraints": {},
-      "isRLSEnabled": false
+      "isRLSEnabled": true
     },
     "public.question_flags": {
       "name": "question_flags",
@@ -409,7 +409,7 @@
       },
       "policies": {},
       "checkConstraints": {},
-      "isRLSEnabled": false
+      "isRLSEnabled": true
     },
     "public.questions": {
       "name": "questions",
@@ -488,6 +488,31 @@
           "primaryKey": false,
           "notNull": false
         },
+        "source_url": {
+          "name": "source_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "as_of": {
+          "name": "as_of",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "time_sensitive": {
+          "name": "time_sensitive",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "why_fact": {
+          "name": "why_fact",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
         "status": {
           "name": "status",
           "type": "question_status",
@@ -534,12 +559,16 @@
           "name": "questions_difficulty_estimate_range",
           "value": "\"questions\".\"difficulty_estimate\" between 1 and 4"
         },
+        "questions_time_sensitive_needs_as_of": {
+          "name": "questions_time_sensitive_needs_as_of",
+          "value": "\"questions\".\"time_sensitive\" = false or \"questions\".\"as_of\" is not null"
+        },
         "questions_difficulty_observed_range": {
           "name": "questions_difficulty_observed_range",
           "value": "\"questions\".\"difficulty_observed\" is null or \"questions\".\"difficulty_observed\" between 0 and 1"
         }
       },
-      "isRLSEnabled": false
+      "isRLSEnabled": true
     },
     "public.round_questions": {
       "name": "round_questions",
@@ -619,7 +648,7 @@
           "value": "\"round_questions\".\"position\" >= 1"
         }
       },
-      "isRLSEnabled": false
+      "isRLSEnabled": true
     },
     "public.rounds": {
       "name": "rounds",
@@ -740,7 +769,7 @@
           "value": "\"rounds\".\"difficulty\" is null or \"rounds\".\"difficulty\" between 1 and 4"
         }
       },
-      "isRLSEnabled": false
+      "isRLSEnabled": true
     },
     "public.seen_questions": {
       "name": "seen_questions",
@@ -807,7 +836,7 @@
       "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {},
-      "isRLSEnabled": false
+      "isRLSEnabled": true
     },
     "public.streaks": {
       "name": "streaks",
@@ -867,7 +896,7 @@
       "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {},
-      "isRLSEnabled": false
+      "isRLSEnabled": true
     }
   },
   "enums": {

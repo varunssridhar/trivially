@@ -27,5 +27,6 @@ export type SkipReason =
   | "needs_choices"
   | "disputed_answer"
   | "time_sensitive"
+  | "dull"
   | "model_refused"
   | "invalid_output";

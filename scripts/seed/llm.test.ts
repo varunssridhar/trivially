@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { toRewriteResult } from "./llm";
+import { RewriteSchema, toRewriteResult } from "./llm";
 
 const ok = {
   verdict: "ok" as const,
@@ -8,6 +8,7 @@ const ok = {
   canonical_answer: "Deoxyribonucleic Acid",
   accepted_answers: [] as string[],
   difficulty: "medium" as const,
+  why_fact: "",
   note: "",
 };
 
@@ -36,6 +37,16 @@ describe("toRewriteResult", () => {
       reason: "disputed_answer",
       note: "doubtful",
     });
+  });
+
+  it("accepts dull as a skip reason", () => {
+    const out = RewriteSchema.parse({ ...ok, verdict: "skip", skip_reason: "dull", note: "rote recall" });
+    expect(toRewriteResult(out)).toEqual({ kind: "skip", reason: "dull", note: "rote recall" });
+  });
+
+  it("keeps the why_fact, and stores none when it is empty", () => {
+    expect(toRewriteResult({ ...ok, why_fact: " A fact. " })).toMatchObject({ whyFact: "A fact." });
+    expect(toRewriteResult(ok)).toMatchObject({ whyFact: null });
   });
 
   it("treats a skip with no reason, or an empty question, as invalid output", () => {

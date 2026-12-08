@@ -28,6 +28,9 @@ export const gradingMethod = pgEnum("grading_method", ["exact", "fuzzy", "llm"])
 
 export const roundType = pgEnum("round_type", ["daily", "free_play"]);
 
+// Every table has row-level security on and no policies. That closes Supabase's public Data API;
+// the app connects as the postgres role, which bypasses RLS. A test checks new tables too.
+
 const createdAt = () => timestamp("created_at", { withTimezone: true }).notNull().defaultNow();
 
 export const questions = pgTable(
@@ -49,20 +52,35 @@ export const questions = pgTable(
     attribution: text("attribution").notNull(),
     /** The unmodified source question, kept for provenance. Null for generated questions. */
     originalText: text("original_text"),
+    /** Where the answer can be checked. */
+    sourceUrl: text("source_url"),
+    /** The date the answer was true as of, mainly for time-sensitive questions. */
+    asOf: date("as_of", { mode: "string" }),
+    timeSensitive: boolean("time_sensitive").notNull().default(false),
+    /** One sentence for the "why" card. Null if there is none the verify pass could confirm. */
+    whyFact: text("why_fact"),
     status: questionStatus("status").notNull().default("draft"),
     createdAt: createdAt(),
-    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+    /**
+     * A database trigger (drizzle/0001_updated_at_trigger.sql) sets this on every update,
+     * including raw SQL and edits in Supabase. $onUpdate keeps Drizzle's SQL explicit too.
+     */
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .notNull()
+      .defaultNow()
+      .$onUpdate(() => new Date()),
   },
   (t) => [
     unique("questions_source_source_id_unique").on(t.source, t.sourceId),
     check("questions_accepted_answers_count", sql`cardinality(${t.acceptedAnswers}) between 1 and 6`),
     check("questions_difficulty_estimate_range", sql`${t.difficultyEstimate} between 1 and 4`),
+    check("questions_time_sensitive_needs_as_of", sql`${t.timeSensitive} = false or ${t.asOf} is not null`),
     check(
       "questions_difficulty_observed_range",
       sql`${t.difficultyObserved} is null or ${t.difficultyObserved} between 0 and 1`,
     ),
   ],
-);
+).enableRLS();
 
 export const players = pgTable("players", {
   /** Web players get an anonymous id stored in a cookie. */
@@ -71,13 +89,13 @@ export const players = pgTable("players", {
   authUserId: uuid("auth_user_id").unique(),
   displayName: text("display_name"),
   createdAt: createdAt(),
-});
+}).enableRLS();
 
 /** One row per day. `date` is a calendar date in America/New_York. */
 export const dailySets = pgTable("daily_sets", {
   date: date("date", { mode: "string" }).primaryKey(),
   createdAt: createdAt(),
-});
+}).enableRLS();
 
 /** The 5 ordered questions of a daily set. `position` 1 is the easiest, 5 the hardest. */
 export const dailySetQuestions = pgTable(
@@ -96,7 +114,7 @@ export const dailySetQuestions = pgTable(
     unique("daily_set_questions_date_question_unique").on(t.date, t.questionId),
     check("daily_set_questions_position_range", sql`${t.position} between 1 and 5`),
   ],
-);
+).enableRLS();
 
 /** One play session: a player's Daily 5, or a free-play round. */
 export const rounds = pgTable(
@@ -127,7 +145,7 @@ export const rounds = pgTable(
     ),
     check("rounds_difficulty_range", sql`${t.difficulty} is null or ${t.difficulty} between 1 and 4`),
   ],
-);
+).enableRLS();
 
 /** The ordered questions served in a round. A daily round copies the day's set. */
 export const roundQuestions = pgTable(
@@ -146,7 +164,7 @@ export const roundQuestions = pgTable(
     unique("round_questions_round_question_unique").on(t.roundId, t.questionId),
     check("round_questions_position_positive", sql`${t.position} >= 1`),
   ],
-);
+).enableRLS();
 
 export const answers = pgTable(
   "answers",
@@ -168,7 +186,7 @@ export const answers = pgTable(
       foreignColumns: [roundQuestions.roundId, roundQuestions.questionId],
     }),
   ],
-);
+).enableRLS();
 
 export const streaks = pgTable("streaks", {
   playerId: uuid("player_id")
@@ -178,7 +196,7 @@ export const streaks = pgTable("streaks", {
   longest: integer("longest").notNull().default(0),
   lastPlayedDate: date("last_played_date", { mode: "string" }),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
-});
+}).enableRLS();
 
 export const seenQuestions = pgTable(
   "seen_questions",
@@ -192,7 +210,7 @@ export const seenQuestions = pgTable(
     firstSeenAt: timestamp("first_seen_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [primaryKey({ columns: [t.playerId, t.questionId] })],
-);
+).enableRLS();
 
 /** Every grading decision. This log becomes the grader's eval set, so never skip a write. */
 export const gradingLog = pgTable("grading_log", {
@@ -209,7 +227,7 @@ export const gradingLog = pgTable("grading_log", {
   /** The model that ruled, when method is "llm". */
   model: text("model"),
   createdAt: createdAt(),
-});
+}).enableRLS();
 
 /**
  * A player saying a question is wrong or unfair. Reviewed in Supabase for now.
@@ -229,4 +247,4 @@ export const questionFlags = pgTable(
     createdAt: createdAt(),
   },
   (t) => [unique("question_flags_question_player_unique").on(t.questionId, t.playerId)],
-);
+).enableRLS();

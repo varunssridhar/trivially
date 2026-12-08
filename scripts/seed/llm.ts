@@ -1,31 +1,9 @@
-import Anthropic from "@anthropic-ai/sdk";
-import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
-import { existsSync } from "node:fs";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
-import path from "node:path";
 import { z } from "zod";
-import { normalizeAnswer } from "./normalize";
+import { askJson } from "../lib/claude";
+import { uniqueAnswers } from "../lib/normalize";
 import type { Candidate, SkipReason } from "./types";
 
 export const REWRITE_MODEL = process.env.SEED_MODEL ?? "claude-sonnet-5-5";
-export const VERIFY_MODEL = process.env.VERIFY_MODEL ?? "claude-opus-5-5";
-
-export const usage = new Map<string, { input: number; output: number }>();
-function addUsage(model: string, u: { input_tokens: number; output_tokens: number }) {
-  const t = usage.get(model) ?? { input: 0, output: 0 };
-  t.input += u.input_tokens;
-  t.output += u.output_tokens;
-  usage.set(model, t);
-}
-
-let client: Anthropic | undefined;
-function getClient(): Anthropic {
-  // Reads ANTHROPIC_API_KEY (or an `ant auth login` profile) from the environment.
-  client ??= new Anthropic({ maxRetries: 4 });
-  return client;
-}
-
-// ---------------------------------------------------------------- rewrite
 
 export const RewriteSchema = z.object({
   verdict: z.enum(["ok", "skip"]),
@@ -36,11 +14,13 @@ export const RewriteSchema = z.object({
     "multiple_valid",
     "disputed_answer",
     "time_sensitive",
+    "dull",
   ]),
   question: z.string(),
   canonical_answer: z.string(),
   accepted_answers: z.array(z.string()),
   difficulty: z.enum(["easy", "medium", "hard", "expert"]),
+  why_fact: z.string(),
   note: z.string(),
 });
 
@@ -52,6 +32,7 @@ First decide whether the question can be kept. Set verdict "skip" and the matchi
 - multiple_valid: more than one answer is correct for the question as you would write it. This includes the case where one of the original wrong choices would also be a correct answer.
 - disputed_answer: you doubt that the stated correct answer is right: it looks factually wrong, outdated, or contested by credible sources.
 - time_sensitive: the answer changes over time (current records, "latest", "currently", "newest").
+- dull: rote recall with no interesting hook: nothing surprising to learn and nothing fun to work out (for example "What is the chemical symbol for tin?"). This is about interest, not difficulty: an easy question can still be fun.
 Prefer skipping over guessing. A skipped question costs nothing; a wrong or unfair one costs player trust.
 
 If you keep it (verdict "ok", skip_reason "none"):
@@ -59,8 +40,9 @@ If you keep it (verdict "ok", skip_reason "none"):
 - canonical_answer: the best form of the correct answer, in the shortest natural form (fix capitalization and typos).
 - accepted_answers: 1 to 6 answers a player might reasonably type that are fully correct. The first must be canonical_answer. Add alternates only when they are natural: spelling variants, common abbreviations or full forms, with or without "the", a surname alone when it identifies a person unambiguously, numerals versus words, alternate transliterations. When there is only one natural form, return just the canonical answer. Never add looser answers that would also match something else, and never add any of the wrong choices.
 - difficulty: how hard this is for an average adult answering from memory with no choices: easy (most people know it), medium (many know it), hard (few know it), expert (very few know it). The source's easy/medium/hard label is only a hint; removing the choices usually makes a question harder.
+- why_fact: one sentence shown after the player answers, with a surprising or delightful fact about the answer. It must be well established. Do not include specific numbers or dates unless you are certain of them. Do not just restate the question or the answer. If you have no fact you are sure of, return "".
 
-When you skip, set question and canonical_answer to "", accepted_answers to [], and put one short sentence in note. When you keep a question, use note only to flag a concern; otherwise "".`;
+When you skip, set question, canonical_answer and why_fact to "", accepted_answers to [], and put one short sentence in note. When you keep a question, use note only to flag a concern; otherwise "".`;
 
 export type RewriteResult =
   | {
@@ -69,6 +51,8 @@ export type RewriteResult =
       canonicalAnswer: string;
       acceptedAnswers: string[];
       difficulty: 1 | 2 | 3 | 4;
+      /** Not yet checked: the verify pass decides whether it is stored. */
+      whyFact: string | null;
       note: string;
     }
   | { kind: "skip"; reason: SkipReason; note: string };
@@ -86,99 +70,37 @@ export function toRewriteResult(out: z.infer<typeof RewriteSchema>): RewriteResu
   if (!question || !canonical) {
     return { kind: "skip", reason: "invalid_output", note: "empty question or answer" };
   }
-  const seen = new Set<string>();
-  const accepted: string[] = [];
-  for (const a of [canonical, ...out.accepted_answers.map((x) => x.trim())]) {
-    const key = normalizeAnswer(a);
-    if (!key || seen.has(key)) continue;
-    seen.add(key);
-    accepted.push(a);
-  }
   return {
     kind: "ok",
     question,
     canonicalAnswer: canonical,
-    acceptedAnswers: accepted.slice(0, 6),
+    acceptedAnswers: uniqueAnswers(canonical, out.accepted_answers).slice(0, 6),
     difficulty: DIFFICULTY[out.difficulty],
+    whyFact: out.why_fact.trim() || null,
     note: out.note,
   };
 }
 
-async function cached<T>(dir: string, model: string, id: string, compute: () => Promise<T>): Promise<T> {
-  const file = path.resolve("data/cache", dir, model, `${id}.json`);
-  if (existsSync(file)) return JSON.parse(await readFile(file, "utf8")) as T;
-  const value = await compute();
-  await mkdir(path.dirname(file), { recursive: true });
-  await writeFile(file, JSON.stringify(value, null, 2));
-  return value;
-}
-
-export function rewriteQuestion(c: Candidate): Promise<RewriteResult> {
-  return cached("rewrite", REWRITE_MODEL, c.sourceId, async () => {
-    const res = await getClient().messages.parse({
-      model: REWRITE_MODEL,
-      max_tokens: 4000,
-      system: REWRITE_SYSTEM,
-      output_config: { format: zodOutputFormat(RewriteSchema), effort: "medium" },
-      messages: [
-        {
-          role: "user",
-          content: JSON.stringify({
-            source_category: c.category,
-            source_difficulty: c.difficultyHint,
-            question: c.originalText,
-            correct_answer: c.correctAnswer,
-            wrong_choices: c.wrongAnswers,
-          }),
-        },
-      ],
-    });
-    addUsage(REWRITE_MODEL, res.usage);
-    if (res.stop_reason === "refusal") {
-      return { kind: "skip", reason: "model_refused", note: "the model declined this request" } as RewriteResult;
-    }
-    if (!res.parsed_output) {
-      return { kind: "skip", reason: "invalid_output", note: "output did not match the schema" } as RewriteResult;
-    }
-    return toRewriteResult(res.parsed_output);
+export async function rewriteQuestion(c: Candidate): Promise<RewriteResult> {
+  const reply = await askJson({
+    step: "rewrite",
+    model: REWRITE_MODEL,
+    system: REWRITE_SYSTEM,
+    input: JSON.stringify({
+      source_category: c.category,
+      source_difficulty: c.difficultyHint,
+      question: c.originalText,
+      correct_answer: c.correctAnswer,
+      wrong_choices: c.wrongAnswers,
+    }),
+    schema: RewriteSchema,
+    maxTokens: 4000,
   });
+  if (reply.kind === "refused") {
+    return { kind: "skip", reason: "model_refused", note: "the model declined this request" };
+  }
+  if (reply.kind === "invalid") {
+    return { kind: "skip", reason: "invalid_output", note: "output did not match the schema" };
+  }
+  return toRewriteResult(reply.value);
 }
-
-// ----------------------------------------------------------------- verify
-
-const VerifySchema = z.object({
-  answer: z.string(),
-  confident: z.boolean(),
-});
-
-const VERIFY_SYSTEM = `You are a trivia expert answering a question that has no answer choices. Reply with the shortest correct answer: a name, number, term or short phrase, with no explanation. If you are not sure of the answer, or the question cannot be answered as written, give your best guess and set confident to false.`;
-
-export interface VerifyResult {
-  answer: string;
-  confident: boolean;
-  /** Set when the verifier gave no usable answer (refusal or bad output). */
-  problem?: string;
-}
-
-/** A second model answers the rewritten question on its own, without seeing the accepted answers. */
-export function verifyQuestion(sourceId: string, question: string): Promise<VerifyResult> {
-  return cached("verify", VERIFY_MODEL, sourceId, async () => {
-    const res = await getClient().messages.parse({
-      model: VERIFY_MODEL,
-      max_tokens: 2000,
-      system: VERIFY_SYSTEM,
-      output_config: { format: zodOutputFormat(VerifySchema), effort: "medium" },
-      messages: [{ role: "user", content: question }],
-    });
-    addUsage(VERIFY_MODEL, res.usage);
-    if (res.stop_reason === "refusal") {
-      return { answer: "", confident: false, problem: "verifier declined" } as VerifyResult;
-    }
-    if (!res.parsed_output) {
-      return { answer: "", confident: false, problem: "verifier output did not match the schema" } as VerifyResult;
-    }
-    return res.parsed_output as VerifyResult;
-  });
-}
-
-export { Anthropic };

@@ -5,8 +5,15 @@
     {
       "idx": 0,
       "version": "7",
-      "when": 1796702594290,
-      "tag": "0000_massive_dexter_bennett",
+      "when": 1796704881326,
+      "tag": "0000_unusual_logan",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796704882080,
+      "tag": "0001_updated_at_trigger",
       "breakpoints": true
     }
   ]

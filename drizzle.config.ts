@@ -4,7 +4,7 @@ import { defineConfig } from "drizzle-kit";
 // drizzle-kit does not read .env.local by itself.
 if (existsSync(".env.local")) process.loadEnvFile(".env.local");
 
-// Migrations use the direct connection. The app itself uses the pooler (DATABASE_URL).
+// Migrations use the session pooler (DIRECT_URL). The app uses the transaction pooler (DATABASE_URL).
 export default defineConfig({
   dialect: "postgresql",
   schema: "./src/db/schema.ts",

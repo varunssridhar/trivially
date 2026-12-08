@@ -26,10 +26,13 @@ A daily trivia game played on the web and, later, by text. Five questions a day,
 
 ## Conventions
 
+- Every table calls `.enableRLS()` and has no policies. The app connects as the `postgres` role, which bypasses RLS.
+- `questions.updated_at` is set by a database trigger on every update (and by Drizzle's `update()`). The trigger lives in the hand-written migration `drizzle/0001_updated_at_trigger.sql`; never delete it when regenerating migrations.
+
 - Keep pull requests small and focused on one task. Explain the plan before making large or multi-file changes.
 - Write tests for game logic and the grader before marking a task done. UI tests are optional for now.
 - Put secrets only in `.env.local` (gitignored) and Vercel environment variables. Never commit keys. Keep `.env.example` up to date.
-- Environment variables: `DATABASE_URL` (Supabase pooler, used by the app and the seed script, `prepare: false`), `DIRECT_URL` (direct connection, used only by drizzle-kit migrations), `ANTHROPIC_API_KEY`. Optional: `SEED_MODEL` (default `claude-sonnet-5-5`) and `VERIFY_MODEL` (default `claude-opus-5-5`) for the seed script.
+- Environment variables: `DATABASE_URL` (Supabase transaction pooler, port 6543, used by the app and the seed script, `prepare: false`), `DIRECT_URL` (Supabase session pooler, port 5432, IPv4, used only by drizzle-kit migrations; not the direct `db.` host), `ANTHROPIC_API_KEY`. Optional: `SEED_MODEL` (default `claude-sonnet-5-5`) and `VERIFY_MODEL` (default `claude-opus-5-5`) for the seed script.
 - When a product or technical decision is made during a session, add one line to `docs/decisions.md` (date, decision, why).
 
 ## Commands
@@ -42,10 +45,12 @@ Run with pnpm (`packageManager` is pinned in `package.json`).
 - `pnpm test`: run tests once (`pnpm test:watch` to watch)
 - `pnpm db:generate`: write a migration from `src/db/schema.ts` into `drizzle/` (no database needed)
 - `pnpm db:migrate`: apply migrations to the database at `DIRECT_URL`
-- `pnpm seed`: import and convert starter questions from Open Trivia DB. Flags go after `--`: `--target N` (default 200), `--dry-run` (fetch and filter only), `--refresh` (ignore cached API responses), `--concurrency N`
+- `pnpm seed`: import and convert starter questions from Open Trivia DB. Flags: `--target N` (default 200), `--dry-run` (fetch and filter only), `--refresh` (ignore cached API responses), `--concurrency N`
+- `pnpm import:pack <file>`: import a hand-written question pack (format in `data/packs/README.md`). Flags: `--dry-run` (validate only), `--concurrency N`. Not `pnpm import`, which is a built-in pnpm command
 
 Notes on `pnpm seed`:
 - Raw Open Trivia DB responses and every LLM result are cached under `data/cache/` (gitignored), so re-runs cost nothing and don't call the API again.
 - It is safe to re-run: questions are keyed on `(source, source_id)` and existing ones count toward the target.
 - Questions the verify pass confirms are inserted as `approved`; the rest as `draft`, with the reason in `data/seed-report.json` (gitignored).
+- The verify pass (`scripts/lib/verify.ts`, shared with `import:pack`) also fact-checks `why_fact`; an unconfirmed fact is stored as null.
 - Each question's original wrong choices go to `data/grader-negatives.json` (committed; it is a future grader test set and carries the CC BY-SA credit).
