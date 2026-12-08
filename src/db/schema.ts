@@ -42,7 +42,10 @@ export const questions = pgTable(
     /** 1 to 6 answers, always including the canonical answer. */
     acceptedAnswers: text("accepted_answers").array().notNull(),
     category: text("category").notNull(),
-    /** The LLM's guess: 1 Easy, 2 Medium, 3 Hard, 4 I'm Ken Jennings. */
+    /**
+     * The LLM's (or pack author's) guess, by the share of adults who would get it:
+     * 1 Easy (over 70%), 2 Medium (40-70%), 3 Hard (15-40%), 4 I'm Ken Jennings (under 15%).
+     */
     difficultyEstimate: smallint("difficulty_estimate").notNull(),
     /** Share of players who got it right (0 to 1). Null until there is real play data. */
     difficultyObserved: real("difficulty_observed"),
@@ -50,6 +53,8 @@ export const questions = pgTable(
     sourceId: text("source_id").notNull(),
     license: text("license").notNull(),
     attribution: text("attribution").notNull(),
+    /** Open Trivia DB's own label (easy, medium, hard), for the multiple-choice original. Null for packs. */
+    sourceDifficulty: text("source_difficulty"),
     /** The unmodified source question, kept for provenance. Null for generated questions. */
     originalText: text("original_text"),
     /** Where the answer can be checked. */
@@ -74,6 +79,10 @@ export const questions = pgTable(
     unique("questions_source_source_id_unique").on(t.source, t.sourceId),
     check("questions_accepted_answers_count", sql`cardinality(${t.acceptedAnswers}) between 1 and 6`),
     check("questions_difficulty_estimate_range", sql`${t.difficultyEstimate} between 1 and 4`),
+    check(
+      "questions_source_difficulty_values",
+      sql`${t.sourceDifficulty} is null or ${t.sourceDifficulty} in ('easy', 'medium', 'hard')`,
+    ),
     check("questions_time_sensitive_needs_as_of", sql`${t.timeSensitive} = false or ${t.asOf} is not null`),
     check(
       "questions_difficulty_observed_range",

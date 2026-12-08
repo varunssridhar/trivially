@@ -37,9 +37,9 @@ pnpm import:pack data/packs/my-pack.json             # verify and insert
 | --- | --- | --- |
 | `text` | yes | The question, answerable without choices, with one correct answer |
 | `canonical_answer` | yes | The best form of the answer |
-| `accepted_answers` | yes | 1 to 6 answers a player might type. The canonical answer is added first if it is missing, and counts toward the 6. Don't invent variants when there is only one natural form |
+| `accepted_answers` | yes | 1 to 6 answers a player might type. The canonical answer is added first if it is missing, and counts toward the 6. Only true variants of the canonical answer, never broader or adjacent ones. Don't invent variants when there is only one natural form |
 | `category` | yes | One of the 15 below, spelled exactly |
-| `difficulty` | yes | 1 Easy, 2 Medium, 3 Hard, 4 I'm Ken Jennings |
+| `difficulty` | yes | Share of adults who would get it: 1 Easy (over 70%), 2 Medium (40–70%), 3 Hard (15–40%), 4 I'm Ken Jennings (under 15%) |
 | `source_url` | yes | An `http(s)` link where the answer can be checked |
 | `as_of` | if `time_sensitive` | `YYYY-MM-DD`, the date the answer was true |
 | `time_sensitive` | no | `true` if the answer can change. Defaults to `false` |

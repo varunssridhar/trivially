@@ -1,0 +1,2 @@
+ALTER TABLE "questions" ADD COLUMN "source_difficulty" text;--> statement-breakpoint
+ALTER TABLE "questions" ADD CONSTRAINT "questions_source_difficulty_values" CHECK ("questions"."source_difficulty" is null or "questions"."source_difficulty" in ('easy', 'medium', 'hard'));

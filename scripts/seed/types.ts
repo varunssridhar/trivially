@@ -8,6 +8,11 @@ export interface OpenTdbQuestion {
   incorrect_answers: string[];
 }
 
+/** Open Trivia DB's label, or null if it is not one we recognise. */
+export function sourceDifficulty(label: string): "easy" | "medium" | "hard" | null {
+  return label === "easy" || label === "medium" || label === "hard" ? label : null;
+}
+
 /** A question that passed the filter and is ready for the LLM. */
 export interface Candidate {
   /** Stable hash of the source question; there is no id in Open Trivia DB. */
