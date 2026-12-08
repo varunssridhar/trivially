@@ -8,3 +8,4 @@ data/cache/
 next-env.d.ts
 *.tsbuildinfo
 data/seed-report.json
+data/import-report.json

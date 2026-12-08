@@ -11,6 +11,7 @@ CREATE TABLE "answers" (
 	CONSTRAINT "answers_round_question_unique" UNIQUE("round_id","question_id")
 );
 --> statement-breakpoint
+ALTER TABLE "answers" ENABLE ROW LEVEL SECURITY;--> statement-breakpoint
 CREATE TABLE "daily_set_questions" (
 	"date" date NOT NULL,
 	"position" smallint NOT NULL,
@@ -20,11 +21,13 @@ CREATE TABLE "daily_set_questions" (
 	CONSTRAINT "daily_set_questions_position_range" CHECK ("daily_set_questions"."position" between 1 and 5)
 );
 --> statement-breakpoint
+ALTER TABLE "daily_set_questions" ENABLE ROW LEVEL SECURITY;--> statement-breakpoint
 CREATE TABLE "daily_sets" (
 	"date" date PRIMARY KEY NOT NULL,
 	"created_at" timestamp with time zone DEFAULT now() NOT NULL
 );
 --> statement-breakpoint
+ALTER TABLE "daily_sets" ENABLE ROW LEVEL SECURITY;--> statement-breakpoint
 CREATE TABLE "grading_log" (
 	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"answer_id" uuid,
@@ -37,6 +40,7 @@ CREATE TABLE "grading_log" (
 	"created_at" timestamp with time zone DEFAULT now() NOT NULL
 );
 --> statement-breakpoint
+ALTER TABLE "grading_log" ENABLE ROW LEVEL SECURITY;--> statement-breakpoint
 CREATE TABLE "players" (
 	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"auth_user_id" uuid,
@@ -45,6 +49,7 @@ CREATE TABLE "players" (
 	CONSTRAINT "players_auth_user_id_unique" UNIQUE("auth_user_id")
 );
 --> statement-breakpoint
+ALTER TABLE "players" ENABLE ROW LEVEL SECURITY;--> statement-breakpoint
 CREATE TABLE "question_flags" (
 	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"question_id" uuid NOT NULL,
@@ -54,6 +59,7 @@ CREATE TABLE "question_flags" (
 	CONSTRAINT "question_flags_question_player_unique" UNIQUE("question_id","player_id")
 );
 --> statement-breakpoint
+ALTER TABLE "question_flags" ENABLE ROW LEVEL SECURITY;--> statement-breakpoint
 CREATE TABLE "questions" (
 	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"text" text NOT NULL,
@@ -67,6 +73,10 @@ CREATE TABLE "questions" (
 	"license" text NOT NULL,
 	"attribution" text NOT NULL,
 	"original_text" text,
+	"source_url" text,
+	"as_of" date,
+	"time_sensitive" boolean DEFAULT false NOT NULL,
+	"why_fact" text,
 	"status" "question_status" DEFAULT 'draft' NOT NULL,
 	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
 	"updated_at" timestamp with time zone DEFAULT now() NOT NULL,
@@ -76,6 +86,7 @@ CREATE TABLE "questions" (
 	CONSTRAINT "questions_difficulty_observed_range" CHECK ("questions"."difficulty_observed" is null or "questions"."difficulty_observed" between 0 and 1)
 );
 --> statement-breakpoint
+ALTER TABLE "questions" ENABLE ROW LEVEL SECURITY;--> statement-breakpoint
 CREATE TABLE "round_questions" (
 	"round_id" uuid NOT NULL,
 	"position" smallint NOT NULL,
@@ -85,6 +96,7 @@ CREATE TABLE "round_questions" (
 	CONSTRAINT "round_questions_position_positive" CHECK ("round_questions"."position" >= 1)
 );
 --> statement-breakpoint
+ALTER TABLE "round_questions" ENABLE ROW LEVEL SECURITY;--> statement-breakpoint
 CREATE TABLE "rounds" (
 	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"player_id" uuid NOT NULL,
@@ -98,6 +110,7 @@ CREATE TABLE "rounds" (
 	CONSTRAINT "rounds_difficulty_range" CHECK ("rounds"."difficulty" is null or "rounds"."difficulty" between 1 and 4)
 );
 --> statement-breakpoint
+ALTER TABLE "rounds" ENABLE ROW LEVEL SECURITY;--> statement-breakpoint
 CREATE TABLE "seen_questions" (
 	"player_id" uuid NOT NULL,
 	"question_id" uuid NOT NULL,
@@ -105,6 +118,7 @@ CREATE TABLE "seen_questions" (
 	CONSTRAINT "seen_questions_player_id_question_id_pk" PRIMARY KEY("player_id","question_id")
 );
 --> statement-breakpoint
+ALTER TABLE "seen_questions" ENABLE ROW LEVEL SECURITY;--> statement-breakpoint
 CREATE TABLE "streaks" (
 	"player_id" uuid PRIMARY KEY NOT NULL,
 	"current" integer DEFAULT 0 NOT NULL,
@@ -113,6 +127,7 @@ CREATE TABLE "streaks" (
 	"updated_at" timestamp with time zone DEFAULT now() NOT NULL
 );
 --> statement-breakpoint
+ALTER TABLE "streaks" ENABLE ROW LEVEL SECURITY;--> statement-breakpoint
 ALTER TABLE "answers" ADD CONSTRAINT "answers_round_question_fk" FOREIGN KEY ("round_id","question_id") REFERENCES "public"."round_questions"("round_id","question_id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "daily_set_questions" ADD CONSTRAINT "daily_set_questions_date_daily_sets_date_fk" FOREIGN KEY ("date") REFERENCES "public"."daily_sets"("date") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "daily_set_questions" ADD CONSTRAINT "daily_set_questions_question_id_questions_id_fk" FOREIGN KEY ("question_id") REFERENCES "public"."questions"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint

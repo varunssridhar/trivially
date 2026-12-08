@@ -19,16 +19,10 @@ import { parseArgs } from "node:util";
 import { createDb, schema } from "../../src/db";
 import { CATEGORIES, OPENTDB_CATEGORY_IDS, type Category } from "./categories";
 import { choiceOnlyReason } from "./filter";
-import {
-  Anthropic,
-  REWRITE_MODEL,
-  VERIFY_MODEL,
-  rewriteQuestion,
-  usage,
-  verifyQuestion,
-  type RewriteResult,
-} from "./llm";
-import { matchesAny } from "./normalize";
+import { isFatal, usage } from "../lib/claude";
+import { breakdown as fmt, count, describeError, pool, scriptArgs } from "../lib/util";
+import { VERIFY_MODEL, verify, type Verdict } from "../lib/verify";
+import { REWRITE_MODEL, rewriteQuestion, type RewriteResult } from "./llm";
 import { fetchCategory, toCandidate } from "./opentdb";
 import type { Candidate } from "./types";
 
@@ -43,29 +37,12 @@ type Ok = Extract<RewriteResult, { kind: "ok" }>;
 interface Accepted {
   candidate: Candidate;
   rewrite: Ok;
-  status: "approved" | "draft";
-  /** Why a question stayed a draft, when it did. */
-  draftReason?: string;
-  verifierAnswer: string;
-}
-
-function count<K extends string>(m: Map<K, number>, k: K) {
-  m.set(k, (m.get(k) ?? 0) + 1);
-}
-const fmt = (m: Map<string, number>) =>
-  m.size ? ` (${[...m].map(([k, v]) => `${k} ${v}`).join(", ")})` : "";
-
-async function pool<T>(items: T[], size: number, fn: (item: T) => Promise<void>) {
-  let next = 0;
-  await Promise.all(
-    Array.from({ length: Math.min(size, items.length) }, async () => {
-      while (next < items.length) await fn(items[next++]!);
-    }),
-  );
+  verdict: Verdict;
 }
 
 async function main() {
   const { values } = parseArgs({
+    args: scriptArgs(),
     options: {
       target: { type: "string", default: "200" },
       "dry-run": { type: "boolean", default: false },
@@ -162,26 +139,16 @@ async function main() {
           return;
         }
         rewritten++;
-        const v = await verifyQuestion(c.sourceId, r.question);
-        const match = v.confident && matchesAny(v.answer, r.acceptedAnswers);
-        let draftReason: string | undefined;
-        if (!match) {
-          draftReason = v.problem
-            ? v.problem
-            : !v.confident
-              ? `verifier was not confident (answered "${v.answer}")`
-              : `verifier answered "${v.answer}", which is not in the accepted answers`;
-        }
-        accepted.push({
-          candidate: c,
-          rewrite: r,
-          status: match ? "approved" : "draft",
-          draftReason,
-          verifierAnswer: v.answer,
+        const verdict = await verify({
+          question: r.question,
+          canonicalAnswer: r.canonicalAnswer,
+          acceptedAnswers: r.acceptedAnswers,
+          whyFact: r.whyFact,
         });
+        accepted.push({ candidate: c, rewrite: r, verdict });
         count(perCategory, c.category);
       } catch (err) {
-        if (err instanceof Anthropic.AuthenticationError || err instanceof Anthropic.PermissionDeniedError) throw err;
+        if (isFatal(err)) throw err;
         errors++;
         console.warn(`  error on ${c.sourceId}: ${err instanceof Error ? err.message : String(err)}`);
       }
@@ -228,7 +195,8 @@ async function main() {
             license: LICENSE,
             attribution: ATTRIBUTION,
             originalText: a.candidate.originalText,
-            status: a.status,
+            whyFact: a.verdict.whyFact,
+            status: a.verdict.status,
           })),
         )
         .onConflictDoNothing({ target: [schema.questions.source, schema.questions.sourceId] })
@@ -239,8 +207,9 @@ async function main() {
     }
 
     // 6. Report -----------------------------------------------------------------
-    const approved = toInsert.filter((a) => a.status === "approved").length;
-    const drafts = toInsert.filter((a) => a.status === "draft");
+    const approved = toInsert.filter((a) => a.verdict.status === "approved").length;
+    const drafts = toInsert.filter((a) => a.verdict.status === "draft");
+    const droppedFacts = toInsert.filter((a) => a.verdict.factDropped);
     await mkdir(path.dirname(REPORT_FILE), { recursive: true });
     await writeFile(
       REPORT_FILE,
@@ -252,8 +221,13 @@ async function main() {
             sourceId: a.candidate.sourceId,
             question: a.rewrite.question,
             acceptedAnswers: a.rewrite.acceptedAnswers,
-            verifierAnswer: a.verifierAnswer,
-            reason: a.draftReason,
+            verifierAnswer: a.verdict.verifierAnswer,
+            reason: a.verdict.draftReason,
+          })),
+          droppedFacts: droppedFacts.map((a) => ({
+            sourceId: a.candidate.sourceId,
+            fact: a.rewrite.whyFact,
+            reason: a.verdict.factDropped,
           })),
           skipped: skipLog,
         },
@@ -274,6 +248,7 @@ async function main() {
     if (errors) console.log(`  errors           ${errors} (re-run to retry them)`);
     console.log(`  approved         ${approved}`);
     console.log(`  draft            ${drafts.length}  (reasons in ${path.relative(process.cwd(), REPORT_FILE)})`);
+    console.log(`  fact dropped     ${droppedFacts.length}`);
     console.log(`  inserted         ${inserted}`);
     console.log("  per category     " + CATEGORIES.map((c) => `${c} ${perCategory.get(c) ?? 0}`).join(", "));
     for (const [model, u] of usage) console.log(`  tokens ${model}: ${u.input} in, ${u.output} out`);
@@ -317,6 +292,6 @@ async function writeNegatives(items: Accepted[]) {
 }
 
 main().catch((err) => {
-  console.error(err instanceof Error ? err.message : err);
+  console.error(describeError(err));
   process.exit(1);
 });
