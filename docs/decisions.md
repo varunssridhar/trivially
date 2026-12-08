@@ -48,3 +48,4 @@ One line per decision: date, decision, why. Newest at the bottom.
 | 2026-12-07 | Milestone 2: on sign-in from a second device, the account's player wins, the anonymous player's history merges into it, and the streak takes the longer of the two | Signing in should never cost a player their history or streak |
 | 2026-12-07 | One flag per player per question (unique on `(question_id, player_id)`); a repeat flag updates the existing row | Repeat taps shouldn't inflate how often a question looks flagged |
 | 2026-12-07 | Milestone 2 merge: if both players have a Daily 5 round for the same date, keep the account's round and leave that one round on the anonymous player; all other rounds and answers merge into the account | A player has one daily round per date, and nothing gets deleted |
+| 2026-12-07 | Visual direction and voice: playful and bright, like Wordle (Direction A in the design canvas), not a quiz-show host | More room for personality in a daily habit |

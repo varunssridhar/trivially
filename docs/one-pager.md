@@ -1,6 +1,6 @@
 # Trivially — One-Pager
 
-Last updated Dec 6, 2026 · Varun Sridhar · Live version: https://claude.ai/artifact/Db27nEjkGTjmHtDMBL44AV
+Last updated Dec 7, 2026 · Varun Sridhar · This file is the source of truth; `docs/decisions.md` has the detailed decision log.
 
 ## Thesis
 
@@ -31,19 +31,52 @@ The casual player drives v1. Hosts are the second wedge, and the one most likely
 
 The **why** card is a small, fun touch: after each answer, one surprising sentence about the topic. It turns a right/wrong result into something worth sharing.
 
+## Game modes
+
+Two modes, shown as a **Daily / Free play** toggle on the home screen. Both are "rounds" of questions in the same game service.
+
+| | Daily 5 | Free play |
+| --- | --- | --- |
+| What it is | The same 5 questions for everyone, once a day, easy to hard | Pick a category (or Mixed) and a difficulty (or Mixed), play a round of 10 |
+| Feels like | A shared ritual, like Wordle | A playground for practice |
+| Channels | Web and SMS | Web only |
+| Streaks and share grid | Yes, this is what they measure | Never; free play gets its own stats later (accuracy by category) |
+| Sign-in | Not needed (anonymous player in a cookie) | First round anonymous, then sign-in required |
+| Limit | One round per day | 10 questions per signed-in player per day free; more is a paid unlock |
+| Price | Free forever | Free up to the limit; the paid unlock is the Stripe milestone |
+
+Rules that keep the modes from interfering:
+
+- Free play never serves questions reserved for upcoming Daily 5 sets. The game service keeps 14 days of daily sets scheduled.
+- The free-play limit counts questions **served**, not answered, and an unfinished round resumes, so abandoning rounds doesn't reveal new questions.
+- When a free-play category and difficulty pool runs short, widen to the neighboring difficulty and tell the player.
+
+## Identity and sign-in
+
+Ask for sign-in only when it's worth something to the player.
+
+- **Daily 5:** no sign-in. Offer "sign in to save your streak across devices" after a few days.
+- **Free play:** the first round is anonymous; after that, sign in, so the daily limit follows the account rather than the browser.
+- **Paid unlock:** always tied to an account.
+- **How:** Supabase Auth with email magic link and Google. Phone number with a text code comes later with SMS, and links the web account to the SMS player.
+- **Merging:** an anonymous player becomes signed-in by linking to the account. If the account already has a player (a second device), the account's player wins, the anonymous history merges in, and the streak takes the longer of the two. If both played the same day's Daily 5, the account's round is kept.
+- Determined people can still create extra email accounts. That's acceptable for a hobby project.
+
 ## V1 scope
 
-V1 is one daily game, on two channels, that's good enough to share with 20 friends. The six differentiators above are the north star; v1 ships the first four in their simplest form.
+V1 is the Daily 5 on the web, good enough to share with 20 friends, followed by free play, payments, SMS and support in that order. The six differentiators above are the north star; v1 ships the first four in their simplest form.
 
 **In**
 
 - Daily 5: the same 5 questions for everyone, mixed categories, getting harder as you go
-- Web app plus SMS (Telegram as a stand-in while SMS registration is pending)
+- Free play with category and difficulty filters, 10 questions a day free (milestone 2)
 - Typed answers graded by the LLM, with a reason shown and a way to appeal
-- A starter bank of about 200 questions across 15 categories, converted from Open Trivia DB and run through the checking pipeline, growing toward 1,000
-- Streaks, a Wordle-style share grid, and a choice of delivery time
-- Flag a question; an admin view to review flags
-- Stripe in test mode: one paid unlock (extra rounds) to build the webhook and "what has this user paid for" plumbing
+- A starter bank of about 200 questions across 15 categories, converted from Open Trivia DB and run through the checking pipeline; raised to 500–1,000 before free play launches
+- Streaks and a Wordle-style share grid
+- Flag a question (reviewed in Supabase; no admin UI yet)
+- Sign-in with Supabase Auth (milestone 2)
+- Stripe in test mode: unlocking more free play, to build the webhook and "what has this user paid for" plumbing
+- SMS for the Daily 5, with a choice of delivery time (Telegram as a stand-in while SMS registration is pending)
 - Support agent v0, inside the same text thread, with 2 tools: restore a streak (once a month) and explain a grading call
 
 **Out (for now)**
@@ -53,21 +86,28 @@ V1 is one daily game, on two channels, that's good enough to share with 20 frien
 - Real charges, subscriptions, donations
 - Head-to-head play, leagues, a native app
 
-## Build plan: milestone 1
+## Build plan
 
-Milestone 1 is the database, the game service and the web app, with a basic grader built in from the start. Typed answers are the core of the game, so it isn't playable without one.
+### Milestone 1: the Daily 5 on the web
 
-1. **Database setup.** Tables for questions (with accepted answers), players, daily sets, answers and streaks. Track which questions each player has seen from day one; adding it later is painful.
-2. **Seed script.** Load Open Trivia DB, filter out questions that only work with choices, rewrite the rest with an LLM, and generate the accepted answers. Aim for 200 good questions.
-3. **Game service.** Daily 5 picked the same for everyone, check an answer, update the streak. A clean API with no web-specific logic, so SMS plugs in later.
+The database, the game service and the web app, with a basic grader built in from the start. Typed answers are the core of the game, so it isn't playable without one. No sign-in and no free-play screens yet, but the data model already supports both.
+
+1. **Database setup.** Questions (with accepted answers), players, daily sets, rounds and their questions, answers, streaks, seen questions, the grading log and question flags. *Done: schema and first migration.*
+2. **Seed script.** Load Open Trivia DB, filter out questions that only work with choices, rewrite the rest with Claude Sonnet, and have Claude Opus answer each one independently; matches are approved, the rest stay drafts. Aim for 200 good questions. *Done: script and tests; first runs pending.*
+3. **Game service.** Keep 14 days of Daily 5 sets scheduled, start a player's daily round, check an answer, update the streak. A clean API with no web-specific logic, so SMS plugs in later.
 4. **Grader v0.** Exact or fuzzy match against the accepted answers first; the LLM only when that's unclear. Cheap, and most rulings stay predictable.
-5. **Web app.** Play the Daily 5, see the result with a one-line reason, share the emoji grid.
+5. **Web app.** Play the Daily 5, see the result with a one-line reason, flag a question, share the grid.
 
 **Done when:** Varun and 5 friends play for a week without him stepping in.
 
-**After milestone 1, in order:** a flag button and admin view, then SMS through the channel adapter, then Stripe in test mode, then the support agent. Each depends on real play data or a stable game service API.
-
 **Habit from day one:** log every grading decision (the answer, the ruling, the reason). That log becomes the grader's eval set.
+
+### After milestone 1, in order
+
+1. **Milestone 2: sign-in and free play.** Supabase Auth, the free-play setup screen, rounds of 10 with the 10-a-day limit, merging anonymous players. Raise the question bank to 500–1,000 first.
+2. **Stripe in test mode.** Unlock more free play; webhooks decide what each player has paid for.
+3. **SMS.** The Daily 5 by text, through the channel adapter.
+4. **Support agent.** Inside the text thread, with limited tools.
 
 ## Question bank sources
 
@@ -88,9 +128,9 @@ The share-alike license means converted Open Trivia DB questions stay CC BY-SA a
 
 The product grows outward from the daily habit: first more content, then hosts, then social play. Each phase starts only once the gate before it is met, which keeps a hobby project from sprawling.
 
-1. **Daily habit (v1):** Daily 5 on web and SMS, LLM answer grader, streaks and share grid, Stripe test mode, support agent v0.
+1. **Daily habit (v1):** Daily 5 on web and SMS, free play, LLM answer grader, streaks and share grid, Stripe test mode, support agent v0.
    - *Gate:* 20 friends playing, 30% still playing after 30 days.
-2. **Any topic:** "Surprise me", topics on request, live difficulty tiers, why cards, no repeats per user.
+2. **Any topic:** "Surprise me", topics on request (generated and checked on demand), live difficulty tiers, why cards.
    - *Gate:* under 5 flagged questions per 1,000 served.
 3. **Hosts:** big-screen host mode, phones as buzzers, 20-question packs, paid packs with live Stripe.
    - *Gate:* 3 real events hosted with it.
@@ -134,8 +174,9 @@ The one metric that matters is **day-30 retention of daily players**. Wordle-sty
 
 Targets are starting guesses, to revisit after the first month.
 
-- [ ] Voice: is it playful like Wordle, or a smart-host voice like Jeopardy?
+- [x] Voice: playful, like Wordle (Direction A in the design canvas), which leaves more room for personality.
 - [ ] Grader cutoff: how unsure does fuzzy matching have to be before it hands off to the LLM?
 - [ ] How strict should the grader be? Partial credit for a close answer, or right or wrong only?
 - [ ] Is a daily SMS worth roughly 1 cent per message per user? Is there a cap on free SMS players?
-- [ ] Should the paid unlock be extra rounds, past days, or host packs?
+- [x] Paid unlock: more free play beyond 10 questions a day. The Daily 5 stays free.
+- [ ] Price and shape of the unlock: a one-time pack, a monthly pass, or both?
