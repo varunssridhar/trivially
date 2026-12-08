@@ -1,0 +1,50 @@
+# Decisions
+
+One line per decision: date, decision, why. Newest at the bottom.
+
+| Date | Decision | Why |
+| --- | --- | --- |
+| 2026-12-05 | Hobby project, not a company. Payments and the support agent are kept as learning goals | Practice in Stripe and agentic support without needing real revenue |
+| 2026-12-05 | Typed answers graded by an LLM, not multiple choice | Fairer and harder; the main AI showcase |
+| 2026-12-05 | One game service, with each channel (web, SMS, Telegram) as a thin adapter | Add channels without touching game logic |
+| 2026-12-05 | SMS over WhatsApp for the daily push in the US | Meta blocks marketing templates to US numbers; SMS is the only channel that can send the daily question first |
+| 2026-12-05 | Stripe in test mode only for v1 | Learn webhooks and paid unlocks without real charges |
+| 2026-12-06 | Starter bank: about 200 questions converted from Open Trivia DB (CC BY-SA 4.0, keep the credit) | Openly licensed; filter out choice-only questions and rewrite the rest as single-answer |
+| 2026-12-06 | TriviaQA used for grader evals only, never shown to players | License unclear |
+| 2026-12-06 | Skip The Trivia API and Jeopardy datasets | Non-commercial license / J! Archive's terms |
+| 2026-12-06 | Milestone 1 = database, game service, web app, plus grader v0 | Typed answers need a grader to be playable |
+| 2026-12-06 | Grader order: exact, then fuzzy, then the LLM only when still unclear | Cheap, and rulings stay predictable |
+| 2026-12-06 | Log every grading decision from day one | The log becomes the eval set |
+| 2026-12-07 | Open Trivia DB's 24 categories collapse into our 15 (mapping in `scripts/seed/categories.ts`); `category` is a text column | Matches the 15 in the one-pager and stays cheap to change |
+| 2026-12-07 | A daily set's 5 questions live in `daily_set_questions (date, position, question_id)`, not a `uuid[5]` column | Foreign keys keep the questions valid, and it is easy to ask which sets used a question |
+| 2026-12-07 | `questions.accepted_answers` holds 1 to 6 answers, always including the canonical one; no invented variants when there is one natural form | Loose variants make the grader lenient in ways nobody chose |
+| 2026-12-07 | `difficulty_estimate` is 1 to 4 (Easy, Medium, Hard, I'm Ken Jennings); `difficulty_observed` is the real correct-rate (0 to 1) and stays null until there is play data | The tier is computed from the rate in code, so the thresholds can change without a migration |
+| 2026-12-07 | Seed script rewrites with Claude Sonnet 5.5 and skips ambiguous, multiple-valid, needs-choices, time-sensitive and disputed-answer questions | A skipped question costs nothing; a wrong or unfair one costs player trust |
+| 2026-12-07 | Seed verify pass: a second model (default Claude Opus 5.5, `VERIFY_MODEL`) answers the rewritten question without seeing the accepted answers. A match makes the question `approved`; anything else stays `draft` and the reason is logged | Cheap independent check on the answer; the first step of the checking pipeline |
+| 2026-12-07 | Open Trivia DB has no question ids, so `source_id` is a hash of category, question and correct answer | Keeps re-runs idempotent and lets existing questions count toward the target |
+| 2026-12-07 | No auth in milestone 1: web players get an anonymous player id in a cookie. `player_identities` is deferred until SMS and Telegram | Keeps milestone 1 small; identities only matter once a second channel exists |
+| 2026-12-07 | Database is Supabase: `DATABASE_URL` (pooler, `prepare: false`) for the app and seed, `DIRECT_URL` for drizzle-kit migrations | The pooler runs in transaction mode and can't run migrations or prepared statements |
+| 2026-12-07 | Seed treats a model refusal as a skipped question rather than using server-side fallbacks | Trivia is benign, so refusals should be rare; skipping keeps the script on the stable API |
+| 2026-12-07 | Two game modes, shown as a Daily / Free play toggle on the home screen. Daily 5: the same 5 questions for everyone, web and SMS, drives streaks and the share grid. Free play: pick a category (or Mixed) and a difficulty (or Mixed), play a round of 10, web only | A shared daily habit, plus a way to keep playing on your own terms |
+| 2026-12-07 | Free play never affects streaks or daily stats; it gets its own stats later (accuracy by category) | Streaks and the share grid should mean one thing: you played the Daily 5 |
+| 2026-12-07 | Free play never serves questions reserved for upcoming daily sets | No spoilers, and the Daily 5 stays fresh for everyone |
+| 2026-12-07 | Free play allows 10 questions per signed-in player per America/New_York calendar day; more is a paid unlock, built in the Stripe milestone | Gives the Stripe milestone something real to unlock |
+| 2026-12-07 | A play session is a `round` (`daily` or `free_play`) with its questions in `round_questions`; `answers` reference `round_id`, unique on `(round_id, question_id)` | Both modes share one model, so free play slots in later |
+| 2026-12-07 | `players.auth_user_id` (nullable, unique) links a Supabase Auth user; an anonymous player becomes signed-in by setting it | History and streak carry over at sign-in |
+| 2026-12-07 | The free-play daily limit is counted from `rounds` and `answers`, with no separate counter table | One source of truth that can't drift |
+| 2026-12-07 | No entitlements table until the Stripe milestone | Nothing needs it yet |
+| 2026-12-07 | Daily 5 needs no sign-in: an anonymous player id in a cookie | No friction on the daily habit |
+| 2026-12-07 | Free play: the first round is anonymous, then sign-in is required | Lets people try it, and tracks the daily limit per account |
+| 2026-12-07 | Auth is Supabase Auth with email magic link and Google; phone OTP comes later with SMS | Already on Supabase, and no passwords to manage |
+| 2026-12-07 | Milestone 1 is the Daily 5 only, with no auth; build the round abstraction but no free-play UI | Ship the daily game first |
+| 2026-12-07 | Milestone 2 is auth and free play with the 10 per day limit | Free play's limit needs accounts |
+| 2026-12-07 | After milestone 2: Stripe test-mode unlock for more free play, then SMS, then the support agent | Replaces the earlier order, which put SMS before Stripe |
+| 2026-12-07 | A player gets one daily round per date (partial unique index where `type = 'daily'`); `rounds.player_id` is required; `answers` has no `player_id` and can only reference a question served in its round | Stops replaying the Daily 5, and keeps one source of truth for who answered what |
+| 2026-12-07 | The flag button ships in milestone 1, writing to `question_flags`; no admin UI yet, flags are reviewed in Supabase | Bad questions need a way out from the first week of play |
+| 2026-12-07 | Seed 200 questions now; raise to 500 to 1,000 before milestone 2 | 200 is enough for the Daily 5 but thin for free play's category and difficulty filters |
+| 2026-12-07 | When a free-play pool runs short, widen to the neighboring difficulty and tell the player | A full round beats a strict filter, as long as it isn't silent |
+| 2026-12-07 | The game service keeps 14 days of daily sets scheduled; a scheduled job tops it up later | Free play can only avoid reserved questions if the sets already exist |
+| 2026-12-07 | Milestone 2: the free-play limit counts questions served, not answered, and unfinished rounds resume | Otherwise abandoning rounds would reveal unlimited new questions |
+| 2026-12-07 | Milestone 2: on sign-in from a second device, the account's player wins, the anonymous player's history merges into it, and the streak takes the longer of the two | Signing in should never cost a player their history or streak |
+| 2026-12-07 | One flag per player per question (unique on `(question_id, player_id)`); a repeat flag updates the existing row | Repeat taps shouldn't inflate how often a question looks flagged |
+| 2026-12-07 | Milestone 2 merge: if both players have a Daily 5 round for the same date, keep the account's round and leave that one round on the anonymous player; all other rounds and answers merge into the account | A player has one daily round per date, and nothing gets deleted |
