@@ -1,0 +1,172 @@
+{
+  "source": "opentdb",
+  "license": "CC BY-SA 4.0",
+  "attribution": "Open Trivia DB (https://opentdb.com), CC BY-SA 4.0",
+  "items": [
+    {
+      "source_id": "0053631349170acb",
+      "category": "Mythology",
+      "question": "In Greek mythology, who was the wife of Zeus?",
+      "canonical_answer": "Hera",
+      "wrong_answers": [
+        "Aphrodite",
+        "Athena",
+        "Hestia"
+      ]
+    },
+    {
+      "source_id": "00556583625462ef",
+      "category": "History & Politics",
+      "question": "Who was the 40th President of the United States?",
+      "canonical_answer": "Ronald Reagan",
+      "wrong_answers": [
+        "Jimmy Carter",
+        "Bill Clinton",
+        "Richard Nixon"
+      ]
+    },
+    {
+      "source_id": "0076c71d2e5b05e0",
+      "category": "TV & Animation",
+      "question": "Which Japanese animation studio produced the 2007 mecha anime \"Tengen Toppa Gurren Lagann\"?",
+      "canonical_answer": "Gainax",
+      "wrong_answers": [
+        "Kyoto Animation",
+        "Pierrot",
+        "A-1 Pictures"
+      ]
+    },
+    {
+      "source_id": "00fd6661e11065b2",
+      "category": "Games",
+      "question": "In the game Warframe, what is the name of the large fish, fished in the Plains of Eidolon, that is known to eat unwary natives of Cetus?",
+      "canonical_answer": "Sharrac",
+      "wrong_answers": [
+        "Glappid",
+        "Karkina",
+        "Mawfish"
+      ]
+    },
+    {
+      "source_id": "01b7e78b92c4f8bc",
+      "category": "Art",
+      "question": "Which artist's New York studio was known as \"The Factory\"?",
+      "canonical_answer": "Andy Warhol",
+      "wrong_answers": [
+        "Roy Lichtenstein",
+        "David Hockney",
+        "Peter Blake"
+      ]
+    },
+    {
+      "source_id": "0224c6fe953e3f17",
+      "category": "Music",
+      "question": "Which former Take That member released the 1997 solo hit \"Angels\"?",
+      "canonical_answer": "Robbie Williams",
+      "wrong_answers": [
+        "Justin Timberlake",
+        "Harry Styles",
+        "Gary Barlow"
+      ]
+    },
+    {
+      "source_id": "04287eb02b5dd83b",
+      "category": "Film & Theatre",
+      "question": "What is the name of the small orange and white spherical droid introduced in \"Star Wars: The Force Awakens\"?",
+      "canonical_answer": "BB-8",
+      "wrong_answers": [
+        "BB-3",
+        "AA-A",
+        "R2-D2"
+      ]
+    },
+    {
+      "source_id": "068d4508504310cd",
+      "category": "Animals",
+      "question": "A carnivorous animal eats flesh. What does a nucivorous animal eat?",
+      "canonical_answer": "Nuts",
+      "wrong_answers": [
+        "Nothing",
+        "Fruit",
+        "Seaweed"
+      ]
+    },
+    {
+      "source_id": "06f5a6559c222791",
+      "category": "Sports",
+      "question": "Which boxer was banned after biting a piece off Evander Holyfield's ear during a 1997 fight?",
+      "canonical_answer": "Mike Tyson",
+      "wrong_answers": [
+        "Roy Jones Jr.",
+        "Evander Holyfield",
+        "Lennox Lewis"
+      ]
+    },
+    {
+      "source_id": "073f7acf8d30039b",
+      "category": "Computers",
+      "question": "In computing, how many bits make up a nibble?",
+      "canonical_answer": "4",
+      "wrong_answers": [
+        "16",
+        "32",
+        "2"
+      ]
+    },
+    {
+      "source_id": "07f933087c876f51",
+      "category": "General Knowledge",
+      "question": "What nickname was given to the Boeing 767 of Air Canada Flight 143 after it ran out of fuel mid-flight in 1983 and landed safely at a former air force base in Manitoba?",
+      "canonical_answer": "Gimli Glider",
+      "wrong_answers": [
+        "Gimli Microlight",
+        "Gimli Chaser",
+        "Gimli Superb"
+      ]
+    },
+    {
+      "source_id": "08149f68325c2272",
+      "category": "Geography",
+      "question": "What is the capital of South Korea?",
+      "canonical_answer": "Seoul",
+      "wrong_answers": [
+        "Pyongyang",
+        "Taegu",
+        "Kitakyushu"
+      ]
+    },
+    {
+      "source_id": "08333bbafb8bd67d",
+      "category": "Books & Comics",
+      "question": "In the Watchmen graphic novel, who is the second character to take up the mantle of Nite Owl?",
+      "canonical_answer": "Daniel Dreiberg",
+      "wrong_answers": [
+        "Nelson Gardner",
+        "Hollis Mason",
+        "Adrian Veidt"
+      ]
+    },
+    {
+      "source_id": "09bc0247cb5aebf5",
+      "category": "Celebrities",
+      "question": "Before voicing Pearl in Steven Universe, Deedee Magno Hall was a member of which American pop group that began on The All-New Mickey Mouse Club?",
+      "canonical_answer": "The Party",
+      "wrong_answers": [
+        "The Weather Girls",
+        "The Pussycat Dolls",
+        "The Cheetah Girls"
+      ]
+    },
+    {
+      "source_id": "0bf2f79c4abc3e33",
+      "category": "Science & Nature",
+      "question": "The islets of Langerhans, which contain insulin-producing cells, are found in which human organ?",
+      "canonical_answer": "Pancreas",
+      "wrong_answers": [
+        "Kidney",
+        "Liver",
+        "Brain"
+      ]
+    }
+  ]
+}
