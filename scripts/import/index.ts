@@ -15,6 +15,7 @@ import path from "node:path";
 import { parseArgs } from "node:util";
 import { createDb, schema } from "../../src/db";
 import { isFatal, usage } from "../lib/claude";
+import { applyQualityChecks, type BankQuestion } from "../lib/quality";
 import { describeError, pool, scriptArgs } from "../lib/util";
 import { VERIFY_MODEL, verify, type Verdict } from "../lib/verify";
 import { parsePack, sourceIdFor, splitDuplicates, type PackQuestion } from "./pack";
@@ -58,7 +59,9 @@ async function main() {
   }
   const { db, client } = createDb();
   try {
-    const existing = await db.select({ text: schema.questions.text }).from(schema.questions);
+    const existing = await db
+      .select({ text: schema.questions.text, canonicalAnswer: schema.questions.canonicalAnswer })
+      .from(schema.questions);
     const { fresh, duplicates } = splitDuplicates(
       pack.questions,
       existing.map((r) => r.text),
@@ -83,6 +86,17 @@ async function main() {
         console.warn(`  error on "${q.text}": ${err instanceof Error ? err.message : String(err)}`);
       }
     });
+
+    const bank: BankQuestion[] = [...existing];
+    for (const v of verified) {
+      const question = {
+        text: v.q.text,
+        canonicalAnswer: v.q.canonical_answer,
+        acceptedAnswers: v.q.accepted_answers,
+      };
+      v.verdict = applyQualityChecks(v.verdict, question, bank);
+      bank.push(question);
+    }
 
     let inserted = 0;
     if (verified.length) {

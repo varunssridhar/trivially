@@ -11,6 +11,14 @@ describe("judgeAnswer", () => {
   it("approves a confident matching answer", () => {
     expect(judgeAnswer(answered("uranus"), ["Uranus"]).status).toBe("approved");
   });
+  it("ignores a gloss in brackets", () => {
+    expect(judgeAnswer(answered("England (United Kingdom)"), ["England"]).status).toBe("approved");
+    expect(judgeAnswer(answered("Horse (a prancing black stallion)"), ["Horse"]).status).toBe("approved");
+  });
+  it("does not ignore a hedge or a wrong answer in front of the brackets", () => {
+    expect(judgeAnswer(answered("Uranus (or Neptune)"), ["Uranus"]).status).toBe("draft");
+    expect(judgeAnswer(answered("Neptune (Uranus)"), ["Uranus"]).status).toBe("draft");
+  });
   it("keeps a draft on a mismatch, low confidence or a refusal, saying why", () => {
     expect(judgeAnswer(answered("Neptune"), ["Uranus"])).toMatchObject({ status: "draft" });
     expect(judgeAnswer(answered("Uranus", false), ["Uranus"]).draftReason).toContain("not confident");

@@ -37,6 +37,15 @@ export interface Verdict {
   factDropped?: string;
 }
 
+/**
+ * The verifier often adds a gloss in brackets ("England (United Kingdom)"), so also try
+ * the answer without it. A bracket offering an alternative ("(or Neptune)") is a hedge,
+ * not a gloss, and stays.
+ */
+function matchesWithoutGloss(answer: string, accepted: string[]): boolean {
+  return matchesAny(answer, accepted) || matchesAny(answer.replace(/\((?![^()]*\bor\b)[^()]*\)/gi, " "), accepted);
+}
+
 export function judgeAnswer(
   reply: Reply<z.infer<typeof AnswerSchema>>,
   accepted: string[],
@@ -49,7 +58,7 @@ export function judgeAnswer(
   if (!confident) {
     return { status: "draft", draftReason: `verifier was not confident (answered "${answer}")`, verifierAnswer: answer };
   }
-  if (!matchesAny(answer, accepted)) {
+  if (!matchesWithoutGloss(answer, accepted)) {
     return {
       status: "draft",
       draftReason: `verifier answered "${answer}", which is not in the accepted answers`,

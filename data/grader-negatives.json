@@ -37,17 +37,6 @@
       ]
     },
     {
-      "source_id": "00fd6661e11065b2",
-      "category": "Games",
-      "question": "In the game Warframe, what is the name of the large fish, fished in the Plains of Eidolon, that is known to eat unwary natives of Cetus?",
-      "canonical_answer": "Sharrac",
-      "wrong_answers": [
-        "Glappid",
-        "Karkina",
-        "Mawfish"
-      ]
-    },
-    {
       "source_id": "01b7e78b92c4f8bc",
       "category": "Art",
       "question": "Which artist's New York studio was known as \"The Factory\"?",
@@ -70,6 +59,28 @@
       ]
     },
     {
+      "source_id": "039ea92384a45da1",
+      "category": "Games",
+      "question": "In the video game \"Portal 2\", what was the first name of Cave Johnson's personal assistant at Aperture Science?",
+      "canonical_answer": "Caroline",
+      "wrong_answers": [
+        "Heather",
+        "Melissa",
+        "Jane"
+      ]
+    },
+    {
+      "source_id": "03d33b744cd77dc8",
+      "category": "Art",
+      "question": "Which Norwegian artist painted \"The Scream\"?",
+      "canonical_answer": "Edvard Munch",
+      "wrong_answers": [
+        "Vincent Van Gogh",
+        "Picasso",
+        "Henri Matisse"
+      ]
+    },
+    {
       "source_id": "04287eb02b5dd83b",
       "category": "Film & Theatre",
       "question": "What is the name of the small orange and white spherical droid introduced in \"Star Wars: The Force Awakens\"?",
@@ -78,6 +89,61 @@
         "BB-3",
         "AA-A",
         "R2-D2"
+      ]
+    },
+    {
+      "source_id": "049f235201cb9935",
+      "category": "Music",
+      "question": "Which band released the 1991 album \"Out of Time\", featuring the hit \"Losing My Religion\"?",
+      "canonical_answer": "R.E.M.",
+      "wrong_answers": [
+        "U2",
+        "Coldplay",
+        "The Rolling Stones"
+      ]
+    },
+    {
+      "source_id": "04dcd21430808104",
+      "category": "Art",
+      "question": "Which Belgian surrealist painted \"The Treachery of Images,\" which shows a pipe beneath the French caption \"Ceci n'est pas une pipe\"?",
+      "canonical_answer": "René Magritte",
+      "wrong_answers": [
+        "Matisse",
+        "Modigliani",
+        "Munch"
+      ]
+    },
+    {
+      "source_id": "057fa38e5ab9e071",
+      "category": "Mythology",
+      "question": "In Greek mythology, what creatures are depicted with the faces of women and the bodies of birds of prey, such as vultures?",
+      "canonical_answer": "Harpies",
+      "wrong_answers": [
+        "Mermaids",
+        "Nymph",
+        "Lilith"
+      ]
+    },
+    {
+      "source_id": "060f3b74251f2e79",
+      "category": "Games",
+      "question": "What is the name for the shapes made of four connected squares that fall in the game Tetris?",
+      "canonical_answer": "Tetromino",
+      "wrong_answers": [
+        "Tetratile",
+        "Tetris",
+        "Tetripiece"
+      ]
+    },
+    {
+      "source_id": "063263fb11c268d4",
+      "category": "Music",
+      "question": "Which English band released the critically acclaimed 1997 album \"OK Computer\"?",
+      "canonical_answer": "Radiohead",
+      "wrong_answers": [
+        "R.E.M.",
+        "Nirvana",
+        "Coldplay"
       ]
     },
     {
@@ -103,6 +169,28 @@
       ]
     },
     {
+      "source_id": "070dcfdf4f3e00fe",
+      "category": "Music",
+      "question": "In what year was Avril Lavigne's debut studio album, \"Let Go\", released?",
+      "canonical_answer": "2002",
+      "wrong_answers": [
+        "2001",
+        "2004",
+        "2005"
+      ]
+    },
+    {
+      "source_id": "0738d7094690020b",
+      "category": "Animals",
+      "question": "The kākāpō, a large, flightless, nocturnal parrot, is native to which country?",
+      "canonical_answer": "New Zealand",
+      "wrong_answers": [
+        "South Africa",
+        "Australia",
+        "Madagascar"
+      ]
+    },
+    {
       "source_id": "073f7acf8d30039b",
       "category": "Computers",
       "question": "In computing, how many bits make up a nibble?",
@@ -111,6 +199,28 @@
         "16",
         "32",
         "2"
+      ]
+    },
+    {
+      "source_id": "079114de45661c52",
+      "category": "History & Politics",
+      "question": "In June 2017, Saudi Arabia and Egypt cut diplomatic ties with which Gulf country over its alleged support for terrorism?",
+      "canonical_answer": "Qatar",
+      "wrong_answers": [
+        "Bahrain",
+        "United States of America",
+        "Russia"
+      ]
+    },
+    {
+      "source_id": "07edff0dfbd165b6",
+      "category": "Music",
+      "question": "The heavy metal band Black Sabbath formed in which English city?",
+      "canonical_answer": "Birmingham",
+      "wrong_answers": [
+        "Manchester",
+        "London",
+        "Newcastle-Upon-Tyne"
       ]
     },
     {
@@ -136,6 +246,17 @@
       ]
     },
     {
+      "source_id": "083274115ef248a7",
+      "category": "Animals",
+      "question": "What protein, also found in human hair and fingernails, makes up the scales of snakes and most lizards?",
+      "canonical_answer": "Keratin",
+      "wrong_answers": [
+        "Ecdysis",
+        "Epidermis",
+        "Ankyloglossia"
+      ]
+    },
+    {
       "source_id": "08333bbafb8bd67d",
       "category": "Books & Comics",
       "question": "In the Watchmen graphic novel, who is the second character to take up the mantle of Nite Owl?",
@@ -144,6 +265,83 @@
         "Nelson Gardner",
         "Hollis Mason",
         "Adrian Veidt"
+      ]
+    },
+    {
+      "source_id": "0835cd0836f9ca31",
+      "category": "History & Politics",
+      "question": "After the 1516 Battle of Marj Dabiq, the Ottoman Empire took control of Jerusalem from which sultanate, based in Cairo?",
+      "canonical_answer": "Mamluk Sultanate",
+      "wrong_answers": [
+        "Ayyubid",
+        "Ummayyad",
+        "Seljuq"
+      ]
+    },
+    {
+      "source_id": "08c0ac6e0d47cd5f",
+      "category": "Games",
+      "question": "Which board game reviewer founded and runs The Dice Tower network of board game podcasts and videos?",
+      "canonical_answer": "Tom Vasel",
+      "wrong_answers": [
+        "Jason LeVine",
+        "Borth Sampson",
+        "Uncle Pennybags"
+      ]
+    },
+    {
+      "source_id": "08d7032618dbe39b",
+      "category": "Geography",
+      "question": "What is the capital city of Slovenia?",
+      "canonical_answer": "Ljubljana",
+      "wrong_answers": [
+        "Maribor",
+        "Velenje",
+        "Trbovlje"
+      ]
+    },
+    {
+      "source_id": "09076a6743e5ec49",
+      "category": "TV & Animation",
+      "question": "The fictional erotic art film 'Rochelle, Rochelle: A Young Girl's Strange Erotic Journey from Milan to Minsk' appears in which sitcom?",
+      "canonical_answer": "Seinfeld",
+      "wrong_answers": [
+        "Frasier",
+        "Cheers",
+        "Friends"
+      ]
+    },
+    {
+      "source_id": "098ff82646dc8db9",
+      "category": "Sports",
+      "question": "Which US city's NFL, NHL and MLB teams (the Steelers, Penguins and Pirates) all wear black and gold?",
+      "canonical_answer": "Pittsburgh",
+      "wrong_answers": [
+        "New York",
+        "Seattle",
+        "Tampa Bay"
+      ]
+    },
+    {
+      "source_id": "09a3b45a5918923f",
+      "category": "Film & Theatre",
+      "question": "Which retired Miami Dolphins quarterback played himself in both 'Ace Ventura: Pet Detective' and 'Little Nicky'?",
+      "canonical_answer": "Dan Marino",
+      "wrong_answers": [
+        "John Elway",
+        "Tom Brady",
+        "Joe Montana"
+      ]
+    },
+    {
+      "source_id": "09b873e461e70a6e",
+      "category": "Mythology",
+      "question": "Which ancient Egyptian god of fertility and reproduction was associated with lettuce, which was considered an aphrodisiac?",
+      "canonical_answer": "Min",
+      "wrong_answers": [
+        "Menu",
+        "Mut",
+        "Meret"
       ]
     },
     {
@@ -158,6 +356,72 @@
       ]
     },
     {
+      "source_id": "0a02de1bfcc50094",
+      "category": "Mythology",
+      "question": "In Norse mythology, the goddess Hel, ruler of the underworld realm of the dead, was the daughter of which trickster god?",
+      "canonical_answer": "Loki",
+      "wrong_answers": [
+        "Thor",
+        "Odin",
+        "Balder"
+      ]
+    },
+    {
+      "source_id": "0a1afe5ea3464bd4",
+      "category": "Computers",
+      "question": "When Gmail launched in 2004, how much free storage did it give each user, a figure far above what rivals like Hotmail offered at the time?",
+      "canonical_answer": "1 GB",
+      "wrong_answers": [
+        "512MB",
+        "5GB",
+        "Unlimited"
+      ]
+    },
+    {
+      "source_id": "0ac73d256b2aed89",
+      "category": "General Knowledge",
+      "question": "Before founding his own car company, Enzo Ferrari raced cars for which Italian manufacturer?",
+      "canonical_answer": "Alfa Romeo",
+      "wrong_answers": [
+        "Auto Union",
+        "Mercedes Benz",
+        "Bentley"
+      ]
+    },
+    {
+      "source_id": "0afae218368a5796",
+      "category": "TV & Animation",
+      "question": "In which US state is the real town that Matt Groening named the Simpsons' hometown of Springfield after?",
+      "canonical_answer": "Oregon",
+      "wrong_answers": [
+        "Springfield, Missouri",
+        "Springfield, Illinois",
+        "Springfield, Massachusetts"
+      ]
+    },
+    {
+      "source_id": "0be63301426cfb23",
+      "category": "TV & Animation",
+      "question": "Who is the villain of Disney's 1994 animated film \"The Lion King\"?",
+      "canonical_answer": "Scar",
+      "wrong_answers": [
+        "Fred",
+        "Jafar",
+        "Vada"
+      ]
+    },
+    {
+      "source_id": "0becd48283476eb4",
+      "category": "Books & Comics",
+      "question": "In the X-Men films, what is Magneto's real name?",
+      "canonical_answer": "Erik Lehnsherr",
+      "wrong_answers": [
+        "Charles Xavier",
+        "Pietro Maximoff",
+        "Johann Schmidt"
+      ]
+    },
+    {
       "source_id": "0bf2f79c4abc3e33",
       "category": "Science & Nature",
       "question": "The islets of Langerhans, which contain insulin-producing cells, are found in which human organ?",
@@ -166,6 +430,1711 @@
         "Kidney",
         "Liver",
         "Brain"
+      ]
+    },
+    {
+      "source_id": "0c011df263e02674",
+      "category": "Games",
+      "question": "Which small, electric-type Squirrel Pokémon, rarely seen in competitive play, helped Se Jun Park win the 2014 Pokémon VGC World Championship Masters Division final?",
+      "canonical_answer": "Pachirisu",
+      "wrong_answers": [
+        "Garchomp",
+        "Lapras",
+        "Primal Groudon"
+      ]
+    },
+    {
+      "source_id": "0c219efce300dbe2",
+      "category": "Animals",
+      "question": "What is the scientific (Latin binomial) name of the polar bear?",
+      "canonical_answer": "Ursus maritimus",
+      "wrong_answers": [
+        "Polar Bear",
+        "Ursus Spelaeus",
+        "Ursus Arctos"
+      ]
+    },
+    {
+      "source_id": "0c3b5d4be0c07586",
+      "category": "History & Politics",
+      "question": "Who was the British Prime Minister when the United Kingdom declared war on Germany in September 1939?",
+      "canonical_answer": "Neville Chamberlain",
+      "wrong_answers": [
+        "Clement Attlee",
+        "Winston Churchill",
+        "Stanley Baldwin"
+      ]
+    },
+    {
+      "source_id": "0c68a76ddf395b4c",
+      "category": "Books & Comics",
+      "question": "In The Lord of the Rings, who is the father of the dwarf Gimli?",
+      "canonical_answer": "Glóin",
+      "wrong_answers": [
+        "Thorin Oakenshield",
+        "Bombur",
+        "Dwalin"
+      ]
+    },
+    {
+      "source_id": "0ca3dc77baba4032",
+      "category": "Geography",
+      "question": "In which country are the White Cliffs of Dover located?",
+      "canonical_answer": "United Kingdom",
+      "wrong_answers": [
+        "United States",
+        "Netherlands",
+        "Sweden"
+      ]
+    },
+    {
+      "source_id": "0ca98e46ab82cab2",
+      "category": "Games",
+      "question": "In Dungeons & Dragons 5th edition, which character class gains its powers by making a pact with a powerful otherworldly being?",
+      "canonical_answer": "Warlock",
+      "wrong_answers": [
+        "Wizard",
+        "Sorceror",
+        "Cleric"
+      ]
+    },
+    {
+      "source_id": "0d4d5e691f9cfb29",
+      "category": "General Knowledge",
+      "question": "What animal appears on the logo of the German car maker Porsche?",
+      "canonical_answer": "Horse",
+      "wrong_answers": [
+        "Bull",
+        "Lion",
+        "Cheetah"
+      ]
+    },
+    {
+      "source_id": "0d9774069281ba42",
+      "category": "Sports",
+      "question": "Which national team won the 2015 Copa América, beating Argentina on penalties in the final?",
+      "canonical_answer": "Chile",
+      "wrong_answers": [
+        "Argentina",
+        "Brazil",
+        "Paraguay"
+      ]
+    },
+    {
+      "source_id": "0da07baa73cfed73",
+      "category": "Mythology",
+      "question": "Nidhogg, a dragon that gnaws at the roots of the world tree Yggdrasil, comes from which mythology?",
+      "canonical_answer": "Norse",
+      "wrong_answers": [
+        "Egyptian",
+        "Greek",
+        "Hindu"
+      ]
+    },
+    {
+      "source_id": "0dc88ace42abb07b",
+      "category": "TV & Animation",
+      "question": "Who was the original voice actor of Shaggy Rogers in the Scooby-Doo franchise?",
+      "canonical_answer": "Casey Kasem",
+      "wrong_answers": [
+        "Dante Basco",
+        "Billy West",
+        "Frank Welker"
+      ]
+    },
+    {
+      "source_id": "0e3a03c32ab3137d",
+      "category": "History & Politics",
+      "question": "In which US city was the Daughters of Bilitis, the first known lesbian rights organization in the United States, founded in 1955?",
+      "canonical_answer": "San Francisco",
+      "wrong_answers": [
+        "New York",
+        "Chicago",
+        "Los Angeles"
+      ]
+    },
+    {
+      "source_id": "0e6c00aae4a3ad51",
+      "category": "Games",
+      "question": "In poker strategy, what do the letters \"EV\" stand for in a term describing the average amount a play is expected to win or lose over the long run?",
+      "canonical_answer": "Expected Value",
+      "wrong_answers": [
+        "Equity Value",
+        "Equivalent Variation",
+        "Equity Variation"
+      ]
+    },
+    {
+      "source_id": "0eb233e1a4ed14b5",
+      "category": "History & Politics",
+      "question": "Which US president used the slogan \"Let's Make America Great Again\" in his 1980 campaign, decades before Donald Trump adopted a similar one?",
+      "canonical_answer": "Ronald Reagan",
+      "wrong_answers": [
+        "Jimmy Carter",
+        "Gerald Ford",
+        "Richard Nixon"
+      ]
+    },
+    {
+      "source_id": "0eef71c937ec583c",
+      "category": "General Knowledge",
+      "question": "What is the Zodiac symbol for Gemini?",
+      "canonical_answer": "Twins",
+      "wrong_answers": [
+        "Fish",
+        "Scales",
+        "Maiden"
+      ]
+    },
+    {
+      "source_id": "0f02bad7046625af",
+      "category": "Books & Comics",
+      "question": "Who wrote the children's book \"Green Eggs and Ham\"?",
+      "canonical_answer": "Dr. Seuss",
+      "wrong_answers": [
+        "Beatrix Potter",
+        "Roald Dahl",
+        "A.A. Milne"
+      ]
+    },
+    {
+      "source_id": "0f23b69f24da7eea",
+      "category": "Art",
+      "question": "Which artist painted the late 15th century mural 'The Last Supper' in Milan?",
+      "canonical_answer": "Leonardo da Vinci",
+      "wrong_answers": [
+        "Piero della Francesca",
+        "Paolo Uccello",
+        "Luca Pacioli"
+      ]
+    },
+    {
+      "source_id": "0fdfb24b898042a4",
+      "category": "TV & Animation",
+      "question": "Which actor has voiced a character in every Pixar feature film, from Toy Story through to recent releases, and is best known as Cliff Clavin on Cheers?",
+      "canonical_answer": "John Ratzenberger",
+      "wrong_answers": [
+        "Tom Hanks",
+        "Dave Foley",
+        "Geoffrey Rush"
+      ]
+    },
+    {
+      "source_id": "1004f5941cc204dc",
+      "category": "Games",
+      "question": "In a standard UK or US game of Monopoly, starting from Go, which square do you land on if you roll a double six on your first turn?",
+      "canonical_answer": "Electric Company",
+      "wrong_answers": [
+        "Water Works",
+        "Chance",
+        "Community Chest"
+      ]
+    },
+    {
+      "source_id": "103a5f1fbeb74aef",
+      "category": "Science & Nature",
+      "question": "Which American physicist built the first working laser in 1960?",
+      "canonical_answer": "Theodore Maiman",
+      "wrong_answers": [
+        "Nikola Tesla",
+        "Jack Kilby",
+        "Edith Clarke"
+      ]
+    },
+    {
+      "source_id": "10cdb79a343cd45c",
+      "category": "Books & Comics",
+      "question": "What are the first names of Batman's parents, Bruce Wayne's mother and father?",
+      "canonical_answer": "Thomas and Martha",
+      "wrong_answers": [
+        "Joey & Jackie",
+        "Jason & Sarah",
+        "Todd & Mira"
+      ]
+    },
+    {
+      "source_id": "115298f925b54dd0",
+      "category": "Music",
+      "question": "Which 1979 debut album by Joy Division has a cover showing stacked radio waves from the pulsar CP 1919?",
+      "canonical_answer": "Unknown Pleasures",
+      "wrong_answers": [
+        "The Dark Side of the Moon",
+        "London Calling",
+        "The Velvet Underground & Nico"
+      ]
+    },
+    {
+      "source_id": "116e55fa988eb018",
+      "category": "Music",
+      "question": "Who was the primary lyricist for the Canadian progressive rock band Rush?",
+      "canonical_answer": "Neil Peart",
+      "wrong_answers": [
+        "Geddy Lee",
+        "Alex Lifeson",
+        "John Rutsey"
+      ]
+    },
+    {
+      "source_id": "117de08e31c83841",
+      "category": "Film & Theatre",
+      "question": "In the 2002 horror comedy 'Bubba Ho-Tep', which famous singer does Bruce Campbell portray, living in a Texas nursing home?",
+      "canonical_answer": "Elvis Presley",
+      "wrong_answers": [
+        "Johnny Cash",
+        "Hank Williams, Sr.",
+        "Buddy Holly"
+      ]
+    },
+    {
+      "source_id": "11c48d7a057473c0",
+      "category": "Books & Comics",
+      "question": "In the Harry Potter books, what position does Harry play on his Gryffindor Quidditch team?",
+      "canonical_answer": "Seeker",
+      "wrong_answers": [
+        "Beater",
+        "Chaser",
+        "Keeper"
+      ]
+    },
+    {
+      "source_id": "123c9f26a2906ee7",
+      "category": "General Knowledge",
+      "question": "Which co-founder of virtual reality company Oculus VR died in a freak car accident in 2013?",
+      "canonical_answer": "Andrew Scott Reisse",
+      "wrong_answers": [
+        "Nate Mitchell",
+        "Jack McCauley",
+        "Palmer Luckey"
+      ]
+    },
+    {
+      "source_id": "12ba3e915023668e",
+      "category": "Science & Nature",
+      "question": "Which gaming console brand, whose first model launched in 1994 in Japan, is developed by Sony?",
+      "canonical_answer": "PlayStation",
+      "wrong_answers": [
+        "Xbox",
+        "Atari",
+        "Nintendo Switch"
+      ]
+    },
+    {
+      "source_id": "12d33dfdb27ef02b",
+      "category": "Science & Nature",
+      "question": "Which Japanese company manufactured the iconic TR-808 drum machine?",
+      "canonical_answer": "Roland",
+      "wrong_answers": [
+        "Technics",
+        "Korg",
+        "Casio"
+      ]
+    },
+    {
+      "source_id": "12daa1f7bc5d7581",
+      "category": "Mythology",
+      "question": "In Norse mythology, what is the name of the first man, who was created from an ash tree?",
+      "canonical_answer": "Ask",
+      "wrong_answers": [
+        "Asmund",
+        "Ake",
+        "Asger"
+      ]
+    },
+    {
+      "source_id": "1320f7d248e864c3",
+      "category": "Celebrities",
+      "question": "Who was Donald Trump's first wife, a Czech-born former model and skier whom he married in 1977?",
+      "canonical_answer": "Ivana Trump",
+      "wrong_answers": [
+        "Melania Knauss",
+        "Marla Maples",
+        "Nancy Davis"
+      ]
+    },
+    {
+      "source_id": "1339f69bf6115780",
+      "category": "History & Politics",
+      "question": "Which principal organ of the United Nations suspended operations in 1994 after Palau, the last UN trust territory, gained independence?",
+      "canonical_answer": "Trusteeship Council",
+      "wrong_answers": [
+        "Secretariat",
+        "General Assembly",
+        "Economic and Social Council"
+      ]
+    },
+    {
+      "source_id": "1439c51aa31484f0",
+      "category": "Games",
+      "question": "Which German player held the world chess championship from 1894 to 1921, the longest reign of any champion?",
+      "canonical_answer": "Emanuel Lasker",
+      "wrong_answers": [
+        "José Raúl Capablanca",
+        "Wilhelm Steinitz",
+        "Bobby Fischer"
+      ]
+    },
+    {
+      "source_id": "1475b75f3d568ace",
+      "category": "Games",
+      "question": "In Dungeons & Dragons 5th edition, which ability score modifier do you normally add to your initiative roll?",
+      "canonical_answer": "Dexterity",
+      "wrong_answers": [
+        "Speed",
+        "Strength",
+        "Wisdom"
+      ]
+    },
+    {
+      "source_id": "153cba6c1399b1d8",
+      "category": "Music",
+      "question": "On which 2011 M83 album does the synth-pop single \"Midnight City\" appear?",
+      "canonical_answer": "Hurry Up, We're Dreaming",
+      "wrong_answers": [
+        "Saturdays = Youth",
+        "Before the Dawn Heals Us",
+        "Junk"
+      ]
+    },
+    {
+      "source_id": "161371bf307a32cf",
+      "category": "TV & Animation",
+      "question": "What is the title of Ryūko Matoi's theme song in the anime Kill la Kill, performed by Hiroyuki Sawano's project with Mika Kobayashi?",
+      "canonical_answer": "Before My Body Is Dry",
+      "wrong_answers": [
+        "Don't Lose Your Way",
+        "Till I Die",
+        "Suck Your Blood"
+      ]
+    },
+    {
+      "source_id": "179dee1fc0977f1f",
+      "category": "General Knowledge",
+      "question": "Which Italian city is home to the car maker Fiat?",
+      "canonical_answer": "Turin",
+      "wrong_answers": [
+        "Maranello",
+        "Modena",
+        "Rome"
+      ]
+    },
+    {
+      "source_id": "18352c003a217596",
+      "category": "History & Politics",
+      "question": "The catastrophic 1986 nuclear accident in Ukraine, then part of the Soviet Union, happened at which nuclear power plant?",
+      "canonical_answer": "Chernobyl",
+      "wrong_answers": [
+        "Ignalina",
+        "Mayak",
+        "Kursk"
+      ]
+    },
+    {
+      "source_id": "1872409d1b1ca12a",
+      "category": "Books & Comics",
+      "question": "In the comic and animated series Invincible, what alien race is Mark Grayson's father, Omni-Man, from?",
+      "canonical_answer": "Viltrumite",
+      "wrong_answers": [
+        "Kryptonian",
+        "Kree",
+        "Irken"
+      ]
+    },
+    {
+      "source_id": "18bcc82d42a8929f",
+      "category": "TV & Animation",
+      "question": "In Nickelodeon's animated series \"The Loud House\", which of Lincoln's ten sisters is the ditzy, fashion-loving blonde character?",
+      "canonical_answer": "Leni",
+      "wrong_answers": [
+        "Luan",
+        "Luna",
+        "Lincoln"
+      ]
+    },
+    {
+      "source_id": "1a2fdd3016b169db",
+      "category": "Art",
+      "question": "Which ancient Greek sculptor designed the Athena Parthenos statue inside the Parthenon?",
+      "canonical_answer": "Phidias",
+      "wrong_answers": [
+        "Scopas",
+        "Hesiod",
+        "Praxiteles"
+      ]
+    },
+    {
+      "source_id": "1b7a21a7fc45c3a3",
+      "category": "Science & Nature",
+      "question": "What does the acronym GPS stand for?",
+      "canonical_answer": "Global Positioning System",
+      "wrong_answers": [
+        "Global Personal System",
+        "General Positioning System",
+        "General Personal Satellite"
+      ]
+    },
+    {
+      "source_id": "1bbd1d5257869a00",
+      "category": "Games",
+      "question": "In the Half-Life series, what food is Gordon Freeman said to have burnt and destroyed in the Black Mesa break room microwave?",
+      "canonical_answer": "Casserole",
+      "wrong_answers": [
+        "Sub Sandwich",
+        "Chicken Soup",
+        "Pepperoni Pizza"
+      ]
+    },
+    {
+      "source_id": "1bc65ec5741a57c8",
+      "category": "Film & Theatre",
+      "question": "In the 2014 film \"Birdman\", which instrument dominates the largely improvised jazz score by Antonio Sánchez?",
+      "canonical_answer": "Drums",
+      "wrong_answers": [
+        "Saxophone",
+        "Violin",
+        "Actual Live Birds Singing"
+      ]
+    },
+    {
+      "source_id": "1c0e78d877187b53",
+      "category": "Film & Theatre",
+      "question": "Which British documentary maker wrote and starred in the 2015 film \"My Scientology Movie\"?",
+      "canonical_answer": "Louis Theroux",
+      "wrong_answers": [
+        "Errol Morris",
+        "Joe Berlinger",
+        "Adam Curtis"
+      ]
+    },
+    {
+      "source_id": "1c31647b77981bbc",
+      "category": "Science & Nature",
+      "question": "How many zeros are there in a googol, the number written as a 1 followed by zeros?",
+      "canonical_answer": "100",
+      "wrong_answers": [
+        "10",
+        "1,000",
+        "1,000,000"
+      ]
+    },
+    {
+      "source_id": "1dbe18e46231ec74",
+      "category": "Music",
+      "question": "Which British female singer-songwriter is sampled on Eminem's hit single 'Stan'?",
+      "canonical_answer": "Dido",
+      "wrong_answers": [
+        "Adele",
+        "Lily Allen",
+        "Leona Lewis"
+      ]
+    },
+    {
+      "source_id": "1e05ca869668d2d0",
+      "category": "Books & Comics",
+      "question": "By what pen name was the author Eric Blair better known?",
+      "canonical_answer": "George Orwell",
+      "wrong_answers": [
+        "Aldous Huxley",
+        "Ernest Hemingway",
+        "Ray Bradbury"
+      ]
+    },
+    {
+      "source_id": "1e78f887d242df75",
+      "category": "Science & Nature",
+      "question": "Alzheimer's disease primarily affects which organ of the human body?",
+      "canonical_answer": "Brain",
+      "wrong_answers": [
+        "Lungs",
+        "Skin",
+        "Heart"
+      ]
+    },
+    {
+      "source_id": "1f271e472a7b3bd4",
+      "category": "Celebrities",
+      "question": "Which Welsh actress married Michael Douglas in 2000?",
+      "canonical_answer": "Catherine Zeta-Jones",
+      "wrong_answers": [
+        "Ruth Jones",
+        "Pam Ferris",
+        "Sara Sugarman"
+      ]
+    },
+    {
+      "source_id": "1fca3dc4583fbf93",
+      "category": "TV & Animation",
+      "question": "In the anime \"No Game No Life\", the sibling duo Sora and Shiro go by what shared name?",
+      "canonical_answer": "Blank",
+      "wrong_answers": [
+        "Immanity",
+        "Disboard",
+        "Warbeasts"
+      ]
+    },
+    {
+      "source_id": "209eeaa463fda761",
+      "category": "Music",
+      "question": "The famous guitar piece \"Gran Vals\" by Francisco Tárrega had a segment that became one of the most recognized ringtones in the world. By what name is that ringtone known?",
+      "canonical_answer": "Nokia Tune",
+      "wrong_answers": [
+        "Hello Moto [Motorola Ringtone]",
+        "Droid Ringtone",
+        "Microsoft Ringtone"
+      ]
+    },
+    {
+      "source_id": "20e3bce094c37d0c",
+      "category": "Mythology",
+      "question": "In Greek mythology, the Minotaur is half human and half which animal?",
+      "canonical_answer": "Bull",
+      "wrong_answers": [
+        "Cow",
+        "Horse",
+        "Eagle"
+      ]
+    },
+    {
+      "source_id": "22916ad5749b2e1d",
+      "category": "General Knowledge",
+      "question": "What is the Japanese word for \"university\", written in romanized form?",
+      "canonical_answer": "Daigaku",
+      "wrong_answers": [
+        "Toshokan",
+        "Jimusho",
+        "Shokudou"
+      ]
+    },
+    {
+      "source_id": "22c8f0ce12486156",
+      "category": "Film & Theatre",
+      "question": "Which actor voices Blu, the main character of the 2011 animated film \"Rio\"?",
+      "canonical_answer": "Jesse Eisenberg",
+      "wrong_answers": [
+        "Michael Cera",
+        "Jonah Hill",
+        "Zach Galifianakis"
+      ]
+    },
+    {
+      "source_id": "22fea035337b553c",
+      "category": "TV & Animation",
+      "question": "In Star Trek, what is the name of Spock's father?",
+      "canonical_answer": "Sarek",
+      "wrong_answers": [
+        "Tuvok",
+        "T'Pal",
+        "Surak"
+      ]
+    },
+    {
+      "source_id": "23a37a2f21de754c",
+      "category": "Art",
+      "question": "What nationality was the famous painter Vincent van Gogh?",
+      "canonical_answer": "Dutch",
+      "wrong_answers": [
+        "French",
+        "Russian",
+        "Polish"
+      ]
+    },
+    {
+      "source_id": "24e9c3a6ea72051c",
+      "category": "Sports",
+      "question": "Which NFL team is based in Foxborough, Massachusetts, and represents the New England region?",
+      "canonical_answer": "Patriots",
+      "wrong_answers": [
+        "Chiefs",
+        "Dolphins",
+        "49ers"
+      ]
+    },
+    {
+      "source_id": "24fc021a39aa35c1",
+      "category": "TV & Animation",
+      "question": "In the anime \"A Certain Magical Index\" (Toaru Majutsu no Index), Touma Kamijou is a Level 0 esper whose right hand can do what to supernatural powers?",
+      "canonical_answer": "Negate them",
+      "wrong_answers": [
+        "Teleport",
+        "Make telepathic communications",
+        "Create electricity from his own body"
+      ]
+    },
+    {
+      "source_id": "253e7f69d98f7378",
+      "category": "Mythology",
+      "question": "In Greek mythology, Poseidon was the god of what?",
+      "canonical_answer": "The sea",
+      "wrong_answers": [
+        "War",
+        "Sun",
+        "Fire"
+      ]
+    },
+    {
+      "source_id": "2658a36d79675fd3",
+      "category": "Books & Comics",
+      "question": "What is the first name of Sherlock Holmes's elder brother, a government official who appears in several of Arthur Conan Doyle's stories?",
+      "canonical_answer": "Mycroft",
+      "wrong_answers": [
+        "Mederi Holmes",
+        "Martin Holmes",
+        "Herbie Hancock Holmes"
+      ]
+    },
+    {
+      "source_id": "26a03720a76d5afd",
+      "category": "Books & Comics",
+      "question": "Who wrote the fantasy novel series \"A Song of Ice and Fire\", which begins with \"A Game of Thrones\"?",
+      "canonical_answer": "George R. R. Martin",
+      "wrong_answers": [
+        "Brandon Sanderson",
+        "J. R. R. Tolkien",
+        "Steven Erikson"
+      ]
+    },
+    {
+      "source_id": "26e0aac67c5bbb47",
+      "category": "Mythology",
+      "question": "In Greek mythology, whom did Hippomenes defeat in a footrace to win her hand in marriage, using golden apples as a distraction?",
+      "canonical_answer": "Atalanta",
+      "wrong_answers": [
+        "Peleus",
+        "Theseus",
+        "Jason"
+      ]
+    },
+    {
+      "source_id": "273e506dca886e12",
+      "category": "Art",
+      "question": "Which French painter, who created \"A Sunday Afternoon on the Island of La Grande Jatte\", pioneered the technique of building pictures from tiny dots of contrasting color?",
+      "canonical_answer": "Georges Seurat",
+      "wrong_answers": [
+        "Paul Cézanne",
+        "Vincent Van Gogh",
+        "Henri Rousseau"
+      ]
+    },
+    {
+      "source_id": "277cd9f9a96f315c",
+      "category": "Science & Nature",
+      "question": "What is the name of a polygon with nine sides?",
+      "canonical_answer": "Nonagon",
+      "wrong_answers": [
+        "Hexagon",
+        "Octagon",
+        "Heptagon"
+      ]
+    },
+    {
+      "source_id": "278c02c3c11954b2",
+      "category": "Film & Theatre",
+      "question": "Who directed the 1982 film \"E.T. the Extra-Terrestrial\"?",
+      "canonical_answer": "Steven Spielberg",
+      "wrong_answers": [
+        "Stanley Kubrick",
+        "James Cameron",
+        "Tim Burton"
+      ]
+    },
+    {
+      "source_id": "280920ac820d3634",
+      "category": "Science & Nature",
+      "question": "In calculus, integration is the reverse of what operation, which finds the rate of change of a function?",
+      "canonical_answer": "Differentiation",
+      "wrong_answers": [
+        "Division",
+        "Standard Deviation",
+        "Multiplication"
+      ]
+    },
+    {
+      "source_id": "285b0b4eaa48c390",
+      "category": "Geography",
+      "question": "What is the official German name of the Swiss Federal Railways, abbreviated SBB?",
+      "canonical_answer": "Schweizerische Bundesbahnen",
+      "wrong_answers": [
+        "Schweizerische Nationalbahnen",
+        "Bundesbahnen der Schweiz",
+        "Schweizerische Staatsbahnen"
+      ]
+    },
+    {
+      "source_id": "28af42504304ce21",
+      "category": "General Knowledge",
+      "question": "In which country are Ferrari cars manufactured?",
+      "canonical_answer": "Italy",
+      "wrong_answers": [
+        "Romania",
+        "Germany",
+        "Russia"
+      ]
+    },
+    {
+      "source_id": "2972d71c9ddda50b",
+      "category": "Books & Comics",
+      "question": "In \"The Railway Series\" and \"Thomas & Friends\", the narrow gauge engine Sir Handel was originally named after which bird?",
+      "canonical_answer": "Falcon",
+      "wrong_answers": [
+        "Eagle",
+        "Kyte",
+        "Swallow"
+      ]
+    },
+    {
+      "source_id": "2a466c2ebc9adc76",
+      "category": "Celebrities",
+      "question": "Which comedian plays the greasy, wheezing stand-up character Neil Hamburger?",
+      "canonical_answer": "Gregg Turkington",
+      "wrong_answers": [
+        "Nathan Fielder",
+        "Tim Heidecker",
+        "Todd Glass"
+      ]
+    },
+    {
+      "source_id": "2c1b8afb3fd14096",
+      "category": "History & Politics",
+      "question": "In which year did Constantinople fall to the Ottoman Turks?",
+      "canonical_answer": "1453",
+      "wrong_answers": [
+        "1435",
+        "1454",
+        "1440"
+      ]
+    },
+    {
+      "source_id": "2cf8ac615d316edb",
+      "category": "Film & Theatre",
+      "question": "Which opera, which premiered in 1875, was the last opera completed by French composer Georges Bizet?",
+      "canonical_answer": "Carmen",
+      "wrong_answers": [
+        "Don Rodrigue",
+        "Grisélidis",
+        "Les pêcheurs de perles"
+      ]
+    },
+    {
+      "source_id": "2d05815ecb238615",
+      "category": "General Knowledge",
+      "question": "What is the largest living species of penguin?",
+      "canonical_answer": "Emperor penguin",
+      "wrong_answers": [
+        "King",
+        "Gentoo",
+        "Adele"
+      ]
+    },
+    {
+      "source_id": "2d7fd46a79e3be02",
+      "category": "General Knowledge",
+      "question": "Besides Spanish, which co-official language is spoken in Barcelona?",
+      "canonical_answer": "Catalan",
+      "wrong_answers": [
+        "Galician",
+        "French",
+        "Basque"
+      ]
+    },
+    {
+      "source_id": "2d92ae7af955d82b",
+      "category": "Sports",
+      "question": "Which country hosted the 2022 FIFA World Cup?",
+      "canonical_answer": "Qatar",
+      "wrong_answers": [
+        "Uganda",
+        "Vietnam",
+        "Bolivia"
+      ]
+    },
+    {
+      "source_id": "2f619357a7206cb5",
+      "category": "Geography",
+      "question": "What is the capital of Denmark?",
+      "canonical_answer": "Copenhagen",
+      "wrong_answers": [
+        "Aarhus",
+        "Odense",
+        "Aalborg"
+      ]
+    },
+    {
+      "source_id": "2fb0b7765eb9e050",
+      "category": "General Knowledge",
+      "question": "What is the capital of Spain?",
+      "canonical_answer": "Madrid",
+      "wrong_answers": [
+        "Paris",
+        "Barcelona",
+        "Lisboa"
+      ]
+    },
+    {
+      "source_id": "3038cb10cb7704bf",
+      "category": "Music",
+      "question": "What song from ScHoolboy Q's 2016 album Blank Face LP features Kanye West?",
+      "canonical_answer": "THat Part",
+      "wrong_answers": [
+        "Neva CHange",
+        "Big Body",
+        "Blank Face"
+      ]
+    },
+    {
+      "source_id": "30689298a3c60a82",
+      "category": "History & Politics",
+      "question": "The RMS Titanic sank during her maiden voyage from Southampton, England, bound for which American city?",
+      "canonical_answer": "New York City",
+      "wrong_answers": [
+        "Boston",
+        "Philadelphia",
+        "Washington"
+      ]
+    },
+    {
+      "source_id": "30958e42e33a86e2",
+      "category": "Books & Comics",
+      "question": "In the comic strip Calvin and Hobbes, what is the surname of the principal at Calvin's school?",
+      "canonical_answer": "Spittle",
+      "wrong_answers": [
+        "Mr. Boreman",
+        "Mr. Spitling",
+        "Mr. Moe"
+      ]
+    },
+    {
+      "source_id": "31d3d0307185b4dc",
+      "category": "Sports",
+      "question": "Which Manchester United player infamously launched a \"kung-fu kick\" at a Crystal Palace fan in January 1995?",
+      "canonical_answer": "Eric Cantona",
+      "wrong_answers": [
+        "David Seamen",
+        "Ashley Cole",
+        "Mark Hughes"
+      ]
+    },
+    {
+      "source_id": "3200ea3e10aea6ab",
+      "category": "Celebrities",
+      "question": "Which New York Yankees outfielder, nicknamed \"Joltin' Joe\" and \"the Yankee Clipper,\" was married to Marilyn Monroe in 1954?",
+      "canonical_answer": "Joe DiMaggio",
+      "wrong_answers": [
+        "Tino Martinez",
+        "Babe Ruth",
+        "Mason Williams"
+      ]
+    },
+    {
+      "source_id": "33a1cd99642da26d",
+      "category": "History & Politics",
+      "question": "What are the first names of the first father and son to both serve as Prime Minister of Canada? Give the son's name first, then the father's.",
+      "canonical_answer": "Justin and Pierre",
+      "wrong_answers": [
+        "John and Louis",
+        "Brian and Justin",
+        "Brian and Pierre"
+      ]
+    },
+    {
+      "source_id": "343673a1dadb2785",
+      "category": "General Knowledge",
+      "question": "What is the most frequently used letter in the English alphabet?",
+      "canonical_answer": "E",
+      "wrong_answers": [
+        "A",
+        "I",
+        "O"
+      ]
+    },
+    {
+      "source_id": "3449756c51be2362",
+      "category": "Celebrities",
+      "question": "Which actor, star of The West Wing and Apocalypse Now, was born Ramon Estevez?",
+      "canonical_answer": "Martin Sheen",
+      "wrong_answers": [
+        "Charlie Sheen",
+        "Ramon Sheen",
+        "Emilio Estevez"
+      ]
+    },
+    {
+      "source_id": "34895af1824d0d05",
+      "category": "Film & Theatre",
+      "question": "In which country was Peter Jackson's \"The Lord of the Rings\" film trilogy shot?",
+      "canonical_answer": "New Zealand",
+      "wrong_answers": [
+        "Scotland",
+        "Canada",
+        "Iceland"
+      ]
+    },
+    {
+      "source_id": "35b07609513ab16f",
+      "category": "Art",
+      "question": "In Leonardo da Vinci's \"The Last Supper\", which two colors are the robes worn by Jesus?",
+      "canonical_answer": "Red and blue",
+      "wrong_answers": [
+        "Red and White",
+        "Red and Yellow",
+        "Red and Black"
+      ]
+    },
+    {
+      "source_id": "35c8329cf7f9b374",
+      "category": "Mythology",
+      "question": "In Greek mythology, Talos, the giant bronze man, protected which Mediterranean island?",
+      "canonical_answer": "Crete",
+      "wrong_answers": [
+        "Sardinia",
+        "Sicily",
+        "Cyprus"
+      ]
+    },
+    {
+      "source_id": "3612fccbf0fbec25",
+      "category": "Film & Theatre",
+      "question": "Which 1967 prison film starring Paul Newman features the line \"What we've got here is a failure to communicate\"?",
+      "canonical_answer": "Cool Hand Luke",
+      "wrong_answers": [
+        "Bonnie and Clyde",
+        "The Graduate",
+        "In the Heat of the Night"
+      ]
+    },
+    {
+      "source_id": "367f6d5b2ad8ce03",
+      "category": "Mythology",
+      "question": "Which major Greek god kept the same name when adopted into Roman religion, rather than being renamed?",
+      "canonical_answer": "Apollo",
+      "wrong_answers": [
+        "Demeter",
+        "Zeus",
+        "Athena"
+      ]
+    },
+    {
+      "source_id": "36b171d86be0666f",
+      "category": "Geography",
+      "question": "What is the capital of Slovakia?",
+      "canonical_answer": "Bratislava",
+      "wrong_answers": [
+        "Sofia",
+        "Ljubljana",
+        "Sarajevo"
+      ]
+    },
+    {
+      "source_id": "36cf0160dfc5770f",
+      "category": "History & Politics",
+      "question": "What was the name of the first permanent English settlement in what is now the United States, founded in Virginia in 1607?",
+      "canonical_answer": "Jamestown",
+      "wrong_answers": [
+        "New York",
+        "St. John's",
+        "Plymouth"
+      ]
+    },
+    {
+      "source_id": "376b184426e57a83",
+      "category": "Art",
+      "question": "What nationality was the famous artist Pablo Picasso?",
+      "canonical_answer": "Spanish",
+      "wrong_answers": [
+        "French",
+        "Italian",
+        "German"
+      ]
+    },
+    {
+      "source_id": "38468c3540eca044",
+      "category": "General Knowledge",
+      "question": "Before it was renamed Google, what was the original name of Larry Page and Sergey Brin's search engine?",
+      "canonical_answer": "BackRub",
+      "wrong_answers": [
+        "CatMassage",
+        "SearchPro",
+        "Netscape Navigator"
+      ]
+    },
+    {
+      "source_id": "396c47866957130a",
+      "category": "Mythology",
+      "question": "The hippogriff, a creature easily confused with the griffin, has the front half of an eagle and the back half of which animal?",
+      "canonical_answer": "Horse",
+      "wrong_answers": [
+        "A Dragon",
+        "A Tiger",
+        "A Lion"
+      ]
+    },
+    {
+      "source_id": "3ad1f0dadcc0e884",
+      "category": "Film & Theatre",
+      "question": "Which Shakespeare play contains the stage direction \"Enter a messenger, with two heads and a hand\"?",
+      "canonical_answer": "Titus Andronicus",
+      "wrong_answers": [
+        "Othello",
+        "Macbeth",
+        "King Lear"
+      ]
+    },
+    {
+      "source_id": "3d960e708169b5b9",
+      "category": "Music",
+      "question": "Which band released the album \"Sonic Highways\" in 2014, with each of its eight songs recorded in a different American city?",
+      "canonical_answer": "Foo Fighters",
+      "wrong_answers": [
+        "Coldplay",
+        "Nickelback",
+        "The Flaming Lips"
+      ]
+    },
+    {
+      "source_id": "3d99da969ae9c331",
+      "category": "Mythology",
+      "question": "In Greek mythology, Hera is the goddess of which institution?",
+      "canonical_answer": "Marriage",
+      "wrong_answers": [
+        "Agriculture",
+        "Sea",
+        "War"
+      ]
+    },
+    {
+      "source_id": "3dc8249c68b68590",
+      "category": "Mythology",
+      "question": "What is the name of the Greek god who is the counterpart of the Roman god Neptune?",
+      "canonical_answer": "Poseidon",
+      "wrong_answers": [
+        "Ares",
+        "Zeus",
+        "Apollo"
+      ]
+    },
+    {
+      "source_id": "3decf4c618cb81e1",
+      "category": "Mythology",
+      "question": "In Norse mythology, Odin's two ravens Huginn and Muninn are named for which pair of mental faculties?",
+      "canonical_answer": "Thought and Memory",
+      "wrong_answers": [
+        "Power & Peace",
+        "War & Learning",
+        "Sleeping & Waking"
+      ]
+    },
+    {
+      "source_id": "3edd2f1d720ca840",
+      "category": "Sports",
+      "question": "Which hockey player holds the NHL career record of 2,857 points?",
+      "canonical_answer": "Wayne Gretzky",
+      "wrong_answers": [
+        "Mario Lemieux",
+        "Sidney Crosby",
+        "Gordie Howe"
+      ]
+    },
+    {
+      "source_id": "4081fd7a6059c203",
+      "category": "History & Politics",
+      "question": "Which amendment to the US Constitution protects people against unreasonable searches and seizures, requiring warrants to be backed by probable cause?",
+      "canonical_answer": "Fourth Amendment",
+      "wrong_answers": [
+        "Preventing cruel and unusual punishments",
+        "Protecting against imprisonment without due process of law",
+        "Protecting the right to keep and bear arms"
+      ]
+    },
+    {
+      "source_id": "412642d6aa42e35f",
+      "category": "Animals",
+      "question": "Bonobos are a species of which type of primate, closely related to chimpanzees and lacking tails?",
+      "canonical_answer": "Ape",
+      "wrong_answers": [
+        "Lion",
+        "Parrot",
+        "Wildcat"
+      ]
+    },
+    {
+      "source_id": "41c8879364cd4a3f",
+      "category": "Animals",
+      "question": "What is the fastest land animal?",
+      "canonical_answer": "Cheetah",
+      "wrong_answers": [
+        "Lion",
+        "Thomson’s Gazelle",
+        "Pronghorn Antelope"
+      ]
+    },
+    {
+      "source_id": "41ca584f705d24f0",
+      "category": "Sports",
+      "question": "Who won the 2017 Formula One World Drivers' Championship?",
+      "canonical_answer": "Lewis Hamilton",
+      "wrong_answers": [
+        "Sebastian Vettel",
+        "Nico Rosberg",
+        "Max Verstappen"
+      ]
+    },
+    {
+      "source_id": "421c05783884de6c",
+      "category": "Animals",
+      "question": "Hyenas belong to the family Hyaenidae. Within the order Carnivora, which suborder includes them, alongside cats, mongooses and civets?",
+      "canonical_answer": "Feliformia",
+      "wrong_answers": [
+        "Haplorhini",
+        "Caniformia",
+        "Ciconiiformes"
+      ]
+    },
+    {
+      "source_id": "422e2e9104316bc0",
+      "category": "Sports",
+      "question": "Which country hosted the 2014 Winter Olympics in the city of Sochi?",
+      "canonical_answer": "Russia",
+      "wrong_answers": [
+        "South Korea",
+        "Norway",
+        "Canada"
+      ]
+    },
+    {
+      "source_id": "42b346f15b63d3e4",
+      "category": "History & Politics",
+      "question": "In relation to the British presence in Ireland, what does the abbreviation IRA stand for?",
+      "canonical_answer": "Irish Republican Army",
+      "wrong_answers": [
+        "Irish Rebel Alliance",
+        "Irish Reformation Army",
+        "Irish-Royal Alliance"
+      ]
+    },
+    {
+      "source_id": "443a7cb772faeccd",
+      "category": "Music",
+      "question": "Who was the youngest member of The Beatles?",
+      "canonical_answer": "George Harrison",
+      "wrong_answers": [
+        "Paul McCartney",
+        "John Lennon",
+        "Ringo Starr"
+      ]
+    },
+    {
+      "source_id": "486288bfa63d1a46",
+      "category": "History & Politics",
+      "question": "In the War of the Pacific (1879-1883), Bolivia lost its entire coastline after being defeated by which South American country?",
+      "canonical_answer": "Chile",
+      "wrong_answers": [
+        "Peru",
+        "Brazil",
+        "Argentina"
+      ]
+    },
+    {
+      "source_id": "48cbdab151207baf",
+      "category": "Computers",
+      "question": "Unix Time counts the number of seconds elapsed since which date, known as the Unix epoch?",
+      "canonical_answer": "January 1, 1970",
+      "wrong_answers": [
+        "Midnight, July 4, 1976",
+        "Midnight on the creator of Unix's birthday",
+        "Midnight, July 4, 1980"
+      ]
+    },
+    {
+      "source_id": "4905009ec505010e",
+      "category": "Sports",
+      "question": "In what year did the Mazda 787B win the 24 Hours of Le Mans?",
+      "canonical_answer": "1991",
+      "wrong_answers": [
+        "1990",
+        "2000",
+        "1987"
+      ]
+    },
+    {
+      "source_id": "4958a369ca371e59",
+      "category": "Computers",
+      "question": "Which company developed the Windows operating system?",
+      "canonical_answer": "Microsoft",
+      "wrong_answers": [
+        "Apple",
+        "Nokia",
+        "IBM"
+      ]
+    },
+    {
+      "source_id": "49b7150ca899846c",
+      "category": "Celebrities",
+      "question": "Which TV chef wrote an autobiography titled \"Humble Pie\"?",
+      "canonical_answer": "Gordon Ramsay",
+      "wrong_answers": [
+        "Jamie Oliver",
+        "Ainsley Harriott",
+        "Antony Worrall Thompson"
+      ]
+    },
+    {
+      "source_id": "4bbbfb7351ddb446",
+      "category": "Geography",
+      "question": "What is the capital of Chile?",
+      "canonical_answer": "Santiago",
+      "wrong_answers": [
+        "Valparaíso",
+        "Copiapó",
+        "Antofagasta"
+      ]
+    },
+    {
+      "source_id": "4cf333cb902da672",
+      "category": "Film & Theatre",
+      "question": "To save money on the low-budget 1979 film Mad Max, what did the production reportedly pay many of its extras with instead of cash?",
+      "canonical_answer": "Beer",
+      "wrong_answers": [
+        "Fast food",
+        "Food stamps",
+        "They weren't paid"
+      ]
+    },
+    {
+      "source_id": "4cf73d6ceadf3db3",
+      "category": "Film & Theatre",
+      "question": "Who wrote the two-part play 'Angels in America: A Gay Fantasia on National Themes'?",
+      "canonical_answer": "Tony Kushner",
+      "wrong_answers": [
+        "Tom Stoppard",
+        "Matthew Lopez",
+        "Anthony Neilson"
+      ]
+    },
+    {
+      "source_id": "4e7ff8be5fa60f46",
+      "category": "Geography",
+      "question": "The formerly East Prussian city of Königsberg is known by what name today, as a Russian city?",
+      "canonical_answer": "Kaliningrad",
+      "wrong_answers": [
+        "Kazan",
+        "Kursk",
+        "Krasnodar"
+      ]
+    },
+    {
+      "source_id": "4e96b2adbb5eb547",
+      "category": "Film & Theatre",
+      "question": "In Disney's 1998 animated film Mulan, what is the name of the villainous leader of the Huns?",
+      "canonical_answer": "Shan Yu",
+      "wrong_answers": [
+        "Chien-Po",
+        "Li Shang",
+        "Fa Zhou"
+      ]
+    },
+    {
+      "source_id": "4ea518e95d943283",
+      "category": "Geography",
+      "question": "What is the capital of Australia?",
+      "canonical_answer": "Canberra",
+      "wrong_answers": [
+        "Sydney",
+        "Melbourne",
+        "Brisbane"
+      ]
+    },
+    {
+      "source_id": "4fddaf6f495e39d7",
+      "category": "Art",
+      "question": "Who painted The Starry Night in 1889?",
+      "canonical_answer": "Vincent van Gogh",
+      "wrong_answers": [
+        "Pablo Picasso",
+        "Leonardo da Vinci",
+        "Michelangelo"
+      ]
+    },
+    {
+      "source_id": "508a642cada93ccc",
+      "category": "Sports",
+      "question": "With which team did Michael Schumacher make his Formula One debut at the 1991 Belgian Grand Prix?",
+      "canonical_answer": "Jordan",
+      "wrong_answers": [
+        "Benetton",
+        "Ferrari",
+        "Mercedes"
+      ]
+    },
+    {
+      "source_id": "518df8553983c01b",
+      "category": "Animals",
+      "question": "Which spotted breed of dog is traditionally associated with firefighters?",
+      "canonical_answer": "Dalmatian",
+      "wrong_answers": [
+        "German Shepard",
+        "Great Dane",
+        "Mastiff"
+      ]
+    },
+    {
+      "source_id": "5a29de172ef0b898",
+      "category": "Animals",
+      "question": "What is the name of the copper-based oxygen-carrying protein that makes octopus blood blue?",
+      "canonical_answer": "Hemocyanin",
+      "wrong_answers": [
+        "Cytochrome",
+        "Iron",
+        "Methionine"
+      ]
+    },
+    {
+      "source_id": "5a630f74d6def68b",
+      "category": "Sports",
+      "question": "The Los Angeles Dodgers baseball team originally played in which New York City borough before moving west in 1958?",
+      "canonical_answer": "Brooklyn",
+      "wrong_answers": [
+        "Las Vegas",
+        "Boston",
+        "Seattle"
+      ]
+    },
+    {
+      "source_id": "5b0cfbcf2944f735",
+      "category": "Animals",
+      "question": "What was the real name of the internet-famous Grumpy Cat?",
+      "canonical_answer": "Tardar Sauce",
+      "wrong_answers": [
+        "Sauce",
+        "Minnie",
+        "Broccoli"
+      ]
+    },
+    {
+      "source_id": "5c311557414fd1c1",
+      "category": "Sports",
+      "question": "Which car manufacturer won the 2017 24 Hours of Le Mans overall?",
+      "canonical_answer": "Porsche",
+      "wrong_answers": [
+        "Toyota",
+        "Audi",
+        "Chevrolet"
+      ]
+    },
+    {
+      "source_id": "5d2c002418568a52",
+      "category": "Sports",
+      "question": "McLaren won 15 of the 16 races in the 1988 Formula 1 season. Which Grand Prix did they fail to win?",
+      "canonical_answer": "Italian Grand Prix",
+      "wrong_answers": [
+        "Japanese Grand Prix",
+        "Monaco Grand Prix",
+        "Brazilian Grand Prix"
+      ]
+    },
+    {
+      "source_id": "5e5694f83947b27b",
+      "category": "Computers",
+      "question": "Which programming language was developed by Sun Microsystems and released in 1995?",
+      "canonical_answer": "Java",
+      "wrong_answers": [
+        "Python",
+        "Solaris OS",
+        "C++"
+      ]
+    },
+    {
+      "source_id": "5ec1043f117e7822",
+      "category": "Celebrities",
+      "question": "Which Brooklyn rapper was arrested in December 2014, shortly after signing with Epic Records, and was released from prison in 2021 after pleading guilty to conspiracy and weapons charges?",
+      "canonical_answer": "Bobby Shmurda",
+      "wrong_answers": [
+        "DJ Snake",
+        "Swae Lee",
+        "Young Thug"
+      ]
+    },
+    {
+      "source_id": "5fc1de8a87b020e0",
+      "category": "Sports",
+      "question": "Which quarterback did Drew Brees pass in 2018 to become the NFL's all-time leader in career passing yards?",
+      "canonical_answer": "Peyton Manning",
+      "wrong_answers": [
+        "Tom Brady",
+        "Dan Marino",
+        "Joe Montana"
+      ]
+    },
+    {
+      "source_id": "62690389f7e3993b",
+      "category": "Art",
+      "question": "Which Renaissance artist painted the ceiling of the Sistine Chapel?",
+      "canonical_answer": "Michelangelo",
+      "wrong_answers": [
+        "Leonardo da Vinci",
+        "Pablo Picasso",
+        "Raphael"
+      ]
+    },
+    {
+      "source_id": "64972162db56c792",
+      "category": "Geography",
+      "question": "Before it was renamed in 1976 after a communist revolutionary leader, what was the name of Ho Chi Minh City?",
+      "canonical_answer": "Saigon",
+      "wrong_answers": [
+        "Hanoi",
+        "Dar Es Salaam",
+        "Angkor Wat"
+      ]
+    },
+    {
+      "source_id": "66389c6bc704be41",
+      "category": "Geography",
+      "question": "What is the capital of Belarus?",
+      "canonical_answer": "Minsk",
+      "wrong_answers": [
+        "Warsaw",
+        "Kiev",
+        "Vilnius"
+      ]
+    },
+    {
+      "source_id": "68bfe5bbf3055218",
+      "category": "Computers",
+      "question": "What was the name of the first Bulgarian personal computer, released in 1979 and based on an Apple II clone design?",
+      "canonical_answer": "IMKO-1",
+      "wrong_answers": [
+        "Pravetz 82",
+        "Pravetz 8D",
+        "IZOT 1030"
+      ]
+    },
+    {
+      "source_id": "69a23bba6c7a9eea",
+      "category": "Animals",
+      "question": "What is the scientific (Latin binomial) name of the cheetah?",
+      "canonical_answer": "Acinonyx jubatus",
+      "wrong_answers": [
+        "Panthera onca",
+        "Lynx rufus",
+        "Felis catus"
+      ]
+    },
+    {
+      "source_id": "6a4b6b34034759b1",
+      "category": "Geography",
+      "question": "What name was used for the city of Istanbul when it was the capital of the Byzantine Empire, before the Ottoman conquest in 1453?",
+      "canonical_answer": "Constantinople",
+      "wrong_answers": [
+        "Hüdavendigar",
+        "Söğüt",
+        "Adrianople"
+      ]
+    },
+    {
+      "source_id": "6aa1ba13ba63ccf6",
+      "category": "Computers",
+      "question": "Which British company released the Electron home computer in 1983, a cut-down cousin of its BBC Micro?",
+      "canonical_answer": "Acorn Computers",
+      "wrong_answers": [
+        "Sinclair Research",
+        "Amstrad PLC",
+        "Commodore Business Machines"
+      ]
+    },
+    {
+      "source_id": "6b7796c9e9460aa4",
+      "category": "Geography",
+      "question": "What colour is the circle on the flag of Japan?",
+      "canonical_answer": "Red",
+      "wrong_answers": [
+        "White",
+        "Yellow",
+        "Black"
+      ]
+    },
+    {
+      "source_id": "6bc8d44299756758",
+      "category": "Animals",
+      "question": "Mammals, birds and reptiles all belong to which biological phylum, the one that also includes fish and amphibians?",
+      "canonical_answer": "Chordata",
+      "wrong_answers": [
+        "Echinodermata",
+        "Annelida",
+        "Placazoa"
+      ]
+    },
+    {
+      "source_id": "6c36e42437388c0e",
+      "category": "Computers",
+      "question": "In the seven-layer OSI (Open Systems Interconnection) networking model, what is the name of layer 4?",
+      "canonical_answer": "Transport",
+      "wrong_answers": [
+        "Session",
+        "Data link",
+        "Network"
+      ]
+    },
+    {
+      "source_id": "6e5400cac68b83d6",
+      "category": "Art",
+      "question": "Which famous painting by Leonardo da Vinci is also known as La Gioconda in Italian and La Joconde in French?",
+      "canonical_answer": "Mona Lisa",
+      "wrong_answers": [
+        "The Girl with a Pearl Earring",
+        "The Starry Night",
+        "Sunflowers"
+      ]
+    },
+    {
+      "source_id": "6f4c830d017f07a6",
+      "category": "Celebrities",
+      "question": "Paul McCartney is known by his middle name. What is his first name?",
+      "canonical_answer": "James",
+      "wrong_answers": [
+        "John",
+        "Jack",
+        "Justin"
+      ]
+    },
+    {
+      "source_id": "70e244ee7f0e9bda",
+      "category": "Art",
+      "question": "Which famous Spanish surrealist painter designed the Chupa Chups lollipop logo?",
+      "canonical_answer": "Salvador Dalí",
+      "wrong_answers": [
+        "Pablo Picasso",
+        "Andy Warhol",
+        "Vincent van Gogh"
+      ]
+    },
+    {
+      "source_id": "73371dd6bc2d214d",
+      "category": "Geography",
+      "question": "What is the official language of Liechtenstein?",
+      "canonical_answer": "German",
+      "wrong_answers": [
+        "French",
+        "English",
+        "Italian"
+      ]
+    },
+    {
+      "source_id": "73ae4a728759a4aa",
+      "category": "Geography",
+      "question": "Which sports hall of fame and museum is located in Cooperstown, New York?",
+      "canonical_answer": "National Baseball Hall of Fame",
+      "wrong_answers": [
+        "Metropolitan Museum of Art",
+        "National Toy Hall of Fame",
+        "Museum of Modern Art"
+      ]
+    },
+    {
+      "source_id": "7534963d59a869b3",
+      "category": "Animals",
+      "question": "Hippocampus is the genus name for which small marine fish?",
+      "canonical_answer": "Seahorse",
+      "wrong_answers": [
+        "Dolphin",
+        "Whale",
+        "Octopus"
+      ]
+    },
+    {
+      "source_id": "7605691d3766080c",
+      "category": "Art",
+      "question": "Which surrealist artist painted \"Swans Reflecting Elephants\", \"Sleep\", and \"The Persistence of Memory\"?",
+      "canonical_answer": "Salvador Dalí",
+      "wrong_answers": [
+        "Jackson Pollock",
+        "Vincent van Gogh",
+        "Edgar Degas"
+      ]
+    },
+    {
+      "source_id": "8129626aa1f23bd3",
+      "category": "Computers",
+      "question": "Nvidia's headquarters are based in which Silicon Valley city?",
+      "canonical_answer": "Santa Clara",
+      "wrong_answers": [
+        "Palo Alto",
+        "Cupertino",
+        "Mountain View"
+      ]
+    },
+    {
+      "source_id": "873f460ec9a7b952",
+      "category": "Computers",
+      "question": "At what sampling frequency is audio standardly recorded on a Compact Disc (CD-DA)? Give your answer in kilohertz.",
+      "canonical_answer": "44.1 kHz",
+      "wrong_answers": [
+        "32.0 kHz",
+        "1.5 MHz",
+        "20.5 kHz"
+      ]
+    },
+    {
+      "source_id": "88447eb74ddb4c31",
+      "category": "Celebrities",
+      "question": "Which American singer and actor died in 1977 after collapsing on a golf course in La Moraleja, near Madrid?",
+      "canonical_answer": "Bing Crosby",
+      "wrong_answers": [
+        "Elvis Presley",
+        "Charlie Chaplin",
+        "Groucho Marx"
+      ]
+    },
+    {
+      "source_id": "8a43902c92d3ceca",
+      "category": "Computers",
+      "question": "Approximately how many Apple I computers were built by Apple in 1976 and 1977?",
+      "canonical_answer": "200",
+      "wrong_answers": [
+        "100",
+        "500",
+        "1000"
+      ]
+    },
+    {
+      "source_id": "8df1f81df38f837e",
+      "category": "Computers",
+      "question": "Which programming language is the Django web framework written in?",
+      "canonical_answer": "Python",
+      "wrong_answers": [
+        "C#",
+        "C++",
+        "Java"
+      ]
+    },
+    {
+      "source_id": "904d1ce3f2d894f4",
+      "category": "Celebrities",
+      "question": "Under what online persona does Doug Walker review movies and TV on his Channel Awesome-founded YouTube show?",
+      "canonical_answer": "The Nostalgia Critic",
+      "wrong_answers": [
+        "The Angry Video Game Nerd",
+        "AngryJoeShow",
+        "The Cinema Snob"
+      ]
+    },
+    {
+      "source_id": "97a24fe7212be05b",
+      "category": "Celebrities",
+      "question": "What was the name of Marilyn Monroe's first husband, whom she married in 1942 when she was 16?",
+      "canonical_answer": "James Dougherty",
+      "wrong_answers": [
+        "Joe Dimaggio",
+        "Kirk Douglas",
+        "Arthur Miller"
+      ]
+    },
+    {
+      "source_id": "a0bee161fb04c051",
+      "category": "Computers",
+      "question": "In music technology, what does the acronym MIDI stand for?",
+      "canonical_answer": "Musical Instrument Digital Interface",
+      "wrong_answers": [
+        "Musical Interface of Digital Instruments",
+        "Modular Interface of Digital Instruments",
+        "Musical Instrument Data Interface"
       ]
     }
   ]

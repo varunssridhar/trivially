@@ -11,7 +11,6 @@
  *
  * Env: DATABASE_URL, ANTHROPIC_API_KEY, optional SEED_MODEL and VERIFY_MODEL.
  */
-import { eq } from "drizzle-orm";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
@@ -20,6 +19,7 @@ import { createDb, schema } from "../../src/db";
 import { CATEGORIES, OPENTDB_CATEGORY_IDS, type Category } from "./categories";
 import { choiceOnlyReason } from "./filter";
 import { isFatal, usage } from "../lib/claude";
+import { applyQualityChecks, type BankQuestion } from "../lib/quality";
 import { breakdown as fmt, count, describeError, pool, scriptArgs } from "../lib/util";
 import { VERIFY_MODEL, verify, type Verdict } from "../lib/verify";
 import { REWRITE_MODEL, rewriteQuestion, type RewriteResult } from "./llm";
@@ -96,14 +96,15 @@ async function main() {
   // 3. Database: what is already there ---------------------------------------
   const { db, client } = createDb();
   try {
-    const existing = new Set(
-      (
-        await db
-          .select({ sourceId: schema.questions.sourceId })
-          .from(schema.questions)
-          .where(eq(schema.questions.source, SOURCE))
-      ).map((r) => r.sourceId),
-    );
+    const stored = await db
+      .select({
+        source: schema.questions.source,
+        sourceId: schema.questions.sourceId,
+        text: schema.questions.text,
+        canonicalAnswer: schema.questions.canonicalAnswer,
+      })
+      .from(schema.questions);
+    const existing = new Set(stored.filter((r) => r.source === SOURCE).map((r) => r.sourceId));
     const need = target - existing.size;
     if (need <= 0) {
       console.log(`\nThe database already has ${existing.size} ${SOURCE} questions (target ${target}). Nothing to do.`);
@@ -178,7 +179,17 @@ async function main() {
     process.stdout.write("\n");
 
     // 5. Insert -------------------------------------------------------------------
-    const toInsert = accepted.slice(0, need);
+    const bank: BankQuestion[] = [...stored];
+    const toInsert = accepted.slice(0, need).map((a) => {
+      const question = {
+        text: a.rewrite.question,
+        canonicalAnswer: a.rewrite.canonicalAnswer,
+        acceptedAnswers: a.rewrite.acceptedAnswers,
+      };
+      const verdict = applyQualityChecks(a.verdict, question, bank);
+      bank.push(question);
+      return { ...a, verdict };
+    });
     let inserted = 0;
     if (toInsert.length) {
       const rows = await db

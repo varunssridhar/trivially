@@ -53,4 +53,5 @@ Notes on `pnpm seed`:
 - It is safe to re-run: questions are keyed on `(source, source_id)` and existing ones count toward the target.
 - Questions the verify pass confirms are inserted as `approved`; the rest as `draft`, with the reason in `data/seed-report.json` (gitignored).
 - The verify pass (`scripts/lib/verify.ts`, shared with `import:pack`) also fact-checks `why_fact`; an unconfirmed fact is stored as null.
+- A confirmed question still stays `draft` if it contains its own answer or repeats a stored question (`scripts/lib/quality.ts`, shared with `import:pack`). These are literal checks only, so new batches still need a read-through.
 - Each question's original wrong choices go to `data/grader-negatives.json` (committed; it is a future grader test set and carries the CC BY-SA credit).
