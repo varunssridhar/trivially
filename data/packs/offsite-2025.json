@@ -393,6 +393,255 @@
       "as_of": null,
       "time_sensitive": false,
       "why_fact": "The prototype let you play puzzle after puzzle; the one-a-day limit came later."
+    },
+    {
+      "text": "In what year was OpenAI founded?",
+      "canonical_answer": "2015",
+      "accepted_answers": [
+        "2015"
+      ],
+      "category": "Computers",
+      "difficulty": 3,
+      "source_url": "https://en.wikipedia.org/wiki/OpenAI",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "It started out as a nonprofit research lab."
+    },
+    {
+      "text": "Pocket, Light, Color and Advance were all versions of which handheld video game system?",
+      "canonical_answer": "Game Boy",
+      "accepted_answers": [
+        "Game Boy",
+        "Gameboy",
+        "Nintendo Game Boy"
+      ],
+      "category": "Games",
+      "difficulty": 1,
+      "source_url": "https://en.wikipedia.org/wiki/Game_Boy",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "The Game Boy Light, with a backlit screen, was only ever sold in Japan."
+    },
+    {
+      "text": "In \"ChatGPT\", what does \"GPT\" stand for?",
+      "canonical_answer": "Generative Pre-trained Transformer",
+      "accepted_answers": [
+        "Generative Pre-trained Transformer",
+        "Generative Pretrained Transformer",
+        "Generative Pre-trained Transformers"
+      ],
+      "category": "Computers",
+      "difficulty": 3,
+      "source_url": "https://en.wikipedia.org/wiki/Generative_pre-trained_transformer",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "The transformer design comes from a 2017 Google paper titled \"Attention Is All You Need\"."
+    },
+    {
+      "text": "What was the name of the U.S. military-funded network, now defunct, that grew into the internet?",
+      "canonical_answer": "ARPANET",
+      "accepted_answers": [
+        "ARPANET",
+        "ARPA Net"
+      ],
+      "category": "Computers",
+      "difficulty": 3,
+      "source_url": "https://en.wikipedia.org/wiki/ARPANET",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "The first message sent over it was meant to be \"login\", but the system crashed after \"lo\"."
+    },
+    {
+      "text": "Which company's web browser dominated the mid-1990s before losing the \"browser wars\" to Microsoft's Internet Explorer?",
+      "canonical_answer": "Netscape",
+      "accepted_answers": [
+        "Netscape",
+        "Netscape Navigator",
+        "Netscape Communications"
+      ],
+      "category": "Computers",
+      "difficulty": 2,
+      "source_url": "https://en.wikipedia.org/wiki/Netscape",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "Its code later became the starting point for Mozilla and the Firefox browser."
+    },
+    {
+      "text": "Which co-founder of Netscape went on to become one of Silicon Valley's best-known venture capitalists?",
+      "canonical_answer": "Marc Andreessen",
+      "accepted_answers": [
+        "Marc Andreessen",
+        "Andreessen"
+      ],
+      "category": "Computers",
+      "difficulty": 3,
+      "source_url": "https://en.wikipedia.org/wiki/Marc_Andreessen",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "As a student, he co-wrote Mosaic, the first widely used graphical web browser."
+    },
+    {
+      "text": "What is the second-largest country in the world by total area?",
+      "canonical_answer": "Canada",
+      "accepted_answers": [
+        "Canada"
+      ],
+      "category": "Geography",
+      "difficulty": 2,
+      "source_url": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "It also has the longest coastline of any country."
+    },
+    {
+      "text": "Which beer brand shares its name with the river that flows through Amsterdam?",
+      "canonical_answer": "Amstel",
+      "accepted_answers": [
+        "Amstel"
+      ],
+      "category": "Geography",
+      "difficulty": 3,
+      "source_url": "https://en.wikipedia.org/wiki/Amstel",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "Amsterdam takes its name from a dam built on that same river."
+    },
+    {
+      "text": "In 1837, Friedrich Fröbel opened the first of what kind of early-childhood school, in Germany?",
+      "canonical_answer": "Kindergarten",
+      "accepted_answers": [
+        "Kindergarten"
+      ],
+      "category": "History & Politics",
+      "difficulty": 2,
+      "source_url": "https://en.wikipedia.org/wiki/Friedrich_Fr%C3%B6bel",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "The German word means \"children's garden\"."
+    },
+    {
+      "text": "What was the network of ancient trade routes linking China with the Mediterranean called?",
+      "canonical_answer": "Silk Road",
+      "accepted_answers": [
+        "Silk Road",
+        "The Silk Road",
+        "Silk Route",
+        "Silk Routes"
+      ],
+      "category": "History & Politics",
+      "difficulty": 1,
+      "source_url": "https://en.wikipedia.org/wiki/Silk_Road",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "The name itself was only coined in the 1800s, by a German geographer."
+    },
+    {
+      "text": "Before it was officially renamed Istanbul in 1930, the capital of the Byzantine and Ottoman Empires was known as what?",
+      "canonical_answer": "Constantinople",
+      "accepted_answers": [
+        "Constantinople"
+      ],
+      "category": "History & Politics",
+      "difficulty": 1,
+      "source_url": "https://en.wikipedia.org/wiki/Constantinople",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "Before that, it was the ancient Greek city of Byzantium."
+    },
+    {
+      "text": "Which country drinks the most tea per person in the world?",
+      "canonical_answer": "Turkey",
+      "accepted_answers": [
+        "Turkey",
+        "Türkiye",
+        "Turkiye"
+      ],
+      "category": "Geography",
+      "difficulty": 4,
+      "source_url": "https://en.wikipedia.org/wiki/List_of_countries_by_tea_consumption_per_capita",
+      "as_of": "2016-12-31",
+      "time_sensitive": true,
+      "why_fact": "It is usually served in small, tulip-shaped glasses."
+    },
+    {
+      "text": "Which Irish band recorded \"Sunday Bloody Sunday\", a protest song about the Troubles in Northern Ireland?",
+      "canonical_answer": "U2",
+      "accepted_answers": [
+        "U2"
+      ],
+      "category": "Music",
+      "difficulty": 1,
+      "source_url": "https://en.wikipedia.org/wiki/Sunday_Bloody_Sunday",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "It opened their 1983 album \"War\"."
+    },
+    {
+      "text": "In 2020, which artist became the first non-English-language act to be Spotify's most-streamed artist of the year?",
+      "canonical_answer": "Bad Bunny",
+      "accepted_answers": [
+        "Bad Bunny"
+      ],
+      "category": "Music",
+      "difficulty": 2,
+      "source_url": "https://en.wikipedia.org/wiki/Bad_Bunny",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "He held the title for three years in a row, before Taylor Swift took it back in 2023."
+    },
+    {
+      "text": "Which 1973 Pink Floyd album has a prism splitting a beam of light on its cover?",
+      "canonical_answer": "The Dark Side of the Moon",
+      "accepted_answers": [
+        "The Dark Side of the Moon",
+        "Dark Side of the Moon"
+      ],
+      "category": "Music",
+      "difficulty": 2,
+      "source_url": "https://en.wikipedia.org/wiki/The_Dark_Side_of_the_Moon",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "It spent more than 900 weeks on the Billboard 200 album chart."
+    },
+    {
+      "text": "Which London recording studio gave its name to the last album the Beatles recorded together?",
+      "canonical_answer": "Abbey Road",
+      "accepted_answers": [
+        "Abbey Road",
+        "Abbey Road Studios"
+      ],
+      "category": "Music",
+      "difficulty": 1,
+      "source_url": "https://en.wikipedia.org/wiki/Abbey_Road_Studios",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "The zebra crossing on the album's cover is a protected landmark in the UK."
+    },
+    {
+      "text": "Who is the youngest artist ever to win the Grammy for Album of the Year?",
+      "canonical_answer": "Billie Eilish",
+      "accepted_answers": [
+        "Billie Eilish"
+      ],
+      "category": "Music",
+      "difficulty": 3,
+      "source_url": "https://en.wikipedia.org/wiki/Grammy_Award_for_Album_of_the_Year",
+      "as_of": "2026-12-08",
+      "time_sensitive": true,
+      "why_fact": "She won at 18, for \"When We All Fall Asleep, Where Do We Go?\"."
+    },
+    {
+      "text": "Which 1989 Billy Joel hit rattles off world events from 1949, the year he was born, to 1989?",
+      "canonical_answer": "We Didn't Start the Fire",
+      "accepted_answers": [
+        "We Didn't Start the Fire"
+      ],
+      "category": "Music",
+      "difficulty": 2,
+      "source_url": "https://en.wikipedia.org/wiki/We_Didn%27t_Start_the_Fire",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "Joel has said he doesn't love the melody, comparing it to a droning mosquito."
     }
   ]
 }
