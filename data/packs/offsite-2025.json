@@ -1,0 +1,647 @@
+{
+  "name": "Offsite 2025",
+  "author": "Varun Sridhar",
+  "questions": [
+    {
+      "text": "In December 2024, the president of which country declared martial law, only for parliament to vote it down within hours?",
+      "canonical_answer": "South Korea",
+      "accepted_answers": [
+        "South Korea",
+        "Korea",
+        "Republic of Korea"
+      ],
+      "category": "History & Politics",
+      "difficulty": 2,
+      "source_url": "https://en.wikipedia.org/wiki/2024_South_Korean_martial_law_crisis",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "Lawmakers climbed over the fences around the National Assembly to get inside and vote the order down."
+    },
+    {
+      "text": "What was Pope Francis's real first name?",
+      "canonical_answer": "Jorge",
+      "accepted_answers": [
+        "Jorge",
+        "Jorge Mario",
+        "Jorge Mario Bergoglio",
+        "Jorge Bergoglio"
+      ],
+      "category": "General Knowledge",
+      "difficulty": 3,
+      "source_url": "https://en.wikipedia.org/wiki/Pope_Francis",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "Before joining the priesthood in Buenos Aires, he worked as a chemical technician."
+    },
+    {
+      "text": "Which American cardinal was elected pope in May 2025, becoming the first pope from the United States?",
+      "canonical_answer": "Robert Prevost",
+      "accepted_answers": [
+        "Robert Prevost",
+        "Robert Francis Prevost",
+        "Prevost",
+        "Leo XIV",
+        "Pope Leo XIV"
+      ],
+      "category": "History & Politics",
+      "difficulty": 3,
+      "source_url": "https://en.wikipedia.org/wiki/Pope_Leo_XIV",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "He took the name Leo XIV, and he also holds Peruvian citizenship from his years as a missionary and bishop in Peru."
+    },
+    {
+      "text": "Which cybersecurity company pushed a faulty software update in July 2024 that crashed Windows computers around the world, grounding flights and taking banks offline?",
+      "canonical_answer": "CrowdStrike",
+      "accepted_answers": [
+        "CrowdStrike"
+      ],
+      "category": "Computers",
+      "difficulty": 2,
+      "source_url": "https://en.wikipedia.org/wiki/CrowdStrike",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "Microsoft estimated that about 8.5 million Windows machines crashed, making it one of the largest IT outages ever."
+    },
+    {
+      "text": "Which country made the first-ever soft landing on the Moon, in 1966?",
+      "canonical_answer": "Soviet Union",
+      "accepted_answers": [
+        "Soviet Union",
+        "USSR",
+        "The Soviet Union"
+      ],
+      "category": "Science & Nature",
+      "difficulty": 3,
+      "source_url": "https://en.wikipedia.org/wiki/Luna_9",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "Its probe, Luna 9, sent back the first photographs ever taken from the surface of the Moon."
+    },
+    {
+      "text": "The Lumon Industries headquarters in \"Severance\" is a real former research complex in New Jersey. What is the building called today?",
+      "canonical_answer": "Bell Works",
+      "accepted_answers": [
+        "Bell Works",
+        "Bell Labs",
+        "Bell Labs Holmdel Complex",
+        "Bell Labs Holmdel"
+      ],
+      "category": "TV & Animation",
+      "difficulty": 3,
+      "source_url": "https://www.nationalgeographic.com/history/article/bell-labs-severance-history-office-complex",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "It was designed by Eero Saarinen, the architect of the Gateway Arch in St. Louis."
+    },
+    {
+      "text": "What two-word term was Oxford's Word of the Year for 2024?",
+      "canonical_answer": "Brain rot",
+      "accepted_answers": [
+        "Brain rot",
+        "Brainrot"
+      ],
+      "category": "General Knowledge",
+      "difficulty": 2,
+      "source_url": "https://corp.oup.com/word-of-the-year/",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "Oxford traced its first recorded use to Henry David Thoreau's \"Walden\", published in 1854."
+    },
+    {
+      "text": "Which Kendrick Lamar song won both Record of the Year and Song of the Year at the 2025 Grammys?",
+      "canonical_answer": "Not Like Us",
+      "accepted_answers": [
+        "Not Like Us"
+      ],
+      "category": "Music",
+      "difficulty": 2,
+      "source_url": "https://en.wikipedia.org/wiki/Not_Like_Us",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "A week after the Grammys, Lamar performed it during his Super Bowl halftime show."
+    },
+    {
+      "text": "In what year did the World Wide Web become publicly available outside CERN?",
+      "canonical_answer": "1991",
+      "accepted_answers": [
+        "1991"
+      ],
+      "category": "Computers",
+      "difficulty": 3,
+      "source_url": "https://home.cern/science/computing/birth-web",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "The first website, which explained the web itself, can still be visited at its original CERN address."
+    },
+    {
+      "text": "Which iPod, launched in 2007, let you tap and swipe on a full glass screen just like the iPhone?",
+      "canonical_answer": "iPod touch",
+      "accepted_answers": [
+        "iPod touch",
+        "Touch"
+      ],
+      "category": "Computers",
+      "difficulty": 2,
+      "source_url": "https://en.wikipedia.org/wiki/IPod_Touch",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "It was also the last iPod Apple ever sold, discontinued in 2022."
+    },
+    {
+      "text": "What do you call a database that stores facts as entities linked by named relationships, like the one behind Google's information panels in search results?",
+      "canonical_answer": "Knowledge graph",
+      "accepted_answers": [
+        "Knowledge graph"
+      ],
+      "category": "Computers",
+      "difficulty": 3,
+      "source_url": "https://en.wikipedia.org/wiki/Knowledge_graph",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "Google popularized the term in 2012, when it launched the Knowledge Graph behind those panels."
+    },
+    {
+      "text": "Which 2014 film features Ava, a humanoid AI that a young programmer is brought in to test for consciousness?",
+      "canonical_answer": "Ex Machina",
+      "accepted_answers": [
+        "Ex Machina"
+      ],
+      "category": "Film & Theatre",
+      "difficulty": 2,
+      "source_url": "https://en.wikipedia.org/wiki/Ex_Machina_(film)",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "It won the Oscar for Best Visual Effects, beating far bigger-budget films including \"Star Wars: The Force Awakens\"."
+    },
+    {
+      "text": "What was the name of the IBM computer that defeated world chess champion Garry Kasparov in 1997?",
+      "canonical_answer": "Deep Blue",
+      "accepted_answers": [
+        "Deep Blue"
+      ],
+      "category": "Computers",
+      "difficulty": 2,
+      "source_url": "https://en.wikipedia.org/wiki/Deep_Blue_(chess_computer)",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "Kasparov had beaten an earlier version of the machine in a match the year before."
+    },
+    {
+      "text": "Which Ivy League college hosted the 1956 summer workshop that launched artificial intelligence as a field?",
+      "canonical_answer": "Dartmouth",
+      "accepted_answers": [
+        "Dartmouth",
+        "Dartmouth College"
+      ],
+      "category": "Computers",
+      "difficulty": 3,
+      "source_url": "https://en.wikipedia.org/wiki/Dartmouth_workshop",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "The organizers' proposal predicted major progress on machine intelligence over a single summer."
+    },
+    {
+      "text": "Which computer scientist coined the term \"artificial intelligence\"?",
+      "canonical_answer": "John McCarthy",
+      "accepted_answers": [
+        "John McCarthy",
+        "McCarthy"
+      ],
+      "category": "Computers",
+      "difficulty": 4,
+      "source_url": "https://en.wikipedia.org/wiki/John_McCarthy_(computer_scientist)",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "He also invented Lisp, one of the oldest programming languages still in use."
+    },
+    {
+      "text": "The assassination of which archduke in Sarajevo in 1914 set off the chain of events that led to World War I?",
+      "canonical_answer": "Franz Ferdinand",
+      "accepted_answers": [
+        "Franz Ferdinand",
+        "Archduke Franz Ferdinand"
+      ],
+      "category": "History & Politics",
+      "difficulty": 2,
+      "source_url": "https://en.wikipedia.org/wiki/Assassination_of_Archduke_Franz_Ferdinand",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "His driver took a wrong turn and stopped the car right in front of the assassin, Gavrilo Princip."
+    },
+    {
+      "text": "King Hammurabi, famous for one of the first written legal codes, ruled which ancient kingdom?",
+      "canonical_answer": "Babylon",
+      "accepted_answers": [
+        "Babylon",
+        "Babylonia",
+        "Babylonian Empire"
+      ],
+      "category": "History & Politics",
+      "difficulty": 3,
+      "source_url": "https://en.wikipedia.org/wiki/Hammurabi",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "His code is carved on a tall black stone pillar that now stands in the Louvre."
+    },
+    {
+      "text": "How many independent countries emerged from the breakup of the Soviet Union?",
+      "canonical_answer": "15",
+      "accepted_answers": [
+        "15",
+        "fifteen"
+      ],
+      "category": "History & Politics",
+      "difficulty": 3,
+      "source_url": "https://en.wikipedia.org/wiki/Post-Soviet_states",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "One of them, Kazakhstan, is the largest landlocked country in the world."
+    },
+    {
+      "text": "In 2024, Donald Trump became the second U.S. president elected to two non-consecutive terms. Who was the first?",
+      "canonical_answer": "Grover Cleveland",
+      "accepted_answers": [
+        "Grover Cleveland",
+        "Cleveland"
+      ],
+      "category": "History & Politics",
+      "difficulty": 2,
+      "source_url": "https://en.wikipedia.org/wiki/Grover_Cleveland",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "Because of the gap, he is counted as both the 22nd and the 24th president."
+    },
+    {
+      "text": "Which country has the only national flag that isn't a rectangle?",
+      "canonical_answer": "Nepal",
+      "accepted_answers": [
+        "Nepal"
+      ],
+      "category": "Geography",
+      "difficulty": 2,
+      "source_url": "https://en.wikipedia.org/wiki/Flag_of_Nepal",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "Its two stacked triangles are often said to stand for the peaks of the Himalayas."
+    },
+    {
+      "text": "Which Canadian province keeps a time zone that is half an hour off from its neighbors?",
+      "canonical_answer": "Newfoundland and Labrador",
+      "accepted_answers": [
+        "Newfoundland and Labrador",
+        "Newfoundland"
+      ],
+      "category": "Geography",
+      "difficulty": 3,
+      "source_url": "https://en.wikipedia.org/wiki/Newfoundland_Time_Zone",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "Most of Labrador, the mainland part of the same province, actually keeps Atlantic Time instead."
+    },
+    {
+      "text": "Which country won the 2023 FIFA Women's World Cup?",
+      "canonical_answer": "Spain",
+      "accepted_answers": [
+        "Spain"
+      ],
+      "category": "Sports",
+      "difficulty": 3,
+      "source_url": "https://en.wikipedia.org/wiki/2023_FIFA_Women%27s_World_Cup_final",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "It was Spain's first Women's World Cup title, won 1–0 against England in Sydney."
+    },
+    {
+      "text": "What is the longest river in the world that no bridge crosses?",
+      "canonical_answer": "Amazon",
+      "accepted_answers": [
+        "Amazon",
+        "Amazon River"
+      ],
+      "category": "Geography",
+      "difficulty": 3,
+      "source_url": "https://en.wikipedia.org/wiki/Amazon_River",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "Much of it runs through sparsely populated rainforest, and its banks flood and shift so much that ferries do the job instead."
+    },
+    {
+      "text": "Which language has the most speakers in the Southern Hemisphere?",
+      "canonical_answer": "Portuguese",
+      "accepted_answers": [
+        "Portuguese"
+      ],
+      "category": "Geography",
+      "difficulty": 3,
+      "source_url": "https://www.berlitz.com/blog/most-spoken-languages-world",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "Brazil alone accounts for the vast majority of its speakers."
+    },
+    {
+      "text": "In 2021, a giant container ship got wedged sideways in the Suez Canal and blocked it for days. What was the ship's name?",
+      "canonical_answer": "Ever Given",
+      "accepted_answers": [
+        "Ever Given"
+      ],
+      "category": "General Knowledge",
+      "difficulty": 3,
+      "source_url": "https://en.wikipedia.org/wiki/2021_Suez_Canal_obstruction",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "It stayed stuck for six days while hundreds of ships queued up at both ends of the canal."
+    },
+    {
+      "text": "What one-word title begins Salman Rushdie's 2024 memoir about surviving the 2022 attack on him?",
+      "canonical_answer": "Knife",
+      "accepted_answers": [
+        "Knife",
+        "Knife: Meditations After an Attempted Murder"
+      ],
+      "category": "Books & Comics",
+      "difficulty": 3,
+      "source_url": "https://en.wikipedia.org/wiki/Knife:_Meditations_After_an_Attempted_Murder",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": null
+    },
+    {
+      "text": "Which daily five-letter word game did The New York Times buy in 2022?",
+      "canonical_answer": "Wordle",
+      "accepted_answers": [
+        "Wordle"
+      ],
+      "category": "Games",
+      "difficulty": 1,
+      "source_url": "https://en.wikipedia.org/wiki/Wordle",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "Its creator, Josh Wardle, originally built it as a gift for his partner, who loved word puzzles."
+    },
+    {
+      "text": "What was Wordle's original working name when Josh Wardle built the first prototype in 2013?",
+      "canonical_answer": "Mr. Bugs' Wordy Nugz",
+      "accepted_answers": [
+        "Mr. Bugs' Wordy Nugz",
+        "Mr Bugs Wordy Nugz",
+        "Mr. Bugs"
+      ],
+      "category": "Games",
+      "difficulty": 4,
+      "source_url": "https://www.theverge.com/24186786/wordle-original-name-mr-bugs-wordy-nugz-wardle",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "The prototype let you play puzzle after puzzle; the one-a-day limit came later."
+    },
+    {
+      "text": "In what year was OpenAI founded?",
+      "canonical_answer": "2015",
+      "accepted_answers": [
+        "2015"
+      ],
+      "category": "Computers",
+      "difficulty": 3,
+      "source_url": "https://en.wikipedia.org/wiki/OpenAI",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "It started out as a nonprofit research lab."
+    },
+    {
+      "text": "Pocket, Light, Color and Advance were all versions of which handheld video game system?",
+      "canonical_answer": "Game Boy",
+      "accepted_answers": [
+        "Game Boy",
+        "Gameboy",
+        "Nintendo Game Boy"
+      ],
+      "category": "Games",
+      "difficulty": 1,
+      "source_url": "https://en.wikipedia.org/wiki/Game_Boy",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "The Game Boy Light, with a backlit screen, was only ever sold in Japan."
+    },
+    {
+      "text": "In \"ChatGPT\", what does \"GPT\" stand for?",
+      "canonical_answer": "Generative Pre-trained Transformer",
+      "accepted_answers": [
+        "Generative Pre-trained Transformer",
+        "Generative Pretrained Transformer",
+        "Generative Pre-trained Transformers"
+      ],
+      "category": "Computers",
+      "difficulty": 3,
+      "source_url": "https://en.wikipedia.org/wiki/Generative_pre-trained_transformer",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "The transformer design comes from a 2017 Google paper titled \"Attention Is All You Need\"."
+    },
+    {
+      "text": "What was the name of the U.S. military-funded network, now defunct, that grew into the internet?",
+      "canonical_answer": "ARPANET",
+      "accepted_answers": [
+        "ARPANET",
+        "ARPA Net"
+      ],
+      "category": "Computers",
+      "difficulty": 3,
+      "source_url": "https://en.wikipedia.org/wiki/ARPANET",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "The first message sent over it was meant to be \"login\", but the system crashed after \"lo\"."
+    },
+    {
+      "text": "Which company's web browser dominated the mid-1990s before losing the \"browser wars\" to Microsoft's Internet Explorer?",
+      "canonical_answer": "Netscape",
+      "accepted_answers": [
+        "Netscape",
+        "Netscape Navigator",
+        "Netscape Communications"
+      ],
+      "category": "Computers",
+      "difficulty": 2,
+      "source_url": "https://en.wikipedia.org/wiki/Netscape",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "Its code later became the starting point for Mozilla and the Firefox browser."
+    },
+    {
+      "text": "Which co-founder of Netscape went on to become one of Silicon Valley's best-known venture capitalists?",
+      "canonical_answer": "Marc Andreessen",
+      "accepted_answers": [
+        "Marc Andreessen",
+        "Andreessen"
+      ],
+      "category": "Computers",
+      "difficulty": 3,
+      "source_url": "https://en.wikipedia.org/wiki/Marc_Andreessen",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "As a student, he co-wrote Mosaic, the first widely used graphical web browser."
+    },
+    {
+      "text": "What is the second-largest country in the world by total area?",
+      "canonical_answer": "Canada",
+      "accepted_answers": [
+        "Canada"
+      ],
+      "category": "Geography",
+      "difficulty": 2,
+      "source_url": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "It also has the longest coastline of any country."
+    },
+    {
+      "text": "Which beer brand shares its name with the river that flows through Amsterdam?",
+      "canonical_answer": "Amstel",
+      "accepted_answers": [
+        "Amstel"
+      ],
+      "category": "Geography",
+      "difficulty": 3,
+      "source_url": "https://en.wikipedia.org/wiki/Amstel",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "Amsterdam takes its name from a dam built on that same river."
+    },
+    {
+      "text": "In 1837, Friedrich Fröbel opened the first of what kind of early-childhood school, in Germany?",
+      "canonical_answer": "Kindergarten",
+      "accepted_answers": [
+        "Kindergarten"
+      ],
+      "category": "History & Politics",
+      "difficulty": 2,
+      "source_url": "https://en.wikipedia.org/wiki/Friedrich_Fr%C3%B6bel",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "The German word means \"children's garden\"."
+    },
+    {
+      "text": "What was the network of ancient trade routes linking China with the Mediterranean called?",
+      "canonical_answer": "Silk Road",
+      "accepted_answers": [
+        "Silk Road",
+        "The Silk Road",
+        "Silk Route",
+        "Silk Routes"
+      ],
+      "category": "History & Politics",
+      "difficulty": 1,
+      "source_url": "https://en.wikipedia.org/wiki/Silk_Road",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "The name itself was only coined in the 1800s, by a German geographer."
+    },
+    {
+      "text": "Before it was officially renamed Istanbul in 1930, the capital of the Byzantine and Ottoman Empires was known as what?",
+      "canonical_answer": "Constantinople",
+      "accepted_answers": [
+        "Constantinople"
+      ],
+      "category": "History & Politics",
+      "difficulty": 1,
+      "source_url": "https://en.wikipedia.org/wiki/Constantinople",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "Before that, it was the ancient Greek city of Byzantium."
+    },
+    {
+      "text": "Which country drinks the most tea per person in the world?",
+      "canonical_answer": "Turkey",
+      "accepted_answers": [
+        "Turkey",
+        "Türkiye",
+        "Turkiye"
+      ],
+      "category": "Geography",
+      "difficulty": 4,
+      "source_url": "https://en.wikipedia.org/wiki/List_of_countries_by_tea_consumption_per_capita",
+      "as_of": "2016-12-31",
+      "time_sensitive": true,
+      "why_fact": "It is usually served in small, tulip-shaped glasses."
+    },
+    {
+      "text": "Which Irish band recorded \"Sunday Bloody Sunday\", a protest song about the Troubles in Northern Ireland?",
+      "canonical_answer": "U2",
+      "accepted_answers": [
+        "U2"
+      ],
+      "category": "Music",
+      "difficulty": 1,
+      "source_url": "https://en.wikipedia.org/wiki/Sunday_Bloody_Sunday",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "It opened their 1983 album \"War\"."
+    },
+    {
+      "text": "In 2020, which artist became the first non-English-language act to be Spotify's most-streamed artist of the year?",
+      "canonical_answer": "Bad Bunny",
+      "accepted_answers": [
+        "Bad Bunny"
+      ],
+      "category": "Music",
+      "difficulty": 2,
+      "source_url": "https://en.wikipedia.org/wiki/Bad_Bunny",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "He held the title for three years in a row, before Taylor Swift took it back in 2023."
+    },
+    {
+      "text": "Which 1973 Pink Floyd album has a prism splitting a beam of light on its cover?",
+      "canonical_answer": "The Dark Side of the Moon",
+      "accepted_answers": [
+        "The Dark Side of the Moon",
+        "Dark Side of the Moon"
+      ],
+      "category": "Music",
+      "difficulty": 2,
+      "source_url": "https://en.wikipedia.org/wiki/The_Dark_Side_of_the_Moon",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "It spent more than 900 weeks on the Billboard 200 album chart."
+    },
+    {
+      "text": "Which London recording studio gave its name to the last album the Beatles recorded together?",
+      "canonical_answer": "Abbey Road",
+      "accepted_answers": [
+        "Abbey Road",
+        "Abbey Road Studios"
+      ],
+      "category": "Music",
+      "difficulty": 1,
+      "source_url": "https://en.wikipedia.org/wiki/Abbey_Road_Studios",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "The zebra crossing on the album's cover is a protected landmark in the UK."
+    },
+    {
+      "text": "Who is the youngest artist ever to win the Grammy for Album of the Year?",
+      "canonical_answer": "Billie Eilish",
+      "accepted_answers": [
+        "Billie Eilish"
+      ],
+      "category": "Music",
+      "difficulty": 3,
+      "source_url": "https://en.wikipedia.org/wiki/Grammy_Award_for_Album_of_the_Year",
+      "as_of": "2026-12-08",
+      "time_sensitive": true,
+      "why_fact": "She won at 18, for \"When We All Fall Asleep, Where Do We Go?\"."
+    },
+    {
+      "text": "Which 1989 Billy Joel hit rattles off world events from 1949, the year he was born, to 1989?",
+      "canonical_answer": "We Didn't Start the Fire",
+      "accepted_answers": [
+        "We Didn't Start the Fire"
+      ],
+      "category": "Music",
+      "difficulty": 2,
+      "source_url": "https://en.wikipedia.org/wiki/We_Didn%27t_Start_the_Fire",
+      "as_of": null,
+      "time_sensitive": false,
+      "why_fact": "Joel has said he doesn't love the melody, comparing it to a droning mosquito."
+    }
+  ]
+}
