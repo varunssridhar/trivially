@@ -61,3 +61,5 @@ One line per decision: date, decision, why. Newest at the bottom.
 | 2026-12-07 | Difficulty is the share of adults who would get the rewritten question: 1 over 70%, 2 40 to 70%, 3 15 to 40%, 4 under 15%. Open Trivia DB's label is only a hint | The first sample bunched everything into 1 and 2 |
 | 2026-12-07 | Accepted answers are only true variants of the canonical answer, and a question must not use words that echo its answer | Broader answers make grading unfair, and echoes give the answer away |
 | 2026-12-07 | `questions.source_difficulty` keeps Open Trivia DB's original label (null for packs) | To compare it and the model's estimate with `difficulty_observed` once there is play data |
+| 2026-12-08 | A verified question stays `draft` if its text contains an accepted answer or it repeats a stored question; a gloss in brackets no longer counts against the verifier's answer | The first full seed drafted good questions over bracketed extras and approved a duplicate and a giveaway |
+| 2026-12-08 | Bad questions are set to `retired`, not deleted | The seed keys on `(source, source_id)`, so a retired question is never imported again |
