@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Trivially bulb key</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&amp;family=Caveat+Brush&amp;family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #0B110D; font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; display: flex; flex-direction: column; justify-content: flex-end">
+  <section role="dialog" aria-label="What the bulbs mean" style="background: #F4EFE4; color: #1A1915; border-radius: 16px 16px 0 0; padding: 12px 20px 28px; display: flex; flex-direction: column; gap: 16px">
+    <div style="align-self: center; width: 44px; height: 5px; border-radius: 3px; background: #C9C1AE"></div>
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <h1 style="margin: 0; font-family: Bungee, sans-serif; font-weight: 400; font-size: 24px">How hard is it?</h1>
+      <p style="margin: 0; font-size: 15px; line-height: 1.4; color: #3E3A31">The brighter the bulb, the fewer people get it.</p>
+    </div>
+
+    <div style="display: flex; flex-direction: column">
+      <div style="display: flex; align-items: center; gap: 14px; padding: 10px 0; border-bottom: 1px dashed #C9C1AE">
+        <svg width="48" height="48" viewBox="0 0 120 120" role="img" aria-label="Easy"><circle cx="60" cy="50" r="32" fill="#FFF6D6" stroke="#1A1915" stroke-width="5"/><rect x="48" y="84" width="24" height="16" rx="4" fill="#C9CBD6" stroke="#1A1915" stroke-width="5"/><path d="M46 50 q5 5 10 0 M64 50 q5 5 10 0" fill="none" stroke="#1A1915" stroke-width="5" stroke-linecap="round"/></svg>
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 1px">
+          <div style="display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px"><span style="font-family: Bungee, sans-serif; font-size: 16px">Easy</span><span style="font-family: 'Caveat Brush', cursive; font-size: 20px; color: #3E3A31">Gimme</span></div>
+          <span style="font-size: 14px; color: #5E574A">Most of the bar gets it.</span>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 14px; padding: 10px 0; border-bottom: 1px dashed #C9C1AE">
+        <svg width="48" height="48" viewBox="0 0 120 120" role="img" aria-label="Medium"><circle cx="60" cy="50" r="32" fill="#FFE066" stroke="#1A1915" stroke-width="5"/><rect x="48" y="84" width="24" height="16" rx="4" fill="#C9CBD6" stroke="#1A1915" stroke-width="5"/><circle cx="50" cy="48" r="5" fill="#1A1915"/><circle cx="70" cy="48" r="5" fill="#1A1915"/><path d="M50 59 q10 9 20 0" fill="none" stroke="#1A1915" stroke-width="5" stroke-linecap="round"/></svg>
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 1px">
+          <div style="display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px"><span style="font-family: Bungee, sans-serif; font-size: 16px">Medium</span><span style="font-family: 'Caveat Brush', cursive; font-size: 20px; color: #3E3A31">Tip of my tongue</span></div>
+          <span style="font-size: 14px; color: #5E574A">About half the bar gets it.</span>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 14px; padding: 10px 0; border-bottom: 1px dashed #C9C1AE">
+        <svg width="48" height="48" viewBox="0 0 120 120" role="img" aria-label="Hard"><path d="M14 28 L26 38 L16 44 L30 52 M106 28 L94 38 L104 44 L90 52" fill="none" stroke="#E2541B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="60" cy="50" r="30" fill="#FFD23F" stroke="#1A1915" stroke-width="5"/><rect x="48" y="84" width="24" height="16" rx="4" fill="#C9CBD6" stroke="#1A1915" stroke-width="5"/><path d="M42 40 L54 45 M78 40 L66 45" stroke="#1A1915" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="51" r="5" fill="#1A1915"/><circle cx="70" cy="51" r="5" fill="#1A1915"/></svg>
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 1px">
+          <div style="display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px"><span style="font-family: Bungee, sans-serif; font-size: 16px">Hard</span><span style="font-family: 'Caveat Brush', cursive; font-size: 20px; color: #3E3A31">Phone a friend</span></div>
+          <span style="font-size: 14px; color: #5E574A">A few sharp tables get it.</span>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 14px; padding: 10px 0">
+        <svg width="48" height="48" viewBox="0 0 120 120" role="img" aria-label="Nightmare"><polygon points="60,0 70,22 96,10 88,36 116,48 90,62 102,90 74,80 60,104 46,80 18,90 30,62 4,48 32,36 24,10 50,22" fill="#FFB020" stroke="#1A1915" stroke-width="3" stroke-linejoin="round"/><circle cx="60" cy="52" r="28" fill="#FFF3A3" stroke="#1A1915" stroke-width="5"/><circle cx="49" cy="48" r="8" fill="#FFFFFF" stroke="#1A1915" stroke-width="4"/><circle cx="71" cy="48" r="8" fill="#FFFFFF" stroke="#1A1915" stroke-width="4"/><path d="M47 62 q13 12 26 0 Z" fill="#1A1915"/></svg>
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 1px">
+          <div style="display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px"><span style="font-family: Bungee, sans-serif; font-size: 16px">Nightmare</span><span style="font-family: 'Caveat Brush', cursive; font-size: 20px; color: #3E3A31">I'm Ken Jennings</span></div>
+          <span style="font-size: 14px; color: #5E574A">Almost nobody. Bragging rights.</span>
+        </div>
+      </div>
+    </div>
+
+    <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #5E574A">New questions start with our best guess. Once enough people have played one, its bulb is set by how many actually got it right.</p>
+
+    <a href="Main.dc.html" style="display: flex; justify-content: center; align-items: center; height: 52px; border: 2px solid #1A1915; border-radius: 8px; background: #FFC83D; color: #1A1915; box-shadow: 4px 4px 0 #1A1915; font-family: Bungee, sans-serif; font-size: 16px; text-decoration: none">Got it</a>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
