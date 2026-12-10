@@ -15,6 +15,8 @@ export type { Judge, JudgeInput, JudgeVerdict } from "./judge";
 export type GradeMethod = "exact" | "fuzzy" | "llm" | "skip";
 
 export interface GradeInput {
+  /** The question the player saw. Only the LLM step uses it, to tell what kind of answer is wanted. */
+  question: string;
   canonical: string;
   accepted: readonly string[];
   answer: string;
@@ -69,7 +71,7 @@ export async function gradeAnswer(input: GradeInput, options: GradeOptions = {})
   const model = options.model ?? graderModel();
   try {
     const judge = options.judge ?? (defaultJudge ??= createLlmJudge());
-    const verdict = await judge({ canonical: input.canonical, accepted, answer: input.answer });
+    const verdict = await judge({ question: input.question, canonical: input.canonical, accepted, answer: input.answer });
     return { correct: verdict.correct, reason: verdict.reason, method: "llm", model };
   } catch {
     return { correct: false, reason: LLM_ERROR_REASON, method: "llm", model, llmError: true };

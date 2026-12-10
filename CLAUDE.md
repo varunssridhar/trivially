@@ -19,7 +19,7 @@ A daily trivia game played on the web and, later, by text. Five questions a day,
 ## Architecture rules
 
 - **The game service doesn't know about channels.** Game logic lives in `src/game/` and must not import from `app/`, Next.js, or any channel code. The web app (and later SMS and Telegram) are thin adapters that call the game service.
-- **The grader is its own module** (`src/grader/`). Order of checks: exact match against accepted answers, then a normalized/fuzzy match, then the LLM only if the result is still unclear. Every ruling returns `{ correct, reason, method }`, with `model` and `llmError` when the LLM ruled or failed. `gradeAnswer` is pure (no database): the game service writes `grading_log`.
+- **The grader is its own module** (`src/grader/`). Order of checks: exact match against accepted answers, then a normalized/fuzzy match, then the LLM only if the result is still unclear. Every ruling returns `{ correct, reason, method }`, with `model` and `llmError` when the LLM ruled or failed. `gradeAnswer` takes the question text too, but only the LLM step uses it, to tell what kind of answer is wanted; it is pure (no database), and the game service writes `grading_log`.
 - **Log every grading decision** to the `grading_log` table: the answer, the question, the ruling, the reason, and the method. This log becomes the eval set, so never skip it.
 - **The Daily 5 is the same for everyone** on a given date (America/New_York) and is stored once in `daily_sets`. Don't pick questions at request time.
 - **Track which questions each player has seen** in `seen_questions` from day one.
