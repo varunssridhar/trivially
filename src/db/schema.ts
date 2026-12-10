@@ -24,7 +24,7 @@ export const questionStatus = pgEnum("question_status", [
   "retired",
 ]);
 
-export const gradingMethod = pgEnum("grading_method", ["exact", "fuzzy", "llm"]);
+export const gradingMethod = pgEnum("grading_method", ["exact", "fuzzy", "llm", "skip"]);
 
 export const roundType = pgEnum("round_type", ["daily", "free_play"]);
 
@@ -235,6 +235,8 @@ export const gradingLog = pgTable("grading_log", {
   method: gradingMethod("method").notNull(),
   /** The model that ruled, when method is "llm". */
   model: text("model"),
+  /** True when the LLM could not rule (timeout, API error): the answer was marked wrong unchecked. */
+  llmError: boolean("llm_error").notNull().default(false),
   createdAt: createdAt(),
 }).enableRLS();
 
