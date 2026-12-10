@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Trivially question</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&amp;family=Caveat+Brush&amp;family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#FFC83D}a:hover{color:#FFD970}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #15201A; font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; color: #EEEADF; padding: 20px; display: flex; flex-direction: column; gap: 18px">
+  <header style="display: flex; justify-content: space-between; align-items: center; height: 44px">
+    <a href="Main.dc.html" aria-label="Back to home" style="display: flex; width: 44px; height: 44px; align-items: center; justify-content: center; margin-left: -10px; color: #EEEADF">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+    </a>
+    <div style="font-family: Bungee, sans-serif; font-size: 15px">Round 2 of 5</div>
+    <div style="width: 34px"></div>
+  </header>
+
+  <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px" aria-hidden="true">
+    <div style="height: 10px; border-radius: 5px; background: #3FB66B"></div>
+    <div style="height: 10px; border-radius: 5px; background: {{accent}}"></div>
+    <div style="height: 10px; border-radius: 5px; border: 2px solid #4A5A50; box-sizing: border-box"></div>
+    <div style="height: 10px; border-radius: 5px; border: 2px solid #4A5A50; box-sizing: border-box"></div>
+    <div style="height: 10px; border-radius: 5px; border: 2px solid #4A5A50; box-sizing: border-box"></div>
+  </div>
+
+  <div style="display: flex; align-items: center; gap: 12px; margin-top: 10px">
+    <svg width="56" height="56" viewBox="0 0 120 120" role="img" aria-label="Easy">
+      <circle cx="60" cy="50" r="32" fill="#FFF6D6" stroke="#0E1410" stroke-width="3"/>
+      <path d="M47 76 L49 87 H71 L73 76" fill="#FFF6D6" stroke="#0E1410" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="47" y="87" width="26" height="8" rx="3" fill="#C9CBD6" stroke="#0E1410" stroke-width="3"/>
+      <rect x="50" y="95" width="20" height="7" rx="3" fill="#C9CBD6" stroke="#0E1410" stroke-width="3"/>
+      <path d="M46 50 q5 5 10 0 M64 50 q5 5 10 0" fill="none" stroke="#0E1410" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="60" cy="62" r="2.5" fill="#0E1410"/>
+    </svg>
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <div style="font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #AEB9B1">Film &amp; Theatre · Easy</div>
+      <div style="font-family: 'Caveat Brush', cursive; font-size: 22px; color: #EEEADF">Gimme</div>
+    </div>
+  </div>
+
+  <section style="background: #F4EFE4; color: #1A1915; border-radius: 4px; padding: 22px 20px 20px; display: flex; flex-direction: column; gap: 22px; margin-top: auto">
+    <h1 style="margin: 0; font-size: 25px; font-weight: 700; line-height: 1.25">Which 1997 film was the first to earn over $1 billion at the worldwide box office?</h1>
+    <form style="display: flex; flex-direction: column; gap: 6px">
+      <label for="answer" style="font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #5E574A">Your answer</label>
+      <input id="answer" type="text" value="titanik" autocomplete="off" style="height: 52px; box-sizing: border-box; border: none; border-bottom: 2px solid #1A1915; padding: 0 2px; font-family: 'Caveat Brush', cursive; font-size: 30px; color: #1A1915; background: transparent; outline: none">
+      <div style="font-size: 13px; color: #5E574A; margin-top: 4px">Spelling doesn't have to be perfect.</div>
+    </form>
+    <a href="Result.dc.html" style="display: flex; justify-content: center; align-items: center; height: 56px; border: 2px solid #1A1915; border-radius: 8px; background: {{accent}}; color: #1A1915; box-shadow: 4px 4px 0 #1A1915; font-family: Bungee, sans-serif; font-size: 18px; text-decoration: none">Lock it in</a>
+  </section>
+
+  <a href="Result.dc.html" style="align-self: center; display: flex; align-items: center; min-height: 44px; font-size: 15px; color: #AEB9B1">No idea. Pass.</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#FFC83D","options":["#FFC83D","#F59E0B","#E8DFC8"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#FFC83D' };
+  }
+}
+</script>
+</body>
+</html>

@@ -5,6 +5,7 @@ A daily trivia game played on the web and, later, by text. Five questions a day,
 **Read these before starting any task:**
 - `docs/one-pager.md`: product vision, v1 scope, milestone 1 build plan
 - `docs/decisions.md`: decisions already made. Don't reopen them without asking.
+- `docs/design/ui-spec.md`: for any UI work. Build from its tokens and match the reference screens in `docs/design/screens/`.
 
 ## Stack
 
