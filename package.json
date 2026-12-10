@@ -14,7 +14,8 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "seed": "tsx --env-file-if-exists=.env.local scripts/seed/index.ts",
-    "import:pack": "tsx --env-file-if-exists=.env.local scripts/import/index.ts"
+    "import:pack": "tsx --env-file-if-exists=.env.local scripts/import/index.ts",
+    "eval:grader": "tsx --env-file-if-exists=.env.local scripts/eval/grader.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",
