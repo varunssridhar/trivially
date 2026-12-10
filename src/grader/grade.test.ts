@@ -5,15 +5,17 @@ import { LLM_ERROR_REASON, MAX_ANSWER_LENGTH, gradeAnswer, type Judge } from "./
 /** A judge that records its calls and answers as told. */
 function judge(correct: boolean) {
   const calls: string[] = [];
+  const questions: string[] = [];
   const fn: Judge = async (input) => {
     calls.push(input.answer);
+    questions.push(input.question);
     return { correct, reason: correct ? "Same thing." : "Not it." };
   };
-  return { fn, calls };
+  return { fn, calls, questions };
 }
 
-async function grade(canonical: string, answer: string, accepted: string[] = [canonical], j = judge(false)) {
-  const result = await gradeAnswer({ canonical, accepted, answer }, { judge: j.fn, model: "test-model" });
+async function grade(canonical: string, answer: string, accepted: string[] = [canonical], j = judge(false), question = "A question?") {
+  const result = await gradeAnswer({ question, canonical, accepted, answer }, { judge: j.fn, model: "test-model" });
   return { result, calls: j.calls };
 }
 
@@ -102,11 +104,21 @@ describe("llm", () => {
     expect(result).toEqual({ correct: true, reason: "Same thing.", method: "llm", model: "test-model" });
     expect(j.calls).toEqual(["Einstein"]);
   });
+  it("gives the judge the question, and only the LLM step uses it", async () => {
+    const j = judge(true);
+    await grade("Gold", "the yellow metal", ["Gold"], j, "Which element has the symbol Au?");
+    expect(j.questions).toEqual(["Which element has the symbol Au?"]);
+    // Exact and fuzzy rulings don't look at the question at all.
+    const exact = judge(true);
+    const { result } = await grade("Gold", "gold", ["Gold"], exact, "Which element has the symbol Au?");
+    expect(result.method).toBe("exact");
+    expect(exact.questions).toEqual([]);
+  });
   it("is wrong, with the appeal message and an error flag, when the judge fails", async () => {
     const failing: Judge = async () => {
       throw new Error("timeout");
     };
-    const result = await gradeAnswer({ canonical: "Madrid", accepted: ["Madrid"], answer: "Barcelona" }, { judge: failing, model: "m" });
+    const result = await gradeAnswer({ question: "What is the capital of Spain?", canonical: "Madrid", accepted: ["Madrid"], answer: "Barcelona" }, { judge: failing, model: "m" });
     expect(result).toEqual({ correct: false, reason: LLM_ERROR_REASON, method: "llm", model: "m", llmError: true });
     expect(LLM_ERROR_REASON).toBe("Couldn't check this one; appeal if you think you're right");
   });
@@ -118,7 +130,7 @@ describe("llm", () => {
 
 describe("every wrong choice in grader-negatives.json", () => {
   const file = JSON.parse(readFileSync("data/grader-negatives.json", "utf8")) as {
-    items: { canonical_answer: string; wrong_answers: string[] }[];
+    items: { question: string; canonical_answer: string; wrong_answers: string[] }[];
   };
 
   it("has items to test", () => {
@@ -131,7 +143,7 @@ describe("every wrong choice in grader-negatives.json", () => {
     for (const item of file.items) {
       for (const answer of item.wrong_answers) {
         checked++;
-        const { result } = await grade(item.canonical_answer, answer);
+        const { result } = await grade(item.canonical_answer, answer, [item.canonical_answer], judge(false), item.question);
         if (result.correct || result.method === "exact" || result.method === "fuzzy") {
           wrong.push({ canonical: item.canonical_answer, answer, got: `${result.method}:${result.correct}` });
         }

@@ -21,6 +21,7 @@ const REPORT_FILE = path.resolve("data/eval-report.json");
 type Group = "negative" | "positive" | "trap";
 interface Case {
   group: Group;
+  question: string;
   canonical: string;
   accepted: string[];
   answer: string;
@@ -45,23 +46,25 @@ function mulberry32(seed: number) {
 async function loadCases(negatives: number): Promise<Case[]> {
   const rng = mulberry32(1);
   const file = JSON.parse(await readFile(NEGATIVES_FILE, "utf8")) as {
-    items: { canonical_answer: string; wrong_answers: string[] }[];
+    items: { question: string; canonical_answer: string; wrong_answers: string[] }[];
   };
   const sample = [...file.items].sort(() => rng() - 0.5).slice(0, negatives);
   const cases: Case[] = sample.map((item) => ({
     group: "negative",
+    question: item.question,
     canonical: item.canonical_answer,
     accepted: [item.canonical_answer],
     answer: item.wrong_answers[Math.floor(rng() * item.wrong_answers.length)]!,
     expectCorrect: false,
   }));
 
-  type Hand = { canonical: string; accepted?: string[]; answer: string; note?: string };
+  type Hand = { question: string; canonical: string; accepted?: string[]; answer: string; note?: string };
   const hand = JSON.parse(await readFile(CASES_FILE, "utf8")) as { positives: Hand[]; traps: Hand[] };
   for (const [group, list] of [["positive", hand.positives], ["trap", hand.traps]] as const) {
     for (const h of list) {
       cases.push({
         group,
+        question: h.question,
         canonical: h.canonical,
         accepted: h.accepted ?? [h.canonical],
         answer: h.answer,
@@ -112,7 +115,7 @@ async function main() {
 
   const outcomes: Outcome[] = [];
   await pool(cases, concurrency, async (c) => {
-    const result = await gradeAnswer({ canonical: c.canonical, accepted: c.accepted, answer: c.answer }, { judge, model });
+    const result = await gradeAnswer({ question: c.question, canonical: c.canonical, accepted: c.accepted, answer: c.answer }, { judge, model });
     outcomes.push({ ...c, result, ok: result.correct === c.expectCorrect });
   });
 
