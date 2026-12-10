@@ -4,7 +4,8 @@ What to build for the Daily 5 on the web, in the bar trivia look. The reference 
 
 ## Principles
 
-- **Phone first.** Design at 390 px wide; on wider screens, center a column of at most 480 px on the back-bar color. No desktop layout yet.
+- **Phone first, one column everywhere.** Design at 390 px wide. The column is fluid on phones and stops at 480 px on wider screens, centered horizontally on the back-bar color, which fills the window. On screens taller than the content, center the column vertically too, so it doesn't hug the top. No separate desktop layout.
+- **Keyboard-friendly on laptops.** A round can be played without the mouse (see Behavior).
 - **Every element comes from a trivia night:** the bar wall, the chalkboard, the answer sheet, the bar sign, the coaster. If a new element doesn't map to one, rethink it.
 - **Questions must be effortless to read.** Personality lives in the frame (headers, taglines, stamps, copy), never in the question text.
 - **The browser never receives an answer before it's submitted** (see `docs/decisions.md`). The answer and fun fact arrive only in the response to a submitted answer.
@@ -95,6 +96,7 @@ Routes: `/` renders screen 1, 2 or 3 from `getRoundState`. `/play` renders scree
 
 ## Behavior
 
+- **Keyboard flow:** the answer field is focused when a question opens; Enter locks the answer in; on the result screen, Enter goes to the next question (focus moves to Next question). Tab order follows the visual order, and focus is always visible (2 px `--bulb` outline).
 - **Lock it in** is disabled until something is typed. Enter submits. While grading, the button reads "Checking…"; an LLM ruling can take a couple of seconds.
 - **Pass** submits an empty answer (graded as `skip`).
 - **Appeal the call** and **Flag this question** both write a `question_flags` row with a reason ("appeal" or "flag") and confirm inline ("Noted. The host will review it."). No appeal flow beyond that in milestone 1.
