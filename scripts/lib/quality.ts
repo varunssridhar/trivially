@@ -3,7 +3,7 @@
  * A hit keeps the question as a draft for a human to look at. They catch only literal
  * cases: a hint in other words still gets through.
  */
-import { normalizeAnswer } from "./normalize";
+import { normalizeAnswer } from "../../src/grader/normalize";
 import type { Verdict } from "./verify";
 
 /** Word overlap at which two questions with the same answer count as the same question. */
