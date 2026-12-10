@@ -1,7 +1,7 @@
 /** The question-pack format. Documented for authors in data/packs/README.md. */
 import { createHash } from "node:crypto";
 import { z } from "zod";
-import { normalizeAnswer, uniqueAnswers } from "../lib/normalize";
+import { normalizeAnswer, uniqueAnswers } from "../../src/grader/normalize";
 import { CATEGORIES } from "../seed/categories";
 
 const text = z.string().trim().min(1);

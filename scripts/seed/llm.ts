@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { askJson } from "../lib/claude";
-import { uniqueAnswers } from "../lib/normalize";
+import { uniqueAnswers } from "../../src/grader/normalize";
 import type { Candidate, SkipReason } from "./types";
 
 export const REWRITE_MODEL = process.env.SEED_MODEL ?? "claude-sonnet-5-5";

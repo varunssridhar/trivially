@@ -6,7 +6,7 @@
  */
 import { z } from "zod";
 import { askJson, type Reply } from "./claude";
-import { matchesAny } from "./normalize";
+import { matchesAny } from "../../src/grader/normalize";
 
 export const VERIFY_MODEL = process.env.VERIFY_MODEL ?? "claude-opus-5-5";
 
