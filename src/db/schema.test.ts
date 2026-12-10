@@ -8,7 +8,7 @@ const tables = (Object.values(schema) as unknown[]).filter((v): v is PgTable => 
 
 describe("schema", () => {
   it("has row-level security on every table, with no policies", () => {
-    expect(tables).toHaveLength(11);
+    expect(tables).toHaveLength(12);
     for (const table of tables) {
       const { name, enableRLS, policies } = getTableConfig(table);
       expect({ name, enableRLS, policies: policies.length }).toEqual({ name, enableRLS: true, policies: 0 });

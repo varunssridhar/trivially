@@ -4,6 +4,7 @@
  * question is answered; the reveal comes only from `submitAnswer`.
  */
 import { gradeAnswer } from "../grader";
+import { appealRuling } from "./appeals";
 import { submitAnswer } from "./answers";
 import type { GameContext, GameDeps } from "./context";
 import { flagQuestion } from "./flags";
@@ -18,6 +19,7 @@ export type { QuestionPayload } from "./question-payload";
 export type { RoundState, StartedRound } from "./rounds";
 export type { ScheduleResult } from "./schedule";
 export type { SubmitResult } from "./answers";
+export type { AppealResult } from "./appeals";
 
 export function createGameService(deps: GameDeps) {
   const ctx: GameContext = {
@@ -34,6 +36,8 @@ export function createGameService(deps: GameDeps) {
     getRoundState: (playerId: string, date: string) => getRoundState(ctx, playerId, date),
     submitAnswer: (playerId: string, roundId: string, position: number, answer: string) =>
       submitAnswer(ctx, playerId, roundId, position, answer),
+    appealRuling: (playerId: string, roundId: string, position: number, note?: string) =>
+      appealRuling(ctx, playerId, roundId, position, note),
     flagQuestion: (playerId: string, roundId: string, position: number, reason?: string) =>
       flagQuestion(ctx, playerId, roundId, position, reason),
   };

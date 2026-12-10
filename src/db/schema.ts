@@ -25,6 +25,7 @@ export const questionStatus = pgEnum("question_status", [
 ]);
 
 export const gradingMethod = pgEnum("grading_method", ["exact", "fuzzy", "llm", "skip"]);
+export const appealStatus = pgEnum("appeal_status", ["open", "upheld", "denied"]);
 
 export const roundType = pgEnum("round_type", ["daily", "free_play"]);
 
@@ -259,3 +260,22 @@ export const questionFlags = pgTable(
   },
   (t) => [unique("question_flags_question_player_unique").on(t.questionId, t.playerId)],
 ).enableRLS();
+
+/**
+ * A player disagreeing with how their answer was graded. One per answer. Upholding or denying
+ * is done by hand in Supabase for now: it changes `status` only and does not re-score the round
+ * or touch the streak.
+ */
+export const appeals = pgTable("appeals", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  answerId: uuid("answer_id")
+    .notNull()
+    .unique()
+    .references(() => answers.id),
+  playerId: uuid("player_id")
+    .notNull()
+    .references(() => players.id),
+  note: text("note"),
+  status: appealStatus("status").notNull().default("open"),
+  createdAt: createdAt(),
+}).enableRLS();

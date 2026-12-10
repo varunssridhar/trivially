@@ -5,7 +5,7 @@ import type { Grade } from "./context";
 import { GameError, createGameService, type GameErrorCode } from "./index";
 import { addQuestions, bankSpecs, createTestDb, fakeGrade, seededRandom, type QuestionSpec } from "./testing";
 
-const { dailySetQuestions, dailySets, questions, rounds, roundQuestions, seenQuestions, answers, gradingLog, streaks, questionFlags, players } = schema;
+const { dailySetQuestions, dailySets, questions, rounds, roundQuestions, seenQuestions, answers, gradingLog, streaks, questionFlags, players, appeals } = schema;
 
 let db: Database;
 let reset: () => Promise<void>;
@@ -471,6 +471,101 @@ describe("flagQuestion", () => {
     await rejects(game.flagQuestion(playerId, roundId, 9), "no_such_position");
     await rejects(game.flagQuestion(playerId, "nope", 1), "round_not_found");
     expect(await db.select().from(questionFlags)).toHaveLength(0);
+  });
+});
+
+describe("appealRuling", () => {
+  let game: ReturnType<typeof service>;
+  let playerId: string;
+  let roundId: string;
+  let slots: Awaited<ReturnType<typeof roundAnswers>>;
+  beforeEach(async () => {
+    await addQuestions(db, bankSpecs());
+    game = service();
+    await game.scheduleDailySets("2026-12-10", 1);
+    playerId = (await game.getOrCreatePlayer()).playerId;
+    roundId = (await game.startDailyRound(playerId, "2026-12-10")).roundId;
+    slots = await roundAnswers(roundId);
+  });
+
+  it("records an open appeal for an answered question, linked to that answer", async () => {
+    await game.submitAnswer(playerId, roundId, 1, "wrong");
+    expect(await game.appealRuling(playerId, roundId, 1, "  I wrote the same thing in other words  ")).toEqual({ status: "open", created: true });
+    const [row] = await db.select().from(appeals);
+    const [answer] = await db.select().from(answers);
+    expect(row).toMatchObject({ answerId: answer!.id, playerId, note: "I wrote the same thing in other words", status: "open" });
+  });
+
+  it("works for a grader failure, which is what the appeal message points to", async () => {
+    grade = async () => ({ correct: false, reason: "Couldn't check this one; appeal if you think you're right", method: "llm", model: "m", llmError: true });
+    await game.submitAnswer(playerId, roundId, 1, "typed");
+    expect((await game.appealRuling(playerId, roundId, 1)).created).toBe(true);
+    expect((await db.select().from(appeals))[0]!.note).toBeNull();
+  });
+
+  it("refuses an unanswered position, including the next one up", async () => {
+    await rejects(game.appealRuling(playerId, roundId, 1), "not_answered");
+    await game.submitAnswer(playerId, roundId, 1, "wrong");
+    await rejects(game.appealRuling(playerId, roundId, 2), "not_answered");
+    await rejects(game.appealRuling(playerId, roundId, 5), "not_answered");
+    expect(await db.select().from(appeals)).toHaveLength(0);
+  });
+
+  it("refuses a position that isn't in the round", async () => {
+    await game.submitAnswer(playerId, roundId, 1, "wrong");
+    await rejects(game.appealRuling(playerId, roundId, 6), "no_such_position");
+    await rejects(game.appealRuling(playerId, roundId, 0), "no_such_position");
+  });
+
+  it("refuses another player's round, however the ids are written", async () => {
+    await game.submitAnswer(playerId, roundId, 1, "wrong");
+    const other = (await game.getOrCreatePlayer()).playerId;
+    await rejects(game.appealRuling(other, roundId, 1), "round_not_found");
+    await rejects(game.appealRuling(playerId, "nope", 1), "round_not_found");
+    await rejects(game.appealRuling("nope", roundId, 1), "round_not_found");
+    await rejects(game.appealRuling(playerId, "00000000-0000-4000-8000-000000000000", 1), "round_not_found");
+    expect(await db.select().from(appeals)).toHaveLength(0);
+  });
+
+  it("is idempotent per answer: a repeat adds no row and keeps the first note", async () => {
+    await game.submitAnswer(playerId, roundId, 1, "wrong");
+    await game.appealRuling(playerId, roundId, 1, "first note");
+    expect(await game.appealRuling(playerId, roundId, 1, "second note")).toEqual({ status: "open", created: false });
+    expect(await game.appealRuling(playerId, roundId, 1)).toEqual({ status: "open", created: false });
+    const rows = await db.select().from(appeals);
+    expect(rows).toHaveLength(1);
+    expect(rows[0]!.note).toBe("first note");
+  });
+
+  it("is idempotent when requests overlap", async () => {
+    await game.submitAnswer(playerId, roundId, 1, "wrong");
+    const results = await Promise.all([game.appealRuling(playerId, roundId, 1), game.appealRuling(playerId, roundId, 1)]);
+    expect(results.filter((r) => r.created)).toHaveLength(1);
+    expect(await db.select().from(appeals)).toHaveLength(1);
+  });
+
+  it("gives each answer its own appeal, and reports the status someone set by hand", async () => {
+    await game.submitAnswer(playerId, roundId, 1, "wrong");
+    await game.submitAnswer(playerId, roundId, 2, "wrong");
+    await game.appealRuling(playerId, roundId, 1);
+    await game.appealRuling(playerId, roundId, 2);
+    expect(await db.select().from(appeals)).toHaveLength(2);
+
+    await db.update(appeals).set({ status: "upheld" }).where(eq(appeals.playerId, playerId));
+    expect(await game.appealRuling(playerId, roundId, 1)).toEqual({ status: "upheld", created: false });
+  });
+
+  it("leaves the answer, the score and the streak as they were: upholding is manual", async () => {
+    for (const s of slots) await game.submitAnswer(playerId, roundId, s.position, s.position === 1 ? "wrong" : s.canonical);
+    await game.appealRuling(playerId, roundId, 1);
+    expect(await game.getRoundState(playerId, "2026-12-10")).toMatchObject({ status: "done", score: 4 });
+    expect((await db.select().from(answers).where(eq(answers.correct, false)))).toHaveLength(1);
+  });
+
+  it("returns no answer fields", async () => {
+    await game.submitAnswer(playerId, roundId, 1, "wrong");
+    const result = JSON.stringify(await game.appealRuling(playerId, roundId, 1));
+    expect(result).not.toMatch(/ZZANS|ZZFACT|canonical|accepted|why/i);
   });
 });
 

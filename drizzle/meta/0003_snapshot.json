@@ -1,5 +1,5 @@
 {
-  "id": "8d1cf90e-8757-4248-b80c-8d66e8542fc0",
+  "id": "cd40b854-84a2-4e3f-8518-8f338968ec98",
   "prevId": "69610db2-077c-4cc5-9031-52821a5bee16",
   "version": "7",
   "dialect": "postgresql",
@@ -73,6 +73,94 @@
           "columns": [
             "round_id",
             "question_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": true
+    },
+    "public.appeals": {
+      "name": "appeals",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "answer_id": {
+          "name": "answer_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "player_id": {
+          "name": "player_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "note": {
+          "name": "note",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "status": {
+          "name": "status",
+          "type": "appeal_status",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'open'"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "appeals_answer_id_answers_id_fk": {
+          "name": "appeals_answer_id_answers_id_fk",
+          "tableFrom": "appeals",
+          "tableTo": "answers",
+          "columnsFrom": [
+            "answer_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "appeals_player_id_players_id_fk": {
+          "name": "appeals_player_id_players_id_fk",
+          "tableFrom": "appeals",
+          "tableTo": "players",
+          "columnsFrom": [
+            "player_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "appeals_answer_id_unique": {
+          "name": "appeals_answer_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "answer_id"
           ]
         }
       },
@@ -917,6 +1005,15 @@
     }
   },
   "enums": {
+    "public.appeal_status": {
+      "name": "appeal_status",
+      "schema": "public",
+      "values": [
+        "open",
+        "upheld",
+        "denied"
+      ]
+    },
     "public.grading_method": {
       "name": "grading_method",
       "schema": "public",

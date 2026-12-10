@@ -6,6 +6,7 @@ export type GameErrorCode =
   | "round_not_found"
   | "no_such_position"
   | "out_of_order"
+  | "not_answered"
   | "already_answered";
 
 /** A request the game refuses. Adapters turn the code into their own response. */
