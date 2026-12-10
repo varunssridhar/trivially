@@ -21,6 +21,7 @@ A daily trivia game played on the web and, later, by text. Five questions a day,
 - **The game service doesn't know about channels.** Game logic lives in `src/game/` and must not import from `app/`, Next.js, or any channel code. The web app (and later SMS and Telegram) are thin adapters that call the game service.
 - **The grader is its own module** (`src/grader/`). Order of checks: exact match against accepted answers, then a normalized/fuzzy match, then the LLM only if the result is still unclear. Every ruling returns `{ correct, reason, method }`, with `model` and `llmError` when the LLM ruled or failed. `gradeAnswer` takes the question text too, but only the LLM step uses it, to tell what kind of answer is wanted; it is pure (no database), and the game service writes `grading_log`.
 - **Log every grading decision** to the `grading_log` table: the answer, the question, the ruling, the reason, and the method. This log becomes the eval set, so never skip it.
+- **Unanswered questions leave the game service only as `toQuestionPayload` output** (text, category, difficulty, position). Only `submitAnswer` returns the canonical answer and `why_fact`, and only for the question just answered.
 - **The Daily 5 is the same for everyone** on a given date (America/New_York) and is stored once in `daily_sets`. Don't pick questions at request time.
 - **Track which questions each player has seen** in `seen_questions` from day one.
 - **Questions keep where they came from:** `source`, `source_id`, `license`, `attribution`. Converted Open Trivia DB questions are CC BY-SA 4.0 and must keep their credit.
@@ -31,7 +32,7 @@ A daily trivia game played on the web and, later, by text. Five questions a day,
 - `questions.updated_at` is set by a database trigger on every update (and by Drizzle's `update()`). The trigger lives in the hand-written migration `drizzle/0001_updated_at_trigger.sql`; never delete it when regenerating migrations.
 
 - Keep pull requests small and focused on one task. Explain the plan before making large or multi-file changes.
-- Write tests for game logic and the grader before marking a task done. UI tests are optional for now.
+- Write tests for game logic and the grader before marking a task done. UI tests are optional for now. Game service tests run against an in-memory Postgres (PGlite) with the real migrations applied (`src/game/testing.ts`).
 - Put secrets only in `.env.local` (gitignored) and Vercel environment variables. Never commit keys. Keep `.env.example` up to date.
 - Environment variables: `DATABASE_URL` (Supabase transaction pooler, port 6543, used by the app and the seed script, `prepare: false`), `DIRECT_URL` (Supabase session pooler, port 5432, IPv4, used only by drizzle-kit migrations; not the direct `db.` host), `ANTHROPIC_API_KEY`. Optional: `SEED_MODEL` (default `claude-sonnet-5-5`) and `VERIFY_MODEL` (default `claude-opus-5-5`) for the seed script, and `GRADER_MODEL` (default `claude-haiku-5-5`) for the LLM step of the grader.
 - When a product or technical decision is made during a session, add one line to `docs/decisions.md` (date, decision, why).
@@ -48,6 +49,7 @@ Run with pnpm (`packageManager` is pinned in `package.json`).
 - `pnpm db:migrate`: apply migrations to the database at `DIRECT_URL`
 - `pnpm seed`: import and convert starter questions from Open Trivia DB. Flags: `--target N` (default 200), `--dry-run` (fetch and filter only), `--refresh` (ignore cached API responses), `--concurrency N`
 - `pnpm eval:grader`: runs the real grader (LLM included) on a seeded sample of `data/grader-negatives.json`, hand-written right-answer variants and traps (`data/eval/grader-cases.json`, including prompt injection), and prints accuracy, false accepts and the LLM call count. Costs under a cent; flags `--negatives N` (default 40), `--concurrency N`. Exits 1 on a false accept or an LLM failure
+- `pnpm schedule:daily`: fill in the next 14 days of daily sets (flags `--from YYYY-MM-DD`, `--days N`); leaves dates that already have a set alone and prints warnings, skips, and the unused approved questions by difficulty. It writes to the database at `DATABASE_URL`
 - `pnpm import:pack <file>`: import a hand-written question pack (format in `data/packs/README.md`). Flags: `--dry-run` (validate only), `--concurrency N`. Not `pnpm import`, which is a built-in pnpm command
 
 Notes on `pnpm seed`:
