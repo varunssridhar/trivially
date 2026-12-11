@@ -2,6 +2,7 @@ import { and, asc, count, eq } from "drizzle-orm";
 import { schema } from "../db";
 import type { GameContext } from "./context";
 import { GameError, isUuid } from "./errors";
+import { toQuestionPayload, type QuestionPayload } from "./question-payload";
 import { nextStreak } from "./streaks";
 
 export interface SubmitResult {
@@ -14,6 +15,8 @@ export interface SubmitResult {
   whyFact: string | null;
   /** True when this was the last question of the round. */
   done: boolean;
+  /** The question that comes next, with no answer fields. Absent when done. */
+  nextQuestion?: QuestionPayload;
   /** Only when done. */
   score?: number;
   streak?: { current: number; longest: number };
@@ -90,7 +93,10 @@ export async function submitAnswer(
     });
 
     const base = { position, correct: ruling.correct, reason: ruling.reason, canonicalAnswer: q.canonicalAnswer, whyFact: q.whyFact };
-    if (position < total) return { ...base, done: false };
+    if (position < total) {
+      const next = slots.find((s) => s.position === position + 1)!;
+      return { ...base, done: false, nextQuestion: toQuestionPayload(next.question, next.position) };
+    }
 
     const [{ n: score } = { n: 0 }] = await tx
       .select({ n: count() })

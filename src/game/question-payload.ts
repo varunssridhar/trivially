@@ -4,7 +4,7 @@
  * reveals the answer: not the canonical or accepted answers, and not `why_fact`, which
  * is about the answer. Grading and the answer reveal happen on the server.
  *
- * Every response that carries an unanswered question must go through this function,
+ * Every response that carries an unanswered question must go through a function here,
  * never a database row. It builds the object field by field, so a column added to
  * `questions` later is left out until someone adds it here on purpose.
  */
@@ -19,6 +19,16 @@ export interface QuestionPayload {
   category: string;
   /** 1 (easiest) to 4 (hardest): the share of adults expected to know the answer. */
   difficulty: number;
+}
+
+/** One line of tonight's lineup, shown before the round starts: no question text. */
+export type LineupSlot = Omit<QuestionPayload, "text">;
+
+export function toLineupSlot(
+  question: Pick<QuestionRow, "category" | "difficultyEstimate">,
+  position: number,
+): LineupSlot {
+  return { position, category: question.category, difficulty: question.difficultyEstimate };
 }
 
 export function toQuestionPayload(
