@@ -3,7 +3,7 @@
 - `ui-spec.md`: what to build for the milestone 1 web app: tokens, components, screens, behavior. Start here.
 - `rationale.md`: why it looks this way, and the decisions behind it.
 - `screens/`: the reference designs, one file per screen, copied from the design canvas.
-- `icons/`: the four difficulty bulbs as SVG, ready to move into `public/`.
+- The four difficulty bulbs are in `public/icons/`.
 
 ## Using the reference screens
 

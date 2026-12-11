@@ -21,7 +21,8 @@ A daily trivia game played on the web and, later, by text. Five questions a day,
 - **The game service doesn't know about channels.** Game logic lives in `src/game/` and must not import from `app/`, Next.js, or any channel code. The web app (and later SMS and Telegram) are thin adapters that call the game service.
 - **The grader is its own module** (`src/grader/`). Order of checks: exact match against accepted answers, then a normalized/fuzzy match, then the LLM only if the result is still unclear. Every ruling returns `{ correct, reason, method }`, with `model` and `llmError` when the LLM ruled or failed. `gradeAnswer` takes the question text too, but only the LLM step uses it, to tell what kind of answer is wanted; it is pure (no database), and the game service writes `grading_log`.
 - **Log every grading decision** to the `grading_log` table: the answer, the question, the ruling, the reason, and the method. This log becomes the eval set, so never skip it.
-- **Unanswered questions leave the game service only as `toQuestionPayload` output** (text, category, difficulty, position). Only `submitAnswer` returns the canonical answer and `why_fact`, and only for the question just answered.
+- **Unanswered questions leave the game service only through `src/game/question-payload.ts`:** `toQuestionPayload` (text, category, difficulty, position), or `toLineupSlot` for tonight's lineup (no text). The canonical answer leaves only from `submitAnswer` (for the question just answered, with `why_fact`) and `getRoundRecap` (the player's own round, once every question is answered).
+- **`app/` goes through `src/web/` only.** Pages and server actions don't import the database, game service or grader; `src/web/` builds what each screen receives, which is what the answer-safety tests check. A test enforces the imports.
 - **The Daily 5 is the same for everyone** on a given date (America/New_York) and is stored once in `daily_sets`. Don't pick questions at request time.
 - **Track which questions each player has seen** in `seen_questions` from day one.
 - **Questions keep where they came from:** `source`, `source_id`, `license`, `attribution`. Converted Open Trivia DB questions are CC BY-SA 4.0 and must keep their credit.
@@ -33,7 +34,7 @@ A daily trivia game played on the web and, later, by text. Five questions a day,
 
 - Keep pull requests small and focused on one task. Explain the plan before making large or multi-file changes.
 - Write tests for game logic and the grader before marking a task done. UI tests are optional for now. Game service tests run against an in-memory Postgres (PGlite) with the real migrations applied (`src/game/testing.ts`).
-- Put secrets only in `.env.local` (gitignored) and Vercel environment variables. Never commit keys. Keep `.env.example` up to date.
+- Put secrets only in `.env.local` (gitignored) and Vercel environment variables. Never commit keys. Keep `.env.example` up to date. Don't name an env file `.env.production.local` or `.env.production`: Next.js loads those for `build` and `start`.
 - Environment variables: `DATABASE_URL` (Supabase transaction pooler, port 6543, used by the app and the seed script, `prepare: false`), `DIRECT_URL` (Supabase session pooler, port 5432, IPv4, used only by drizzle-kit migrations; not the direct `db.` host), `ANTHROPIC_API_KEY`. Optional: `SEED_MODEL` (default `claude-sonnet-5-5`) and `VERIFY_MODEL` (default `claude-opus-5-5`) for the seed script, and `GRADER_MODEL` (default `claude-haiku-5-5`) for the LLM step of the grader.
 - When a product or technical decision is made during a session, add one line to `docs/decisions.md` (date, decision, why).
 

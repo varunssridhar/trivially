@@ -389,6 +389,7 @@ describe("submitAnswer", () => {
       canonicalAnswer: q1!.canonicalAnswer,
       whyFact: q1!.whyFact,
       done: false,
+      nextQuestion: { position: 2, text: slots[1]!.text, category: expect.any(String), difficulty: 1 },
     });
     const text = JSON.stringify(first);
     for (const other of slots.slice(1)) expect(text).not.toContain(other.canonical);

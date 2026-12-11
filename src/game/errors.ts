@@ -7,6 +7,7 @@ export type GameErrorCode =
   | "no_such_position"
   | "out_of_order"
   | "not_answered"
+  | "not_done"
   | "already_answered";
 
 /** A request the game refuses. Adapters turn the code into their own response. */

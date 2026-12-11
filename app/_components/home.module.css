@@ -1,0 +1,307 @@
+.mode {
+  display: flex;
+  flex-direction: column;
+}
+
+.toggle {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 4px;
+  border: 2px solid var(--rule);
+  border-radius: 999px;
+}
+
+.toggle button {
+  min-height: 44px;
+  border-radius: 999px;
+  font-family: var(--sign);
+  font-size: 14px;
+}
+
+.toggle .toggleOn {
+  background: var(--chalk);
+  color: var(--ink);
+}
+
+.note {
+  font-family: var(--handwriting);
+  font-size: 18px;
+  text-align: center;
+  color: var(--chalk-quiet);
+}
+
+.note:not(:empty) {
+  margin-top: 6px;
+}
+
+.board {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 16px 18px;
+}
+
+.centered {
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.board h1 {
+  font-size: 20px;
+}
+
+.boardTitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.date {
+  margin-top: -8px;
+  font-family: var(--handwriting);
+  font-size: 19px;
+  color: var(--chalk-quiet);
+}
+
+.aside {
+  font-family: var(--handwriting);
+  font-size: 21px;
+  color: var(--chalk-quiet);
+}
+
+.board .countdown {
+  font-size: 44px;
+  line-height: 1.1;
+  color: var(--bulb);
+}
+
+.lineup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lineup li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+}
+
+.lineup li div {
+  display: flex;
+  flex-direction: column;
+}
+
+.category {
+  font-weight: 700;
+}
+
+.tagline,
+.taglineTop {
+  font-family: var(--handwriting);
+  font-size: 18px;
+  line-height: 1.1;
+  color: var(--chalk-quiet);
+}
+
+.taglineTop {
+  color: var(--bulb);
+}
+
+.start {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  line-height: 1.45;
+}
+
+.textRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 0 4px;
+  border-top: 1px dashed var(--rule);
+  border-bottom: 1px dashed var(--rule);
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.textRow span:first-of-type {
+  flex: 1;
+}
+
+.soon {
+  font-family: var(--handwriting);
+  font-size: 18px;
+  color: var(--chalk-quiet);
+}
+
+.credit {
+  margin-top: auto;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--chalk-quiet);
+}
+
+.count {
+  font-family: var(--sign);
+  color: var(--bulb);
+}
+
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.progress li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+}
+
+.progress li span {
+  flex: 1;
+}
+
+.progress i {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.progress li.current {
+  min-height: 48px;
+  margin: 0 -8px;
+  padding: 0 8px;
+  border: 2px solid var(--bulb);
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+.current em {
+  font-family: var(--handwriting);
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 400;
+  color: var(--bulb);
+}
+
+.answered {
+  color: var(--chalk-quiet);
+}
+
+.answered small {
+  font-size: 13px;
+}
+
+.dotRight {
+  background: var(--right);
+  color: var(--ink);
+}
+
+.dotWrong {
+  border: 2px dashed var(--wrong);
+}
+
+.dotUpcoming {
+  border: 2px dashed var(--rule);
+}
+
+.atRisk {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 2px dashed var(--wrong);
+  border-radius: 6px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.tonight {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+}
+
+.tonight,
+a.tonight {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.tonight div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tonight div .label {
+  font-size: 12px;
+  color: var(--ink-quiet);
+}
+
+.tonightScore {
+  font-family: var(--sign);
+  font-size: 30px;
+  line-height: 1;
+}
+
+.coasters {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.coasters i {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+}
+
+.coasterRight {
+  border: 2px solid var(--ink);
+  background: var(--right);
+}
+
+.coasterWrong {
+  border: 2px dashed var(--wrong);
+}
+
+.freePlay {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 2px solid var(--chalk);
+  border-radius: 6px;
+}
+
+.freePlay h2 {
+  font-size: 17px;
+}
+
+.freePlay div p {
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--chalk-quiet);
+}
+
+.freePlay .note:empty {
+  display: none;
+}
