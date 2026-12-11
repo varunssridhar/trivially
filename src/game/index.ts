@@ -10,14 +10,14 @@ import type { GameContext, GameDeps } from "./context";
 import { flagQuestion } from "./flags";
 import { getOrCreatePlayer } from "./players";
 import { getRoundState, startDailyRound } from "./rounds";
-import { scheduleDailySets } from "./schedule";
+import { scheduleDailySets, type ScheduleOptions } from "./schedule";
 
 export { GameError, type GameErrorCode } from "./errors";
 export { addDays, newYorkDate } from "./dates";
 export type { GameDeps } from "./context";
 export type { QuestionPayload } from "./question-payload";
 export type { RoundState, StartedRound } from "./rounds";
-export type { ScheduleResult } from "./schedule";
+export type { PlannedPick, PlannedSet, ScheduleOptions, ScheduleResult } from "./schedule";
 export type { SubmitResult } from "./answers";
 export type { AppealResult } from "./appeals";
 
@@ -31,7 +31,8 @@ export function createGameService(deps: GameDeps) {
   };
   return {
     getOrCreatePlayer: (anonymousId?: string | null) => getOrCreatePlayer(ctx, anonymousId),
-    scheduleDailySets: (fromDate: string, days?: number) => scheduleDailySets(ctx, fromDate, days),
+    scheduleDailySets: (fromDate: string, days?: number, options?: ScheduleOptions) =>
+      scheduleDailySets(ctx, fromDate, days, options),
     startDailyRound: (playerId: string, date: string) => startDailyRound(ctx, playerId, date),
     getRoundState: (playerId: string, date: string) => getRoundState(ctx, playerId, date),
     submitAnswer: (playerId: string, roundId: string, position: number, answer: string) =>

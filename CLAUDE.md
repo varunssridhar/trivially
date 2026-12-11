@@ -49,7 +49,7 @@ Run with pnpm (`packageManager` is pinned in `package.json`).
 - `pnpm db:migrate`: apply migrations to the database at `DIRECT_URL`
 - `pnpm seed`: import and convert starter questions from Open Trivia DB. Flags: `--target N` (default 200), `--dry-run` (fetch and filter only), `--refresh` (ignore cached API responses), `--concurrency N`
 - `pnpm eval:grader`: runs the real grader (LLM included) on a seeded sample of `data/grader-negatives.json`, hand-written right-answer variants and traps (`data/eval/grader-cases.json`, including prompt injection), and prints accuracy, false accepts and the LLM call count. Costs under a cent; flags `--negatives N` (default 40), `--concurrency N`. Exits 1 on a false accept or an LLM failure
-- `pnpm schedule:daily`: fill in the next 14 days of daily sets (flags `--from YYYY-MM-DD`, `--days N`); leaves dates that already have a set alone and prints warnings, skips, and the unused approved questions by difficulty. It writes to the database at `DATABASE_URL`
+- `pnpm schedule:daily`: fill in the next 14 days of daily sets; leaves dates that already have a set alone. Flags: `--from YYYY-MM-DD` (default today in New York), `--days N` (default 14, at most 60; `--days 1` schedules one day), `--dry-run` (print the planned sets, borrows, warnings and the questions left, and write nothing). Without `--dry-run` it writes to the database at `DATABASE_URL`
 - `pnpm import:pack <file>`: import a hand-written question pack (format in `data/packs/README.md`). Flags: `--dry-run` (validate only), `--concurrency N`. Not `pnpm import`, which is a built-in pnpm command
 
 Notes on `pnpm seed`:
