@@ -93,3 +93,4 @@ One line per decision: date, decision, why. Newest at the bottom.
 | 2026-12-11 | Plain CSS with CSS Modules and the spec's tokens as variables; no styling or UI package | Eight screens don't need one |
 | 2026-12-11 | Back and forward reload the page | Next restores them from its cache, which could show an already answered question |
 | 2026-12-11 | The production env file is `.env.prod.local`, used only on request | Next.js loads `.env.production.local` by itself for `build` and `start` |
+| 2026-12-11 | pnpm 12 blocks dependency build scripts until approved; only `esbuild` (via drizzle-kit, tsx and vite) is approved, in `allowBuilds` in `pnpm-workspace.yaml`. Anything new that asks for build scripts gets reviewed before it is added | Vercel failed with `ERR_PNPM_IGNORED_BUILDS`; an allowlist by name keeps install scripts from running unreviewed |
