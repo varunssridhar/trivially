@@ -176,6 +176,65 @@ describe("scheduleDailySets", () => {
     expect(await db.select().from(dailySetQuestions)).toHaveLength(0);
   });
 
+  describe("dry run", () => {
+    const planned = (r: Awaited<ReturnType<ReturnType<typeof service>["scheduleDailySets"]>>) =>
+      r.planned.map((p) => ({ date: p.date, ids: p.picks.map((x) => x.questionId) }));
+
+    it("plans the sets and writes nothing", async () => {
+      const result = await service().scheduleDailySets("2026-12-10", 5, { dryRun: true });
+      expect(result.dryRun).toBe(true);
+      expect(result.created).toEqual([]);
+      expect(result.planned.map((p) => p.date)).toEqual(["2026-12-10", "2026-12-11", "2026-12-12", "2026-12-13", "2026-12-14"]);
+      for (const p of result.planned) {
+        expect(p.picks.map((x) => x.position)).toEqual([1, 2, 3, 4, 5]);
+        expect(p.picks.map((x) => x.wanted)).toEqual([1, 1, 2, 3, 4]);
+        expect(p.picks.every((x) => x.text.startsWith("Test question"))).toBe(true);
+      }
+      expect(await db.select().from(dailySets)).toHaveLength(0);
+      expect(await db.select().from(dailySetQuestions)).toHaveLength(0);
+    });
+
+    it("plans exactly the sets a real run with the same randomness writes", async () => {
+      const dry = await service().scheduleDailySets("2026-12-10", 6, { dryRun: true });
+      const real = await service().scheduleDailySets("2026-12-10", 6);
+      expect(real.dryRun).toBe(false);
+      expect(real.created).toHaveLength(6);
+      expect(planned(real)).toEqual(planned(dry));
+      expect(await setFor("2026-12-12")).toEqual(
+        dry.planned[2]!.picks.map((p) => expect.objectContaining({ position: p.position, id: p.questionId })),
+      );
+    });
+
+    it("never plans the same question twice, and leaves dates that already have a set alone", async () => {
+      await service().scheduleDailySets("2026-12-11", 1);
+      const result = await service().scheduleDailySets("2026-12-10", 4, { dryRun: true });
+      expect(result.existing).toEqual(["2026-12-11"]);
+      expect(result.planned.map((p) => p.date)).toEqual(["2026-12-10", "2026-12-12", "2026-12-13"]);
+      const ids = result.planned.flatMap((p) => p.picks.map((x) => x.questionId));
+      const stored = (await db.select({ id: dailySetQuestions.questionId }).from(dailySetQuestions)).map((r) => r.id);
+      expect(new Set([...ids, ...stored]).size).toBe(ids.length + stored.length);
+    });
+
+    it("reports borrows and warnings, and still writes nothing", async () => {
+      await reset();
+      await addQuestions(db, bankSpecs([4, 4, 4, 0]));
+      const result = await service().scheduleDailySets("2026-12-10", 1, { dryRun: true });
+      expect(result.warnings).toEqual(["2026-12-10 position 5: no unused difficulty 4 question, borrowed difficulty 3"]);
+      expect(result.planned[0]!.picks[4]).toMatchObject({ wanted: 4, difficulty: 3 });
+      expect(await db.select().from(dailySets)).toHaveLength(0);
+    });
+
+    it("reports a date it can't fill, and can be followed by a real run", async () => {
+      await reset();
+      await addQuestions(db, bankSpecs([2, 1, 1, 0]));
+      const dry = await service().scheduleDailySets("2026-12-10", 1, { dryRun: true });
+      expect(dry.skipped).toHaveLength(1);
+      expect(dry.planned).toEqual([]);
+      await addQuestions(db, bankSpecs());
+      expect((await service().scheduleDailySets("2026-12-10", 1)).created).toEqual(["2026-12-10"]);
+    });
+  });
+
   it("rejects a bad date or day count", async () => {
     await rejects(service().scheduleDailySets("12/10/2026"), "invalid_date");
     await rejects(service().scheduleDailySets("2026-12-10", 0), "invalid_date");
