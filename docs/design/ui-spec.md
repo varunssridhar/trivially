@@ -66,7 +66,7 @@ Sizes in use: question 25 px bold (line height 1.25); body 15 to 16 px; small la
 - **Stamp:** Bungee word in a 3 px bordered box, rotated −8°, top right of the answer sheet. "Correct" in `--right-ink`, "Wrong" in `--wrong`.
 - **Progress bar:** 5 segments, 10 px tall; answered = `--right` or a `--wrong` outline, current = `--bulb`, upcoming = `--rule` outline.
 - **Coasters:** circles with a 2 px `--ink` border. Right = `--right` fill; wrong = dashed `--wrong` outline. 52 px on the final score, 26 px on the home "played today" state.
-- **Bulb icons:** `icons/bulb-{easy,medium,hard,nightmare}.svg`. 24 px in lists, 56 px on the question screen, 48 px in the key. Always paired with the plain label for screen readers (`aria-label="Easy"` etc.).
+- **Bulb icons:** `public/icons/bulb-{easy,medium,hard,nightmare}.svg`. 24 px in lists, 56 px on the question screen, 48 px in the key. Always paired with the plain label for screen readers (`aria-label="Easy"` etc.).
 
 ## Difficulty
 
@@ -99,7 +99,7 @@ Routes: `/` renders screen 1, 2 or 3 from `getRoundState`. `/play` renders scree
 - **Keyboard flow:** the answer field is focused when a question opens; Enter locks the answer in; on the result screen, Enter goes to the next question (focus moves to Next question). Tab order follows the visual order, and focus is always visible (2 px `--bulb` outline).
 - **Lock it in** is disabled until something is typed. Enter submits. While grading, the button reads "Checking…"; an LLM ruling can take a couple of seconds.
 - **Pass** submits an empty answer (graded as `skip`).
-- **Appeal the call** and **Flag this question** both write a `question_flags` row with a reason ("appeal" or "flag") and confirm inline ("Noted. The host will review it."). No appeal flow beyond that in milestone 1.
+- **Appeal the call** writes an `appeals` row and **Flag this question** a `question_flags` row (reason "flag"). Both confirm inline ("Noted. The host will review it."). No appeal flow beyond that in milestone 1.
 - **Share my scorecard** copies plain text to the clipboard (Web Share API where available), e.g. `Trivially · Dec 7 · 4/5` with one line of 🟢 / ⭕️. Emoji are fine in the shared text; they're what the other apps render. Confirm with a small "Copied" toast.
 - **Review answers** lists the five questions with the player's answer, the canonical answer and right or wrong.
 - **Streak** shows on home and the final score only. The at-risk note appears on the in-progress home state after 6 pm New York time.
