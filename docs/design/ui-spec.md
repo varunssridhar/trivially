@@ -1,13 +1,13 @@
 # UI spec: milestone 1 web app
 
-What to build for the Daily 5 on the web, in the bar trivia look. The reference screens in `screens/` show exact layout, sizes and copy; this file is the rules behind them. Where the two disagree, this file wins. Why it looks this way: `rationale.md`.
+What to build for the Daily 5 on the web, in the bar trivia look. The reference screens in `screens/` show exact layout, sizes and copy; this file is the rules behind them. Where the two disagree, this file wins (screens 1, 5, 6 and 7 predate the difficulty cut below and still show the old labels and taglines). Why it looks this way: `rationale.md`.
 
 ## Principles
 
 - **Phone first, one column everywhere.** Design at 390 px wide. The column is fluid on phones and stops at 480 px on wider screens, centered horizontally on the back-bar color, which fills the window. On screens taller than the content, center the column vertically too, so it doesn't hug the top. No separate desktop layout.
 - **Keyboard-friendly on laptops.** A round can be played without the mouse (see Behavior).
 - **Every element comes from a trivia night:** the bar wall, the chalkboard, the answer sheet, the bar sign, the coaster. If a new element doesn't map to one, rethink it.
-- **Questions must be effortless to read.** Personality lives in the frame (headers, taglines, stamps, copy), never in the question text.
+- **Questions must be effortless to read.** Personality lives in the frame (headers, stamps, the host's asides, copy), never in the question text.
 - **The browser never receives an answer before it's submitted** (see `docs/decisions.md`). The answer and fun fact arrive only in the response to a submitted answer.
 
 ## Tokens
@@ -66,7 +66,7 @@ Sizes in use: question 25 px bold (line height 1.25); body 15 to 16 px; small la
 - **Stamp:** Bungee word in a 3 px bordered box, rotated −8°, top right of the answer sheet. "Correct" in `--right-ink`, "Wrong" in `--wrong`.
 - **Progress bar:** 5 segments, 10 px tall; answered = `--right` or a `--wrong` outline, current = `--bulb`, upcoming = `--rule` outline.
 - **Coasters:** circles with a 2 px `--ink` border. Right = `--right` fill; wrong = dashed `--wrong` outline. 52 px on the final score, 26 px on the home "played today" state.
-- **Bulb icons:** `public/icons/bulb-{easy,medium,hard,nightmare}.svg`. 24 px in lists, 56 px on the question screen, 48 px in the key. Always paired with the plain label for screen readers (`aria-label="Easy"` etc.).
+- **Bulb icons:** `public/icons/bulb-{easy,medium,hard,nightmare}.svg`. 24 px in lists, 56 px on the question screen, 48 px in the key. Whenever a bulb is the difficulty signal it carries the plain label for screen readers (`aria-label="Easy"` etc.). On the question screen the bulb is a button that opens the bulb key (`aria-haspopup="dialog"`); in the lineup it is just an icon.
 
 ## Difficulty
 
@@ -77,19 +77,29 @@ Sizes in use: question 25 px bold (line height 1.25); body 15 to 16 px; small la
 | 3 | Hard | Phone a friend | A few sharp tables get it. |
 | 4 | Nightmare | I'm Ken Jennings | Almost nobody. Bragging rights. |
 
-The plain label is the meaning (screen readers, filters, small text). The tagline is personality, shown where there's room.
+The plain label is the meaning: it is the bulb's `aria-label` and it names the tier in the key. The tagline is personality and lives in the bulb key only.
+
+**One difficulty signal per screen, at most.** Showing a tier as a bulb, a label and a tagline on the same question was too much on a phone (see `rationale.md`, "Cut after playing it"). So:
+
+| Screen | Difficulty signal |
+| --- | --- |
+| Home lineup | The small bulb beside each category. No label, no tagline. |
+| Question | The bulb, which opens the key. No label, no tagline. |
+| Answer result | None, except the host's occasional reaction (see Copy voice). |
+| Final score, review answers | None. The coasters are labelled with the category and the review header is position and category. |
+| Bulb key | All of it: bulb, label, tagline and description. |
 
 ## Screens
 
 | # | Screen | File | When |
 | --- | --- | --- | --- |
-| 1 | Home, not played | `01-home-not-played` | No daily round today. Chalkboard lineup (category + bulb + tagline), "?" opens the key, Start round, text opt-in row marked "soon", Open Trivia DB credit |
+| 1 | Home, not played | `01-home-not-played` | No daily round today. Chalkboard lineup (position, category and the small bulb), "?" opens the key, Start round, text opt-in row marked "soon", Open Trivia DB credit |
 | 2 | Home, in progress | `02-home-in-progress` | Round started, not finished. Lineup becomes progress (answered rows checked, current row outlined in `--bulb` with "You're here"), Resume round, streak-at-risk note after 6 pm New York time |
 | 3 | Home, played today | `03-home-played-today` | Round done. Countdown to midnight New York time on the chalkboard, tonight's score as coasters (taps through to screen 7), "Still thirsty?" free-play card (shows "soon" in milestone 1), text opt-in row |
 | 4 | Bulb key | `04-bulb-key` | Bottom sheet over home. Opens from "?" and automatically on a player's first visit only |
-| 5 | Question | `05-question` | Back arrow, "Round N of 5", progress bar, bulb + category + label + tagline, answer sheet with question and field, Lock it in, "No idea. Pass." |
-| 6 | Answer result | `06-answer-result` | Stamp, "You wrote" in chalk, canonical answer, the grader's one-line reason, "The host adds…" chalkboard with `why_fact` (hidden if null), Next question, Appeal the call, Flag this question |
-| 7 | Final score | `07-final-score` | Score card with coasters and difficulty labels, streak / best / one stat, Share my scorecard, Review answers, countdown, "Text me tomorrow's 5" |
+| 5 | Question | `05-question` | Back arrow, "Round N of 5", progress bar, the bulb (opens the key) beside the category, answer sheet with question and field, Lock it in, "No idea. Pass." |
+| 6 | Answer result | `06-answer-result` | Stamp, "You wrote" in chalk, canonical answer, the grader's one-line reason, sometimes the host's one-line reaction, "The host adds…" chalkboard with `why_fact` (hidden if null), Next question, Appeal the call, Flag this question |
+| 7 | Final score | `07-final-score` | Score card with coasters labelled by category, streak / best / one stat, Share my scorecard, Review answers, countdown, "Text me tomorrow's 5" |
 | 8 | Bulbs and bar kit | `08-bulbs-and-bar-kit` | Reference only, not a screen |
 
 Routes: `/` renders screen 1, 2 or 3 from `getRoundState`. `/play` renders screens 5 and 6 for the current position. The final score is `/play` after the fifth answer and is reachable later from screen 3.
@@ -101,7 +111,7 @@ Routes: `/` renders screen 1, 2 or 3 from `getRoundState`. `/play` renders scree
 - **Pass** submits an empty answer (graded as `skip`).
 - **Appeal the call** writes an `appeals` row and **Flag this question** a `question_flags` row (reason "flag"). Both confirm inline ("Noted. The host will review it."). No appeal flow beyond that in milestone 1.
 - **Share my scorecard** copies plain text to the clipboard (Web Share API where available), e.g. `Trivially · Dec 7 · 4/5` with one line of 🟢 / ⭕️. Emoji are fine in the shared text; they're what the other apps render. Confirm with a small "Copied" toast.
-- **Review answers** lists the five questions with the player's answer, the canonical answer and right or wrong.
+- **Review answers** lists the five questions with the player's answer, the canonical answer and right or wrong. Each card's header is the position and category only ("1 · Art").
 - **Streak** shows on home and the final score only. The at-risk note appears on the in-progress home state after 6 pm New York time.
 - **Text opt-in** and **Free play** are visible placeholders that say "soon" and do nothing else.
 - Respect `prefers-reduced-motion`: the only motion is the stamp landing (a short scale-in) and the button press.
@@ -109,6 +119,16 @@ Routes: `/` renders screen 1, 2 or 3 from `getRoundState`. `/play` renders scree
 ## Copy voice
 
 A friendly bar host: short, warm, a little cheeky, never mean. Buttons are verbs from a trivia night ("Start round", "Lock it in", "Next question"). Reasons from the grader are plain and kind ("Close enough: one letter off"). Wrong answers are never mocked.
+
+**The host's reaction.** On the answer result screen the host sometimes uses the tier's tagline as a one-line reaction, in Caveat Brush under the grader's reason. Only these three cases get one; every other result has none, so it stays a treat:
+
+| Result | Reaction |
+| --- | --- |
+| Correct Hard | Didn't even need to phone a friend. |
+| Correct Nightmare | I'm Ken Jennings energy. |
+| Wrong Easy | That was a gimme… |
+
+The Easy one is gentle, never mocking, and it only follows a wrong answer, not a pass ("No idea. Pass." gets no reaction).
 
 ## Accessibility
 

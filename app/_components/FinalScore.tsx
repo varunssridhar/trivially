@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { difficulty } from "@/web/difficulty";
 import { formatDay, scoreLine, shareText } from "@/web/format";
 import type { FinalView } from "@/web/types";
 import { Countdown } from "./Countdown";
@@ -60,7 +59,7 @@ export function FinalScore({ final }: { final: FinalView }) {
           {items.map((item) => (
             <li key={item.position}>
               <i className={item.correct ? styles.hit : styles.miss} />
-              <span>{difficulty(item.difficulty).label}</span>
+              <span>{item.category}</span>
               <span className="sr-only">: {item.correct ? "right" : "wrong"}</span>
             </li>
           ))}
@@ -97,7 +96,7 @@ export function FinalScore({ final }: { final: FinalView }) {
           {items.map((item) => (
             <li key={item.position} className="paper">
               <p className={`label ${styles.meta}`}>
-                {item.position} · {item.category} · {difficulty(item.difficulty).label}
+                {item.position} · {item.category}
               </p>
               <p className={styles.question}>{item.text}</p>
               <p className={styles.yours}>
