@@ -21,6 +21,17 @@
   color: var(--chalk);
 }
 
+/* The question screen's bulb: the icon is the button. */
+.bulb {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 8px;
+}
+
 .sheet {
   position: fixed;
   inset: auto 0 0;

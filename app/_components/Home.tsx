@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { difficulty } from "@/web/difficulty";
 import { formatDay } from "@/web/format";
 import type { HomeView, ProgressRow } from "@/web/types";
 import { startRoundAction } from "../actions";
@@ -56,14 +55,9 @@ function NotPlayed({ view }: { view: View<"not_played"> }) {
           {view.lineup.map((slot) => (
             <li key={slot.position}>
               <Bulb tier={slot.difficulty} size={24} />
-              <div>
-                <span className={styles.category}>
-                  {slot.position} · {slot.category}
-                </span>
-                <span className={slot.difficulty === 4 ? styles.taglineTop : styles.tagline}>
-                  {difficulty(slot.difficulty).tagline}
-                </span>
-              </div>
+              <span className={styles.category}>
+                {slot.position} · {slot.category}
+              </span>
             </li>
           ))}
         </ol>

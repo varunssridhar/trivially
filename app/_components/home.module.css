@@ -90,25 +90,8 @@
   min-height: 40px;
 }
 
-.lineup li div {
-  display: flex;
-  flex-direction: column;
-}
-
 .category {
   font-weight: 700;
-}
-
-.tagline,
-.taglineTop {
-  font-family: var(--handwriting);
-  font-size: 18px;
-  line-height: 1.1;
-  color: var(--chalk-quiet);
-}
-
-.taglineTop {
-  color: var(--bulb);
 }
 
 .start {

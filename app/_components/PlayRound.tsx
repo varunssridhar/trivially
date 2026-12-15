@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { difficulty } from "@/web/difficulty";
+import { hostReaction } from "@/web/difficulty";
 import type { FinalView, QuestionPayload, Ruling } from "@/web/types";
 import { appealAction, flagAction, submitAnswerAction } from "../actions";
-import { Bulb } from "./Bulb";
+import { BulbKey } from "./BulbKey";
 import { FinalScore } from "./FinalScore";
 import { Back } from "./icons";
 import styles from "./play.module.css";
@@ -118,7 +118,6 @@ function Question({
   onAnswer: (answer: string) => void;
 }) {
   const [answer, setAnswer] = useState("");
-  const tier = difficulty(question.difficulty);
 
   function lockIn(event: FormEvent) {
     event.preventDefault();
@@ -128,13 +127,8 @@ function Question({
   return (
     <>
       <div className={styles.tier}>
-        <Bulb tier={question.difficulty} size={56} decorative />
-        <div>
-          <p className={`label ${styles.category}`}>
-            {question.category} · {tier.label}
-          </p>
-          <p className={styles.tagline}>{tier.tagline}</p>
-        </div>
+        <BulbKey tier={question.difficulty} />
+        <p className={`label ${styles.category}`}>{question.category}</p>
       </div>
 
       <section className={`paper ${styles.sheet}`}>
@@ -188,6 +182,7 @@ function Result({
   onNext: () => void;
 }) {
   const { ruling, answer } = step;
+  const reaction = hostReaction(step.question.difficulty, ruling.correct, !answer.trim());
   const next = useRef<HTMLButtonElement>(null);
   const [noted, setNoted] = useState({ appeal: false, flag: false });
   const [problem, setProblem] = useState("");
@@ -217,6 +212,7 @@ function Result({
             <span className={styles.quiet}>Answer:</span> <strong>{ruling.canonicalAnswer}</strong>
           </p>
           <p className={styles.reason}>{ruling.reason}</p>
+          {reaction && <p className={styles.reaction}>{reaction}</p>}
         </div>
       </section>
 

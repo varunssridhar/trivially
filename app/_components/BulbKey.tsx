@@ -2,12 +2,15 @@
 
 import { useEffect, useRef } from "react";
 import { BULB_KEY_COOKIE, LONG_LIVED_SECONDS } from "@/web/cookies";
-import { DIFFICULTIES } from "@/web/difficulty";
+import { DIFFICULTIES, difficulty } from "@/web/difficulty";
 import { Bulb } from "./Bulb";
 import styles from "./bulb-key.module.css";
 
-/** The "?" button and the bottom sheet it opens. With `autoOpen` it also opens by itself, once. */
-export function BulbKey({ autoOpen }: { autoOpen: boolean }) {
+/**
+ * The bottom sheet and the button that opens it: "?" on the home screen, or, given a `tier`, that question's
+ * own bulb (its plain label is the button's name). With `autoOpen` the sheet also opens by itself, once.
+ */
+export function BulbKey({ autoOpen = false, tier }: { autoOpen?: boolean; tier?: number }) {
   const sheet = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -18,9 +21,21 @@ export function BulbKey({ autoOpen }: { autoOpen: boolean }) {
 
   return (
     <>
-      <button type="button" className={styles.open} aria-label="What the bulbs mean" onClick={() => sheet.current?.showModal()}>
-        <span aria-hidden="true">?</span>
-      </button>
+      {tier === undefined ? (
+        <button type="button" className={styles.open} aria-label="What the bulbs mean" onClick={() => sheet.current?.showModal()}>
+          <span aria-hidden="true">?</span>
+        </button>
+      ) : (
+        <button
+          type="button"
+          className={styles.bulb}
+          aria-label={difficulty(tier).label}
+          aria-haspopup="dialog"
+          onClick={() => sheet.current?.showModal()}
+        >
+          <Bulb tier={tier} size={56} decorative />
+        </button>
+      )}
       <dialog ref={sheet} className={`paper ${styles.sheet}`} aria-labelledby="bulb-key-title">
         <div className={styles.handle} />
         <div className={styles.intro}>

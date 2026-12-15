@@ -72,11 +72,6 @@ a.back {
   color: var(--chalk-quiet);
 }
 
-.tagline {
-  margin-top: 2px;
-  font-family: var(--handwriting);
-  font-size: 22px;
-}
 
 .sheet {
   display: flex;
@@ -224,6 +219,14 @@ a.back {
 .reason {
   font-size: 14px;
   line-height: 1.45;
+}
+
+/* The host's occasional one-liner, in chalk handwriting like the player's own answer. */
+.reaction {
+  margin-top: 4px;
+  font-family: var(--handwriting);
+  font-size: 22px;
+  line-height: 1.2;
 }
 
 .host {
