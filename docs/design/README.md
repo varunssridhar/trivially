@@ -13,3 +13,4 @@ Each file in `screens/` is a self-contained HTML mockup at phone size (390 × 84
 - The `<x-dc>` wrapper, `support.js` and the `<script type="text/x-dc">` block belong to the design tool; ignore them.
 - Links between screens use the design tool's file names (`Main.dc.html` is screen 1, `Question.dc.html` is screen 5, and so on).
 - The data in them (dates, streaks, scores, "9% got the nightmare") is sample data.
+- Screens 01, 05, 06 and 07 predate the cut to one difficulty signal per screen (see `ui-spec.md`); where they show a difficulty label or tagline, the spec wins.

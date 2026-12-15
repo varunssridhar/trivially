@@ -54,3 +54,9 @@ A permanent legend for the bulbs would take space on every screen to explain som
 - **Right and wrong differ in lightness and shape, not just green versus red**, so they work for colorblind players.
 - **The home screen changes with your day:** not played, in progress, played today. Once you've played, it becomes "Bar's closed. Next round in 9h 12m" plus an invitation to free play, instead of a dead end.
 - **The streak rewards showing up, not winning.** 0 out of 5 still counts, so the habit stays forgiving.
+
+## 8. Cut after playing it
+
+On paper every question showed its difficulty four ways: the bulb, the plain label, the tagline, and the label again on the final score and in the review. Playing on a phone, that was too much; the same fact repeated until it stopped being a hint and became clutter.
+
+**My call:** each screen keeps at most one difficulty signal. The home lineup and the question show only the bulb (the bulb on the question opens the key), the final score and review show none, and the taglines live in the bulb key. The host can still use a tagline now and then as a reaction after an answer, which only works because it is rare.
