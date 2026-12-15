@@ -1,0 +1,29 @@
+name: Sync staging
+
+# Keeps the staging branch equal to main: on every push to main, fast-forward staging to it.
+# Fast-forward only. If staging has commits that main doesn't, the job fails and pushes nothing.
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+# One sync at a time, in order, so a quick second push to main waits for the first.
+concurrency:
+  group: sync-staging
+  cancel-in-progress: false
+
+jobs:
+  fast-forward:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fast-forward staging to main
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+        run: .github/scripts/fast-forward-staging.sh
