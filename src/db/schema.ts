@@ -279,3 +279,17 @@ export const appeals = pgTable("appeals", {
   status: appealStatus("status").notNull().default("open"),
   createdAt: createdAt(),
 }).enableRLS();
+
+/**
+ * Counters for limits, one row per key per day. Today there is one key, `llm`: the global daily cap
+ * on LLM gradings. `day` is a calendar date in America/New_York, like `daily_sets.date`.
+ */
+export const rateLimits = pgTable(
+  "rate_limits",
+  {
+    key: text("key").notNull(),
+    day: date("day", { mode: "string" }).notNull(),
+    count: integer("count").notNull().default(0),
+  },
+  (t) => [primaryKey({ columns: [t.key, t.day] }), check("rate_limits_count_not_negative", sql`${t.count} >= 0`)],
+).enableRLS();
